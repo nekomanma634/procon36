@@ -8,5 +8,6 @@ int main()
 
     Function.MapInit(data);
     Function.MapPrint(data);
+    
     return 0;
 }

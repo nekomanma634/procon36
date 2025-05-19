@@ -14,7 +14,7 @@ class ProconFormat
             int size;
             std::vector<std::vector<int>> map; // 二次元配列の作成(ベクトルのベクトル)
 
-            Data(int s) : size(s), map(s, std::vector<int>(s)){} // コンストラクタ
+            Data(int s) : size(s), map(s, std::vector<int>(s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数
         };
 
         struct Result // あとで直すかも
