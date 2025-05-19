@@ -1,0 +1,30 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "build c++",
+            "type": "shell",
+            "command": "g++",
+            "args": [
+                "-g",
+                "-std=c++23",
+                "-I${workspaceFolder}/include",
+                "${workspaceFolder}/include/*.cpp", //includeフォルダー内のすべての .cpp ファイルをコンパイル
+                "${file}",
+                "-o",
+                "./start",
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true // デフォルトのビルドタスクに設定する場合
+            },
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            },
+            "problemMatcher": [
+                "$gcc"
+            ]
+        },
+    ]
+}
