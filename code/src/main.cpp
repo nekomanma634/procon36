@@ -2,6 +2,11 @@
 
 int main()
 {
-    printf("hello procon");
+    int size = 4;
+    ProconFormat::Data data(size);
+    ProconFormat::Function Function;
+
+    Function.MapInit(data);
+    Function.MapPrint(data);
     return 0;
 }
