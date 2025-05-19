@@ -3,8 +3,14 @@
 void ProconFormat::Function::MapInit(Data& data)
 {
     std::vector<int> random;
+    int n = 0;
 
-    for(int i = 0; i < data.size*2; i++)
+    if(data.size %2 != 0)
+    {
+        n = 1;
+    }
+
+    for(int i = 0; i < data.size*data.size/2+n; i++)
     {
         random.push_back(i); // numbersに要素iを追加
         random.push_back(i);
@@ -14,7 +20,6 @@ void ProconFormat::Function::MapInit(Data& data)
     std::mt19937 gen(rd());
 
     std::shuffle(random.begin(), random.end(), gen); // シャッフルtime
-
 
     for(int i = 0; i < data.size; i++)
     {

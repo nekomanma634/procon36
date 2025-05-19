@@ -4,10 +4,7 @@
 #include <iostream>
 #include <vector>
 #include <random>
-#include <chrono>
-#include <thread>
 #include <algorithm>
-#include <numeric>
 
 class ProconFormat
 {
@@ -20,7 +17,7 @@ class ProconFormat
             Data(int s) : size(s), map(s, std::vector<int>(s)){} // コンストラクタ
         };
 
-        struct Result
+        struct Result // あとで直すかも
         {
             int x, y, n; // 回答フォーマットと同じ形式 <-　園の導きの情報
         };
