@@ -32,7 +32,7 @@ void ProconFormat::Function::MapInit(Data& data)
 
 void ProconFormat::Function::MapPrint(Data& data)
 {
-    system("cls");
+    // system("cls");
     printf("\n\n");
 
     for(int i = 0; i < data.size; i++)
