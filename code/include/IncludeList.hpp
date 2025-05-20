@@ -29,8 +29,8 @@ class Procon
                 void MapInit(Data& data);
                 void MapPrint(Data& data);
                 void Rotation(Data& data, int x, int y, int size);
-                void SearchPairInit(Data& data);
-                // void SearchPair
+                void SearchPair(Data& data);
+                void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index);
         };
 };
 
