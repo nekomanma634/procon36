@@ -2,14 +2,7 @@
 
 void Procon::Function::Rotation(Data& data, int x, int y, int size)
 {
-    int RoopNumber = 0;
-
     std::vector<int> temp(size-1); // 外周を回転させる
-
-    if((data.size%2 == 0)&&(data.size > 2)) // 四角形の個数の判定 <- 外周を回転させるため
-    {
-        RoopNumber = data.size/2;
-    }
 
     for(int i = 0; i < data.size/2; i++)
     {
@@ -95,6 +88,6 @@ void Procon::Function::SearchPair(Data& data) // 同じ数を配列内で隣(x�
 
     data.pair = NewPair; // 新しいソート済みデータを元の data.pair に代入 (ディープコピーされる)
 
-    // Procon::Function func;
-    // func.SearchPairCheck(data,index);
+    Procon::Function func;
+    func.SearchPairCheck(data,index);
 }
