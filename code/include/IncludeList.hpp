@@ -6,20 +6,21 @@
 #include <random>
 #include <algorithm>
 
-class ProconFormat
+class Procon
 {
     public:
         struct Data
         {
             int size;
             std::vector<std::vector<int>> map; // 二次元配列の作成(ベクトルのベクトル)
+            std::vector<std::vector<int>> pair; // y,x,要素 の順
 
-            Data(int s) : size(s), map(s, std::vector<int>(s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数 オブジェクトの初期設定
+            Data(int s) : size(s), map(s, std::vector<int>(s)), pair(3, std::vector<int>(s*s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数 オブジェクトの初期設定
         };
 
-        struct Result // あとで直すかも
+        struct Result // 回答フォーマットと同じ形式
         {
-            int x, y, n; // 回答フォーマットと同じ形式 <-　園の導きの情報
+            //
         };
         
         class Function
@@ -28,6 +29,8 @@ class ProconFormat
                 void MapInit(Data& data);
                 void MapPrint(Data& data);
                 void Rotation(Data& data, int x, int y, int size);
+                void SearchPairInit(Data& data);
+                // void SearchPair
         };
 };
 

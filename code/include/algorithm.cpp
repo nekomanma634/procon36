@@ -1,6 +1,6 @@
 #include <IncludeList.hpp>
 
-void ProconFormat::Function::Rotation(Data& data, int x, int y, int size)
+void Procon::Function::Rotation(Data& data, int x, int y, int size)
 {
     int RoopNumber = 0;
 
@@ -28,5 +28,24 @@ void ProconFormat::Function::Rotation(Data& data, int x, int y, int size)
         x++; // 原点をずらして考える
         y++;
         size = size-2; // (8 -> 4 -> 2) : (7 -> 5 -> 3)　にするため-
+    }
+}
+
+void Procon::Function::SearchPairInit(Data& data)
+{
+    int y = 0;
+    int x = 0;
+
+    for(int i = 0; i < data.size; i++)
+    {
+        for(int j = 0; j < data.size; j++)
+        {
+            data.pair[2][data.size*i+j] = data.map[i][j];
+            data.pair[0][data.size*i+j] = y; // y
+            data.pair[1][data.size*i+j] = x; // x
+            x++;
+        }
+        y++;
+        x = 0;
     }
 }

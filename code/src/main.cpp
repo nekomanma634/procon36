@@ -4,14 +4,16 @@ int main()
 {
     int size = 5;
 
-    ProconFormat::Data data(size);
-    ProconFormat::Function Function;
+    Procon::Data data(size);
+    Procon::Function Function;
 
     Function.MapInit(data);
     Function.MapPrint(data);
 
-    Function.Rotation(data, 0, 0, 5);
+    Function.Rotation(data, 0, 0, 5); // x,y,sizeを保存する
     Function.MapPrint(data);
+
+    Function.SearchPairInit(data);
 
     return 0;
 }
