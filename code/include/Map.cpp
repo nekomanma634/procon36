@@ -1,6 +1,6 @@
 #include <IncludeList.hpp>
 
-void Procon::Function::MapInit(Data& data)
+void Field::MapInit(Data& data)
 {
     std::vector<int> random;
     int n = 0;
@@ -30,7 +30,7 @@ void Procon::Function::MapInit(Data& data)
     }
 }
 
-void Procon::Function::MapPrint(Data& data)
+void Field::MapPrint(Data& data)
 {
     // system("cls");
     printf("\n\n");

@@ -5,8 +5,9 @@
 #include <vector>
 #include <random>
 #include <algorithm>
+#include <cmath>
 
-class Procon
+class Logic
 {
     public:
         struct Data
@@ -17,21 +18,17 @@ class Procon
 
             Data(int s) : size(s), map(s, std::vector<int>(s)), pair(3, std::vector<int>(s*s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数 オブジェクトの初期設定
         };
+};
 
-        struct Result // 回答フォーマットと同じ形式
-        {
-            //
-        };
-        
-        class Function
-        {
-            public:
-                void MapInit(Data& data);
-                void MapPrint(Data& data);
-                void Rotation(Data& data, int x, int y, int size);
-                void SearchPair(Data& data);
-                void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index);
-        };
+class Field : public  Logic // Logicをpublic継承
+{
+    public:
+        void MapInit(Data& data);
+        void MapPrint(Data& data);
+        void Rotation(Data& data, int x, int y, int size);
+        void SearchPair(Data& data);
+        void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index);
+        void MakePair(Data& data, int element);
 };
 
 #endif //INCLUDELIST_HPP

@@ -1,6 +1,6 @@
 #include <IncludeList.hpp>
 
-void Procon::Function::Rotation(Data& data, int x, int y, int size)
+void Field::Rotation(Data& data, int x, int y, int size)
 {
     std::vector<int> temp(size-1); // 外周を回転させる
 
@@ -24,7 +24,7 @@ void Procon::Function::Rotation(Data& data, int x, int y, int size)
     }
 }
 
-void Procon::Function::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
+void Field::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
 {
     printf("\ny: ");
     for(int i = 0; i < data.size*data.size; i++)
@@ -53,7 +53,7 @@ void Procon::Function::SearchPairCheck(Data& data, std::vector<std::pair<int,int
     }
 }
 
-void Procon::Function::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にしてy軸にy,x,要素 の順にして並べ替える mapを左から右で見て判定 (->) の繰り返し
+void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にしてy軸にy,x,要素 の順にして並べ替える mapを左から右で見て判定 (->) の繰り返し
 {
     int Ycoord = 0;
     int Xcoord = 0;
@@ -88,6 +88,32 @@ void Procon::Function::SearchPair(Data& data) // 同じ数を配列内で隣(x�
 
     data.pair = NewPair; // 新しいソート済みデータを元の data.pair に代入 (ディープコピーされる)
 
-    Procon::Function func;
+    Field func;
     func.SearchPairCheck(data,index);
+}
+
+void Field::MakePair(Data& data, int element)
+{
+    int changeX = data.pair[0][element*2]-data.pair[0][element*2+1];
+    int changeY = data.pair[1][element*2]-data.pair[1][element*2+1];
+    int size = 0;
+
+    if((changeX*changeX == 1)&&(changeY*changeY == 1))
+    {
+        size = changeX*changeX+changeY*changeY;
+    }
+    else
+    {
+        size = std::sqrt(changeX*changeX)+std::sqrt(changeY*changeY);
+    }
+
+    printf("\nsize: %d\n",size);
+
+    if(size > 1) //sizeが1以下なら回転しない 
+    {
+        Rotation(data, data.pair[0][element*2]+changeX, data.pair[1][element*2+1]-changeY, size);
+        //回転　元の座標+変異
+    }
+
+    MapPrint(data);
 }

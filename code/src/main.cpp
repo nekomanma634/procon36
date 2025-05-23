@@ -3,9 +3,10 @@
 int main()
 {
     int size = 4;
+    int element = 0;
 
-    Procon::Data data(size);
-    Procon::Function Function;
+    Field::Data data(size);
+    Field Function;
 
     Function.MapInit(data);
     Function.MapPrint(data);
@@ -14,6 +15,10 @@ int main()
     Function.MapPrint(data);
 
     Function.SearchPair(data);
+
+    std::cin >> element;
+
+    Function.MakePair(data,element);
 
     return 0;
 }
