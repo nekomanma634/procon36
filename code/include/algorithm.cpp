@@ -51,6 +51,7 @@ void Field::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
     {
         printf("%d  ",index[i].second);
     }
+    printf("\n");
 }
 
 void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にしてy軸にy,x,要素 の順にして並べ替える mapを左から右で見て判定 (->) の繰り返し
@@ -94,15 +95,44 @@ void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
 
 void Field::MakePair(Data& data, int element)
 {
-    int changeX = data.pair[0][element*2]-data.pair[0][element*2+1];
-    int changeY = data.pair[1][element*2]-data.pair[1][element*2+1];
+    int changeX = data.pair[1][element*2]-data.pair[1][element*2+1];
+    int changeY = data.pair[0][element*2]-data.pair[0][element*2+1];
     int size = std::sqrt(changeX*changeX)+std::sqrt(changeY*changeY);
+    int add = -1; // 隣り合わせになるときの移動経路を調整するための変数,xの値にのみ使用
+
+    if(changeX*-1 < 0)
+    {
+        add = 1;
+    }
+
+    int line[2][3] = {
+        {changeX*-1, changeY*-1-1, 0}, // x y 使用できるかできないかのbool値
+        {changeX*-1+add, changeY*-1, 0}
+    }; // (x-1,y) (x,y-1) の場合を書く(この順になっている)
+    
+    // lineが正しいかどうかをmap.pairを参照し確認する (data.pair[1][0]-line[0][0] < 0)
 
     printf("\nsize: %d\n",size);
 
     if((size > 1)&&(size < data.size)) //sizeが1以下またはsizeが上限なら回転しない 6の場合 2~5
     {
-        Rotation(data, data.pair[0][element*2]+changeX, data.pair[1][element*2+1]-changeY, size);
+        printf("\nX:%d Y:%d\n",changeX*-1 ,changeY*-1);
+        printf("\nline_1:x,y:%d %d line_2:x,y:%d  %d\n",line[0][0] ,line[0][1],line[1][0] ,line[1][1]);
+
+        if(std::sqrt(line[0][0]*line[0][0])+std::sqrt(line[0][1]*line[0][1])+1 == size) // 移動した直線をもとに回転する枠を作成し,前に計算した枠のサイズとあっているものを選択する
+        {
+            line[0][2] = 1;
+            printf("\nline:1 yes  line_bool:%d \n",line[0][2]);
+
+            // Rotation(data, data.pair[1][element*2] -line[0][0]-2*add, data.pair[0][element*2]+1, size); 
+            printf("\nkaiten_X,Y: %d %d\n",data.pair[1][element*2] -line[0][0]-2*add, data.pair[0][element*2]+1);
+        }
+
+        if(std::sqrt(line[1][0]*line[1][0])+std::sqrt(line[1][1]*line[1][1])+1 == size)
+        {
+            line[1][2] = 1;
+            printf("\nline:2 yes  line_bool:%d \n",line[1][2]);
+        }
     }
 
     MapPrint(data);
