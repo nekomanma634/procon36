@@ -2,7 +2,8 @@
 
 int main()
 {
-    int size = 4;
+    system("cls");
+    int size = 6;
     int element = 0;
 
     Field::Data data(size);

@@ -10,7 +10,7 @@
                 "-std=c++23",
                 "-I${workspaceFolder}/include",
                 "${workspaceFolder}/include/*.cpp", //includeフォルダー内のすべての .cpp ファイルをコンパイル
-                "${file}",
+                "${workspaceFolder}/src/main.cpp", // {file}にしたら現在いるファイルをコンパイルする
                 "-o",
                 "./start",
             ],

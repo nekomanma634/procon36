@@ -116,16 +116,30 @@ void Field::MakePair(Data& data, int element)
 
     if((size > 1)&&(size < data.size)) //sizeが1以下またはsizeが上限なら回転しない 6の場合 2~5
     {
+        //次の時のペアの作成は完成している(完璧)
+        // AとAでペアを作成するとき
+        // o A
+        // A o
+
         printf("\nX:%d Y:%d\n",changeX*-1 ,changeY*-1);
-        printf("\nline_1:x,y:%d %d line_2:x,y:%d  %d\n",line[0][0] ,line[0][1],line[1][0] ,line[1][1]);
+        printf("\nline_1:x,y:(%d %d) line_2:x,y:(%d %d)\n",line[0][0] ,line[0][1],line[1][0] ,line[1][1]);
 
         if(std::sqrt(line[0][0]*line[0][0])+std::sqrt(line[0][1]*line[0][1])+1 == size) // 移動した直線をもとに回転する枠を作成し,前に計算した枠のサイズとあっているものを選択する
         {
             line[0][2] = 1;
             printf("\nline:1 yes  line_bool:%d \n",line[0][2]);
 
-            // Rotation(data, data.pair[1][element*2] -line[0][0]-2*add, data.pair[0][element*2]+1, size); 
-            printf("\nkaiten_X,Y: %d %d\n",data.pair[1][element*2] -line[0][0]-2*add, data.pair[0][element*2]+1);
+            printf("\nkaiten_X,Y: %d %d\n",data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2]); // パターン_1
+            printf("kaiten_2_X,Y: %d %d\n",data.pair[1][element*2]-(size-line[0][0])+2, data.pair[0][element*2]); // パターン_2
+
+            if(((data.pair[1][element*2]-(size-line[0][0])) >= 0)&&((data.pair[1][element*2]-(size-line[0][0])) < size)) // 0以上なら 2パターンで試す. 一つの点があるとき必ず対照的にもう一方の点も存在するため
+            {
+                Rotation(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size);
+            }
+            else if(((data.pair[1][element*2]-(size-line[0][0])+2) >= 0)&&((data.pair[1][element*2]-(size-line[0][0])+2) < size))
+            {
+                Rotation(data, data.pair[1][element*2]-(size-line[0][0])+2, data.pair[0][element*2], size);
+            }
         }
 
         if(std::sqrt(line[1][0]*line[1][0])+std::sqrt(line[1][1]*line[1][1])+1 == size)
