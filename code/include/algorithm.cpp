@@ -96,23 +96,13 @@ void Field::MakePair(Data& data, int element)
 {
     int changeX = data.pair[0][element*2]-data.pair[0][element*2+1];
     int changeY = data.pair[1][element*2]-data.pair[1][element*2+1];
-    int size = 0;
-
-    if((changeX*changeX == 1)&&(changeY*changeY == 1))
-    {
-        size = changeX*changeX+changeY*changeY;
-    }
-    else
-    {
-        size = std::sqrt(changeX*changeX)+std::sqrt(changeY*changeY);
-    }
+    int size = std::sqrt(changeX*changeX)+std::sqrt(changeY*changeY);
 
     printf("\nsize: %d\n",size);
 
-    if(size > 1) //sizeが1以下なら回転しない 
+    if((size > 1)&&(size < data.size)) //sizeが1以下またはsizeが上限なら回転しない 6の場合 2~5
     {
         Rotation(data, data.pair[0][element*2]+changeX, data.pair[1][element*2+1]-changeY, size);
-        //回転　元の座標+変異
     }
 
     MapPrint(data);
