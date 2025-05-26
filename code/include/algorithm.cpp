@@ -118,8 +118,13 @@ void Field::MakePair(Data& data, int element)
     {
         //次の時のペアの作成は完成している(完璧)
         // AとAでペアを作成するとき
-        // o A
+        //
         // A o
+        // o A
+        //
+        // A o
+        // o o
+        // o A
 
         printf("\nX:%d Y:%d\n",changeX*-1 ,changeY*-1);
         printf("\nline_1:x,y:(%d %d) line_2:x,y:(%d %d)\n",line[0][0] ,line[0][1],line[1][0] ,line[1][1]);
