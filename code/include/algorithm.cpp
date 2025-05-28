@@ -105,7 +105,7 @@ void Field::MakePair(Data& data, int element)
         add = 1;
     }
 
-    int line[2][3] = {
+    int line[2][3] = { // 単純な変異(そろえる数の位置は含まない)
         {changeX*-1, changeY*-1-1, 0}, // x y 使用できるかできないかのbool値
         {changeX*-1+add, changeY*-1, 0}
     }; // (x-1,y) (x,y-1) の場合を書く(この順になっている)
@@ -116,41 +116,56 @@ void Field::MakePair(Data& data, int element)
 
     if((size > 1)&&(size < data.size)) //sizeが1以下またはsizeが上限なら回転しない 6の場合 2~5
     {
-        //次の時のペアの作成は完成している(完璧)
-        // AとAでペアを作成するとき
-        //
-        // A o
-        // o A
-        //
-        // A o
-        // o o
-        // o A
-
-        printf("\nX:%d Y:%d\n",changeX*-1 ,changeY*-1);
-        printf("\nline_1:x,y:(%d %d) line_2:x,y:(%d %d)\n",line[0][0] ,line[0][1],line[1][0] ,line[1][1]);
-
-        if(std::sqrt(line[0][0]*line[0][0])+std::sqrt(line[0][1]*line[0][1])+1 == size) // 移動した直線をもとに回転する枠を作成し,前に計算した枠のサイズとあっているものを選択する
+        if(data.pair[0][element*2] == data.pair[0][element*2+1]) // y = y'
         {
-            line[0][2] = 1;
-            printf("\nline:1 yes  line_bool:%d \n",line[0][2]);
+            printf("\ny = y'\n");
 
-            printf("\nkaiten_X,Y: %d %d\n",data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2]); // パターン_1
-            printf("kaiten_2_X,Y: %d %d\n",data.pair[1][element*2]-(size-line[0][0])+2, data.pair[0][element*2]); // パターン_2
-
-            if(((data.pair[1][element*2]-(size-line[0][0])) >= 0)&&((data.pair[1][element*2]-(size-line[0][0])) < size)) // 0以上なら 2パターンで試す. 一つの点があるとき必ず対照的にもう一方の点も存在するため
+            if(data.pair[1][element*2] < data.pair[1][element*2+1]) // x < x' (右に移動)
             {
-                Rotation(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size);
+                printf("\nx < x'\n");
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2], data.pair[0][element*2], size);
+                Rotation(data, data.pair[1][element*2], data.pair[0][element*2], size);
             }
-            else if(((data.pair[1][element*2]-(size-line[0][0])+2) >= 0)&&((data.pair[1][element*2]-(size-line[0][0])+2) < size))
+            else if(data.pair[1][element*2] > data.pair[1][element*2+1]) // x > x' (左に移動_いらない)
             {
-                Rotation(data, data.pair[1][element*2]-(size-line[0][0])+2, data.pair[0][element*2], size);
+                printf("\nx > x'\n");
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-(size-1), data.pair[0][element*2]-(size-1), size);
+                Rotation(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2]-(size-1), size);
             }
         }
-
-        if(std::sqrt(line[1][0]*line[1][0])+std::sqrt(line[1][1]*line[1][1])+1 == size)
+        else if(data.pair[1][element*2] == data.pair[1][element*2+1]) // x = x'
         {
-            line[1][2] = 1;
-            printf("\nline:2 yes  line_bool:%d \n",line[1][2]);
+            printf("\nx = x'\n");
+
+            if(data.pair[0][element*2] < data.pair[0][element*2+1]) // y < y' (下に移動)
+            {
+                printf("\ny < y'\n");
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
+                Rotation(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
+            }
+            else if(data.pair[0][element*2] > data.pair[0][element*2]) // y > y' (上に移動_いらない)
+            {
+                printf("\ny > y'\n");
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2], data.pair[0][element*2]-(size-1), size);
+                Rotation(data, data.pair[1][element*2], data.pair[0][element*2]-(size-1), size);
+            }
+        }
+        else if(data.pair[1][element*2] > data.pair[1][element*2+1]) // y > y'
+        {
+            printf("\nx = x'\n");
+
+            if(data.pair[0][element*2] < data.pair[0][element*2+1]) // x < x' (下に移動)
+            {
+                printf("\nx < x'\n");
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-size, data.pair[0][element*2]-size, size);
+                Rotation(data, data.pair[1][element*2]-size, data.pair[0][element*2]-size, size);
+            }
+            else if(data.pair[0][element*2] > data.pair[0][element*2]) // x > x' (上に移動_いらない)
+            {
+                printf("\nx > x'\n");
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2], data.pair[0][element*2]-(size-1), size);
+                Rotation(data, data.pair[1][element*2], data.pair[0][element*2]-(size-1), size);
+            }
         }
     }
 
