@@ -23,12 +23,13 @@ class Logic
 class Field : public  Logic // Logicをpublic継承
 {
     public:
-        void MapInit(Data& data);
-        void MapPrint(Data& data);
-        void Rotation(Data& data, int x, int y, int size);
-        void SearchPair(Data& data);
-        void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index);
-        void MakePair(Data& data, int element);
+        void MapInit(Data& data); // 仮マップの作成
+        void MapPrint(Data& data); // マップをコンソール上に描画
+        void Rotation(Data& data, int x, int y, int size); // 回転させる関数
+        void SearchPair(Data& data); // ペアの座標を要素をもとに二次元行列にソートし,わかりやすくまとめる関数
+        void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index); // コンソール上にSearchPairの情報を書き込む
+        void MakePair(Data& data, int element); // 要素をもとにペアの作成
+        int PairSizeJudge(Data& data, int x, int y, int size); // ペアを作る際に本当に作れるかの判定
 };
 
 #endif //INCLUDELIST_HPP

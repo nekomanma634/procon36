@@ -3,7 +3,7 @@
 int main()
 {
     system("cls");
-    int size = 7;
+    int size = 8;
     int element = 0;
 
     Field::Data data(size);
@@ -11,9 +11,6 @@ int main()
 
     Function.MapInit(data);
     Function.MapPrint(data);
-
-    // Function.Rotation(data, 0, 0, 4); // x,y,sizeを保存する
-    // Function.MapPrint(data);
 
     Function.SearchPair(data);
 
