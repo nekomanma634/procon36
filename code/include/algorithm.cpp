@@ -88,9 +88,6 @@ void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     }
 
     data.pair = NewPair; // 新しいソート済みデータを元の data.pair に代入 (ディープコピーされる)
-
-    Field func;
-    func.SearchPairCheck(data,index);
 }
 
 void Field::MakePair(Data& data, int element)
@@ -114,7 +111,7 @@ void Field::MakePair(Data& data, int element)
 
     printf("\nsize: %d\n",size);
 
-    if((size > 1)&&(size < data.size)) //sizeが1以下またはsizeが上限なら回転しない 6の場合 2~5
+    if((size > 1)&&(size < data.size)) //sizeが1以下,sizeが上限なら回転しない 6の場合 2~5
     {
         if(data.pair[0][element*2] == data.pair[0][element*2+1]) // y = y'
         {
@@ -126,12 +123,6 @@ void Field::MakePair(Data& data, int element)
                 printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2], data.pair[0][element*2], size);
                 Rotation(data, data.pair[1][element*2], data.pair[0][element*2], size);
             }
-            else if(data.pair[1][element*2] > data.pair[1][element*2+1]) // x > x' (左に移動_いらない)
-            {
-                printf("\nx > x'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-(size-1), data.pair[0][element*2]-(size-1), size);
-                Rotation(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2]-(size-1), size);
-            }
         }
         else if(data.pair[1][element*2] == data.pair[1][element*2+1]) // x = x'
         {
@@ -142,12 +133,6 @@ void Field::MakePair(Data& data, int element)
                 printf("\ny < y'\n");
                 printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
                 Rotation(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
-            }
-            else if(data.pair[0][element*2] > data.pair[0][element*2+1]) // y > y' (上に移動_いらない)
-            {
-                printf("\ny > y'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2], data.pair[0][element*2]-(size-1), size);
-                Rotation(data, data.pair[1][element*2], data.pair[0][element*2]-(size-1), size);
             }
         }
         else if(data.pair[0][element*2] < data.pair[0][element*2+1]) // y < y' (y軸下方向_移動する点から見て下方向)
@@ -163,8 +148,8 @@ void Field::MakePair(Data& data, int element)
             else if(data.pair[1][element*2] > data.pair[1][element*2+1]) // x > x' (左下に移動)
             {
                 printf("\nx > x'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]+line[0][0], data.pair[0][element*2]+line[1][1], size);
-                Rotation(data,  data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size);
+                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size);
+                Rotation(data,  data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size);
             }
         }
     }
