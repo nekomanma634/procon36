@@ -9,21 +9,21 @@ stateDiagram-v2
         [*] --> Mapinit
         state if <<choice>>
 
-        state SearchPair {
-            
+        state SearchPair_function {
+
             [*] --> data.map_1
             state if_SearchPair <<choice>>
-            if_SearchPair --> data.map_1
-            data.map_1 --> data.pair_1
+            if_SearchPair --> data.map_1: can find pair
+            data.map_1 --> data.pair_1: assignment
             data.pair_1 --> if_SearchPair
-            if_SearchPair --> [*]
+            if_SearchPair --> [*]:can't find pair
 
                 note left of data.map_1
                     all data.map is same.
                 end note
         }
         
-        state MakePair {
+        state MakePair_function {
             state if_MakePair <<choice>>
 
             [*] --> a
@@ -36,11 +36,9 @@ stateDiagram-v2
             [*] --> [*]
         }
 
-        hogehogehogehogehoge
-
-        Mapinit --> SearchPair
-        SearchPair --> MakePair
-        MakePair --> MovePair
+        Mapinit --> SearchPair_function
+        SearchPair_function --> MakePair_function
+        MakePair_function --> MovePair
         MovePair --> if
         if --> SearchPair:can create pair
 
