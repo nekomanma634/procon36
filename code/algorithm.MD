@@ -4,8 +4,8 @@ stateDiagram-v2
 
     state Algorithm_A
     {
-        direction LR
-        
+        direction TB
+
         [*] --> Mapinit
         state if <<choice>>
 
