@@ -1,21 +1,21 @@
 ```mermaid
 
 stateDiagram-v2
-direction LR
 
     state Algorithm_A
     {
-        state if <<choice>>
-
+        direction LR
+        
         [*] --> Mapinit
+        state if <<choice>>
 
         Mapinit --> SearchPair
         SearchPair --> MakePair
         MakePair --> MovePair
         MovePair --> if
-        if --> SearchPair
+        if --> SearchPair:can create pair
 
-        if --> [*]
+        if --> [*]:can not create pair
     }
 
 ```
