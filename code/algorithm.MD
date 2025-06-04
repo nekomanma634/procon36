@@ -40,7 +40,8 @@ stateDiagram-v2
         SearchPair_function --> MakePair_function
         MakePair_function --> MovePair
         MovePair --> if
-        if --> SearchPair:can create pair
+        if --> SearchPair_function:can create pair
+        hogehogejettosutoream
 
         if --> [*]:can not create pair
     }

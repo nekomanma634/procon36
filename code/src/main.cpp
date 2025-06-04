@@ -2,21 +2,11 @@
 
 int main()
 {
-    system("cls");
-    int size = 8;
-    int element = 0;
+    int ti = clock();
 
-    Field::Data data(size);
-    Field Function;
+    Algorithm *m = new TypeA;
+    m -> MyTeamAlgorithm();
 
-    Function.MapInit(data);
-    Function.MapPrint(data);
-
-    Function.SearchPair(data);
-
-    std::cin >> element;
-
-    Function.MakePair(data,element);
-
+    printf("Execution Time: %.4lf sec\n\n", 1.0 * (clock() - ti) / CLOCKS_PER_SEC);
     return 0;
 }

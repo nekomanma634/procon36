@@ -1,6 +1,6 @@
 #include <IncludeList.hpp>
 
-void Field::MapInit(Data& data)
+void Logic::MapInit(Data& data)
 {
     std::vector<int> random;
     int n = 0;
@@ -30,7 +30,7 @@ void Field::MapInit(Data& data)
     }
 }
 
-void Field::MapPrint(Data& data)
+void Logic::MapPrint(Data& data)
 {
     // system("cls");
     printf("\n\n");

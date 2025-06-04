@@ -1,6 +1,6 @@
 #include <IncludeList.hpp>
 
-void Field::Rotation(Data& data, int x, int y, int size)
+void Logic::Rotation(Data& data, int x, int y, int size)
 {
     std::vector<int> temp(size-1); // 外周を回転させる
 
@@ -24,7 +24,7 @@ void Field::Rotation(Data& data, int x, int y, int size)
     }
 }
 
-void Field::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
+void Logic::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
 {
     printf("\ny: ");
     for(int i = 0; i < data.size*data.size; i++)
@@ -54,7 +54,7 @@ void Field::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
     printf("\n");
 }
 
-void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にしてy軸にy,x,要素 の順にして並べ替える mapを左から右で見て判定 (->) の繰り返し
+void Logic::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にしてy軸にy,x,要素 の順にして並べ替える mapを左から右で見て判定 (->) の繰り返し
 {
     int Ycoord = 0;
     int Xcoord = 0;
@@ -62,9 +62,9 @@ void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     std::vector<std::pair<int,int>> index(data.size*data.size); // 要素　番地
     std::vector<std::vector<int>> temp(2, std::vector<int>(data.size * data.size));
 
-    for(size_t i = 0; i < data.size; i++)
+    for(int i = 0; i < data.size; i++)
     {
-        for(size_t j = 0; j < data.size; j++)
+        for(int j = 0; j < data.size; j++)
         {
             data.pair[0][data.size*i+j] = Ycoord; // y
             data.pair[1][data.size*i+j] = Xcoord; // x
@@ -80,7 +80,7 @@ void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
 
     std::vector<std::vector<int>> NewPair(3, std::vector<int>(data.size * data.size));
 
-    for(size_t i = 0; i < data.size * data.size; i++) // index -> NewPair -> data.pair
+    for(int i = 0; i < data.size * data.size; i++) // index -> NewPair -> data.pair
     {
         NewPair[0][i] = data.pair[0][index[i].second]; // ソート順にy座標を格納  index[i].second は、ソートされた後の i 番目の要素が元のどの位置にあったかを示す
         NewPair[1][i] = data.pair[1][index[i].second]; // ソート順にx座標を格納
@@ -91,7 +91,7 @@ void Field::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     // SearchPairCheck(data,index);
 }
 
-int Field::PairSizeJudge(Data& data, int x, int y, int size)
+int Logic::PairSizeJudge(Data& data, int x, int y, int size)
 {
     if((x+size > data.size)||(x < 0))
     {
@@ -105,11 +105,11 @@ int Field::PairSizeJudge(Data& data, int x, int y, int size)
     return 0;
 }
 
-void Field::MakePair(Data& data, int element)
+void Logic::MakePair(Data& data, int element)
 {
     int changeX = data.pair[1][element*2]-data.pair[1][element*2+1]; // x-x'
     int changeY = data.pair[0][element*2]-data.pair[0][element*2+1]; // y-y'
-    int size = std::sqrt(changeX*changeX)+std::sqrt(changeY*changeY);
+    int size = abs(changeX)+abs(changeY);
 
     int line[1][2] = {changeX*-1, changeY*-1-1}; // 単純な変異(そろえる数の位置は含まない) x y
 
@@ -174,5 +174,5 @@ void Field::MakePair(Data& data, int element)
         }
     }
 
-    MapPrint(data);
+    // MapPrint(data);
 }
