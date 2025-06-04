@@ -174,5 +174,5 @@ void Logic::MakePair(Data& data, int element)
         }
     }
 
-    // MapPrint(data);
+    MapPrint(data);
 }
