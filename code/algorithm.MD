@@ -9,6 +9,10 @@ stateDiagram-v2
         [*] --> Mapinit
         state if <<choice>>
 
+        note left of Mapinit
+            Temporary map
+        end note
+
         state SearchPair_function {
 
             [*] --> data.map_1
@@ -24,24 +28,19 @@ stateDiagram-v2
         }
         
         state MakePair_function {
+            [*] --> data.pair_2
             state if_MakePair <<choice>>
-
-            [*] --> a
+            data.pair_2 --> data.map_2
             data.map_2 --> if_MakePair
-            if_MakePair --> a
-            if_MakePair --> b
-        }
-
-        state MovePair {
-            [*] --> [*]
+            if_MakePair --> data.pair_2:can create search variable pair
+            if_MakePair --> MovePair:can not create search variable pair
+            MovePair --> [*]
         }
 
         Mapinit --> SearchPair_function
         SearchPair_function --> MakePair_function
-        MakePair_function --> MovePair
-        MovePair --> if
+        MakePair_function --> if
         if --> SearchPair_function:can create pair
-        hogehogejettosutoream
 
         if --> [*]:can not create pair
     }
