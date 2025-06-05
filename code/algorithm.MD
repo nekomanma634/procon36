@@ -30,8 +30,8 @@ stateDiagram-v2
         state MakePair_function {
             [*] --> data.pair_2
             state if_MakePair <<choice>>
-            data.pair_2 --> data.map_2
-            data.map_2 --> if_MakePair
+            data.pair_2 --> Rotate()
+            Rotate() --> if_MakePair
             if_MakePair --> data.pair_2:can create search variable pair
             if_MakePair --> MovePair:can not create search variable pair
             MovePair --> [*]
