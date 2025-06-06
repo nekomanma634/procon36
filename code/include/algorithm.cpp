@@ -23,3 +23,8 @@ void TypeA::MyTeamAlgorithm(void)
 
     Function.MakePair(data,element);
 }
+
+void TypeB::MyTeamAlgorithm(void)
+{
+    printf("hello world");
+}

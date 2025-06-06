@@ -23,7 +23,7 @@ class Logic
         void MapInit(Data& data);                                                // 仮マップの作成
         void MapPrint(Data& data);                                               // マップをコンソール上に描画
         void Rotation(Data& data, int x, int y, int size);                       // 回転させる関数
-        void SearchPair(Data& data);                                             // ペアの座標を要素をもとに二次元行列にソートし,わかりやすくまとめる関数
+        void SearchPair(Data& data);                                             // 要素をもとにペアの座標を二次元行列にソートし,わかりやすくまとめる関数
         void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index); // コンソール上にSearchPairの情報を書き込む
         void MakePair(Data& data, int element);                                  // 要素をもとにペアの作成
         int PairSizeJudge(Data& data, int x, int y, int size);                   // ペアを作る際に本当に作れるかの判定
@@ -45,6 +45,15 @@ class TypeA : public Algorithm // Algorithmをpublic継承
 
         explicit TypeA() {}
         ~TypeA() {}
+};
+
+class TypeB : public Algorithm // Algorithmをpublic継承
+{
+    public:
+        void MyTeamAlgorithm(void);
+
+        explicit TypeB() {}
+        ~TypeB() {}
 };
 
 #endif //INCLUDELIST_HPP
