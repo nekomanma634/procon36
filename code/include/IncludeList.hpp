@@ -8,6 +8,11 @@
 #include <cmath>
 #include <ctime>
 
+#define RIGHT 0
+#define DOWN 1
+#define LEFT 2
+#define UP 3
+
 class Logic
 {
     public:
@@ -23,6 +28,7 @@ class Logic
         void MapInit(Data& data);                                                // 仮マップの作成
         void MapPrint(Data& data);                                               // マップをコンソール上に描画
         void Rotation(Data& data, int x, int y, int size);                       // 回転させる関数
+        void RotationSamePoint(Data& data, int x, int y, int size, int trynum);  // 同じところを回転させる関数
         void SearchPair(Data& data);                                             // 要素をもとにペアの座標を二次元行列にソートし,わかりやすくまとめる関数
         void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index); // コンソール上にSearchPairの情報を書き込む
         void MakePair(Data& data, int element);                                  // 要素をもとにペアの作成
@@ -38,22 +44,22 @@ class Algorithm : public  Logic // Logicをpublic継承
         virtual ~Algorithm() {}
 };
 
-class TypeA : public Algorithm // Algorithmをpublic継承
+class TestType : public Algorithm // テスト用のアルゴリズム
 {
     public:
         void MyTeamAlgorithm(void);
 
-        explicit TypeA() {}
-        ~TypeA() {}
+        explicit TestType() {}
+        ~TestType() {}
 };
 
-class TypeB : public Algorithm // Algorithmをpublic継承
+class TypePower : public Algorithm // 力技で解決するアルゴリズム
 {
     public:
         void MyTeamAlgorithm(void);
 
-        explicit TypeB() {}
-        ~TypeB() {}
+        explicit TypePower() {}
+        ~TypePower() {}
 };
 
 #endif //INCLUDELIST_HPP

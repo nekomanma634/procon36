@@ -24,6 +24,14 @@ void Logic::Rotation(Data& data, int x, int y, int size)
     }
 }
 
+void Logic::RotationSamePoint(Data& data, int x, int y, int size, int trynum)
+{
+    for(int i = 0; i < trynum; i++)
+    {
+        Rotation(data, x, y, size);
+    }
+}
+
 void Logic::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
 {
     printf("\ny: ");
@@ -84,7 +92,7 @@ void Logic::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     {
         NewPair[0][i] = data.pair[0][index[i].second]; // ソート順にy座標を格納  index[i].second は、ソートされた後の i 番目の要素が元のどの位置にあったかを示す
         NewPair[1][i] = data.pair[1][index[i].second]; // ソート順にx座標を格納
-        NewPair[2][i] = index[i].first;                 // ソート後のmapの値（要素の値）を格納
+        NewPair[2][i] = index[i].first;                // ソート後のmapの値（要素の値）を格納
     }
 
     data.pair = NewPair; // 新しいソート済みデータを元の data.pair に代入 (ディープコピーされる)
@@ -110,22 +118,14 @@ void Logic::MakePair(Data& data, int element)
     int changeX = data.pair[1][element*2]-data.pair[1][element*2+1]; // x-x'
     int changeY = data.pair[0][element*2]-data.pair[0][element*2+1]; // y-y'
     int size = abs(changeX)+abs(changeY);
-
     int line[1][2] = {changeX*-1, changeY*-1-1}; // 単純な変異(そろえる数の位置は含まない) x y
-
-    printf("\nsize: %d\n",size);
 
     if((size > 1)&&(size < data.size)) //sizeが1以下,sizeが上限なら回転しない 6の場合 2~5
     {
         if(data.pair[0][element*2] == data.pair[0][element*2+1]) // y = y'
         {
-            printf("\ny = y'\n");
-
             if(data.pair[1][element*2] < data.pair[1][element*2+1]) // x < x' (右に移動)
             {
-                printf("\nx < x'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2], data.pair[0][element*2], size);
-
                 if(PairSizeJudge(data, data.pair[1][element*2], data.pair[0][element*2], size) == 0)
                 {
                     Rotation(data, data.pair[1][element*2], data.pair[0][element*2], size);
@@ -134,13 +134,8 @@ void Logic::MakePair(Data& data, int element)
         }
         else if(data.pair[1][element*2] == data.pair[1][element*2+1]) // x = x'
         {
-            printf("\nx = x'\n");
-
             if(data.pair[0][element*2] < data.pair[0][element*2+1]) // y < y' (下に移動)
             {
-                printf("\ny < y'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
-
                 if(PairSizeJudge(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size) == 0)
                 {
                     Rotation(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
@@ -149,13 +144,8 @@ void Logic::MakePair(Data& data, int element)
         }
         else if(data.pair[0][element*2] < data.pair[0][element*2+1]) // y < y' (y軸下方向_移動する点から見て下方向)
         {
-            printf("\ny < y'\n");
-
             if(data.pair[1][element*2] < data.pair[1][element*2+1]) // x < x' (右下に移動)
             {
-                printf("\nx < x'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size);
-
                 if(PairSizeJudge(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size) == 0)
                 {
                     Rotation(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size);
@@ -163,9 +153,6 @@ void Logic::MakePair(Data& data, int element)
             }
             else if(data.pair[1][element*2] > data.pair[1][element*2+1]) // x > x' (左下に移動)
             {
-                printf("\nx > x'\n");
-                printf("\nrotate, x:%d y:%d size:%d\n", data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size);
-
                 if(PairSizeJudge(data,  data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size) == 0)
                 {
                     Rotation(data,  data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size);
@@ -173,6 +160,4 @@ void Logic::MakePair(Data& data, int element)
             }
         }
     }
-
-    MapPrint(data);
 }

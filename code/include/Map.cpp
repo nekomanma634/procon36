@@ -32,7 +32,6 @@ void Logic::MapInit(Data& data)
 
 void Logic::MapPrint(Data& data)
 {
-    // system("cls");
     printf("\n\n");
 
     for(int i = 0; i < data.size; i++)
