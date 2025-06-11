@@ -10,13 +10,12 @@ void TestType::MyTeamAlgorithm(void)
     bool end = false;
 
     Logic::Data data(mapsize); //データを保存する構造体
-    Logic Function; // logicのobjectを作成
-    Function.MapInit(data);
-    Function.MapPrint(data);
+    MapInit(data);
+    MapPrint(data);
 
     while(end == false)
     {
-        Function.SearchPair(data);
+        SearchPair(data);
 
         printf("\n0_kaiten 1_makepair 2_end\n");
         std::cin >> select;
@@ -31,7 +30,7 @@ void TestType::MyTeamAlgorithm(void)
                 printf("\nx:%d y:%d size:%d\n",x, y, size);
                 Rotation(data, x, y, size);
                 
-                Function.MapPrint(data);
+                MapPrint(data);
             break;
 
             case 1:
@@ -40,7 +39,7 @@ void TestType::MyTeamAlgorithm(void)
                 printf("\nelement:%d\n",element);
                 MakePair(data, element);
                 
-                Function.MapPrint(data);
+                MapPrint(data);
             break;
 
             case 2:

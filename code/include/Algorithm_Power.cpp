@@ -8,12 +8,11 @@ void TypePower::MyTeamAlgorithm(void)
     std::vector<int> Result(4);
 
     Logic::Data data(size); //データを保存する構造体
-    Logic Function; // logicのobjectを作成
 
-    Function.MapInit(data); // メンバーを使用
-    Function.SearchPair(data);
+    MapInit(data); // メンバーを使用
+    SearchPair(data);
 
-    Function.MapPrint(data);
+    MapPrint(data);
 
     for(int i = 0; i < size/2; i++)
     {
@@ -38,5 +37,5 @@ void TypePower::MyTeamAlgorithm(void)
         }
     }
 
-    Function.MapPrint(data);
+    MapPrint(data);
 }

@@ -62,4 +62,13 @@ class TypePower : public Algorithm // 力技で解決するアルゴリズム
         ~TypePower() {}
 };
 
+class GraphAlgorithm : public Algorithm
+{
+    public:
+        void MyTeamAlgorithm(void);
+
+        explicit GraphAlgorithm() {}
+        ~GraphAlgorithm() {}
+};
+
 #endif //INCLUDELIST_HPP
