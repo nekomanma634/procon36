@@ -49,16 +49,6 @@ void Logic::SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index)
     {
         printf("%d  ",data.pair[2][i]);
     }
-    printf("\n\nindex: ");
-    for(int i = 0; i < data.size*data.size; i++)
-    {
-        printf("%d  ",index[i].first);
-    }
-    printf("\nindex i ");
-    for(int i = 0; i < data.size*data.size; i++)
-    {
-        printf("%d  ",index[i].second);
-    }
     printf("\n");
 }
 
@@ -113,28 +103,40 @@ int Logic::PairSizeJudge(Data& data, int x, int y, int size)
     return 0;
 }
 
-bool Logic::CheckPair(Logic::Data data, int element)
+int Logic::CheckPair(Logic::Data data, int element)
 {
     if((data.pair[0][element*2]+1 == data.pair[0][element*2+1])&&(data.pair[1][element*2] == data.pair[1][element*2+1])) // y+1 == y' (上下でペア)
     {
-        return true;
+        return HEIGHT;
     }
     else if(data.pair[0][element*2]-1 == data.pair[0][element*2+1]&&(data.pair[1][element*2] == data.pair[1][element*2+1])) // y-1 == y' (上下でペア)
     {
-        return true;
+        return HEIGHT;
     }
     else if(data.pair[1][element*2]+1 == data.pair[1][element*2+1]&&(data.pair[0][element*2] == data.pair[0][element*2+1])) // x+1 == x' (左右でペア)
     {
-        return true;
+        return WIDTH;
     }
     else if(data.pair[1][element*2]-1 == data.pair[1][element*2+1]&&(data.pair[0][element*2] == data.pair[0][element*2+1])) // x-1 == x' (左右でペア)
     {
-        return true;
+        return WIDTH;
     }
     else
     {
-        return false;
+        return 0;
     }
+}
+
+void Logic::PairInfo(Data data ,std::vector<int> &donepair, std::vector<int> &direction)
+{
+    for(int i = 0; i < data.size*data.size/2; i++)
+    {
+        donepair[i] = (CheckPair(data, i) != false) ? i : -1; // ペアができている要素を配列に入れる　できてなければ-1を入れる
+        direction[i] = CheckPair(data, i);
+    }
+
+    auto PartitionPoint = std::stable_partition(donepair.begin(), donepair.end(), [&](int n){return n != -1;}); // 数字が入っていればいらない数を左に寄せる
+    auto PartitionPointD = std::stable_partition(direction.begin(), direction.end(), [&](int n){return n != 0;}); // 数字が入っていればいらない数を左に寄せる
 }
 
 void Logic::MakePair(Data& data, int element)
