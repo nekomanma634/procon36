@@ -33,6 +33,7 @@ class Logic
         void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index); // コンソール上にSearchPairの情報を書き込む
         void MakePair(Data& data, int element);                                  // 要素をもとにペアの作成
         int PairSizeJudge(Data& data, int x, int y, int size);                   // ペアを作る際に本当に作れるかの判定
+        bool CheckPair(Logic::Data data, int element);                           // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
 };
 
 class Algorithm : public  Logic // Logicをpublic継承

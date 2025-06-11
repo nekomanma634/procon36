@@ -113,6 +113,30 @@ int Logic::PairSizeJudge(Data& data, int x, int y, int size)
     return 0;
 }
 
+bool Logic::CheckPair(Logic::Data data, int element)
+{
+    if((data.pair[0][element*2]+1 == data.pair[0][element*2+1])&&(data.pair[1][element*2] == data.pair[1][element*2+1])) // y+1 == y' (上下でペア)
+    {
+        return true;
+    }
+    else if(data.pair[0][element*2]-1 == data.pair[0][element*2+1]&&(data.pair[1][element*2] == data.pair[1][element*2+1])) // y-1 == y' (上下でペア)
+    {
+        return true;
+    }
+    else if(data.pair[1][element*2]+1 == data.pair[1][element*2+1]&&(data.pair[0][element*2] == data.pair[0][element*2+1])) // x+1 == x' (左右でペア)
+    {
+        return true;
+    }
+    else if(data.pair[1][element*2]-1 == data.pair[1][element*2+1]&&(data.pair[0][element*2] == data.pair[0][element*2+1])) // x-1 == x' (左右でペア)
+    {
+        return true;
+    }
+    else
+    {
+        return false;
+    }
+}
+
 void Logic::MakePair(Data& data, int element)
 {
     int changeX = data.pair[1][element*2]-data.pair[1][element*2+1]; // x-x'
