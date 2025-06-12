@@ -7,6 +7,9 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
+#include <numeric>
+#include <future>
+#include <chrono>
 
 #define HEIGHT 11
 #define WIDTH 10
