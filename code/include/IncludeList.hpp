@@ -36,6 +36,7 @@ class Logic
         void PairInfo(Data data, std::vector<int> &donepair, std::vector<int> &direction);      // 完成しているペアの要素の取り出しと,完成しているペアの向きを取り出す関数
         int PairSizeJudge(Data& data, int x, int y, int size);                                  // ペアを作る際に本当に作れるかの判定
         int CheckPair(Logic::Data data, int element);                                           // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
+        void MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> direction);
 };
 
 class Algorithm : public  Logic // Logicをpublic継承

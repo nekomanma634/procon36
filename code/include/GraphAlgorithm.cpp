@@ -1,10 +1,29 @@
 #include <IncludeList.hpp>
 
-void MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> direction)
+std::vector<std::vector<int>> SearchPointPair(Logic::Data data, int element)
+{
+    int Ax,Ay,Bx,By;
+    std::vector<std::vector<int>> result(2, std::vector<int>(2));
+
+    Ay = data.pair[0][element*2];
+    By = data.pair[0][element*2+1];
+    Ax = data.pair[1][element*2];
+    Bx = data.pair[1][element*2+1];
+
+    result[0][0] = Ay;
+    result[0][1] = Ax;
+    result[1][0] = By;
+    result[1][1] = Bx;
+
+    return result;
+}
+
+void Logic::MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> direction)
 {
     int count = 0; // すでにできているペアの数
-    std::vector<std::vector<int>> currentmap;
+    Logic::Data logicdata(data.size);
     std::vector<std::vector<int>> conceivable; // 考えられる変更後のマップ
+    std::vector<std::vector<int>> pairpoint(2,std::vector<int>(2));
 
     for(int i = 0; i < data.size*data.size/2; i++)
     {
@@ -13,19 +32,24 @@ void MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> 
 
     if(count > 0) // ペアができているならば実行する
     {
-        currentmap.assign(data.map.begin(), data.map.end()); // mapの状態を代入
+        logicdata.map.assign(data.map.begin(), data.map.end()); // mapの状態を代入
 
         printf("\n\n");
         for(int i = 0; i < data.size; i++)
         {
             for(int j = 0; j < data.size; j++)
             {
-                printf("%d    ",currentmap[i][j]);
+                printf("%d    ",logicdata.map[i][j]);
             }
             printf("\n\n");
         }
 
-        //
+        for(int i = 0; i < count; i++)
+        {
+            pairpoint = SearchPointPair(data, donepair[i]);
+        }
+        // printf("\n\npair point   x::%d %d y::%d %d\n\n", pairpoint[0][1],pairpoint[1][1],pairpoint[0][0],pairpoint[1][0]);
+
     }
     printf("\n\ncount pair:%d\n\n",count);
 }
@@ -35,6 +59,7 @@ void GraphAlgorithm::MyTeamAlgorithm(void) // 2nのすべての数字におけ�
     int size = 4;
     std::vector<int> donepair(size*size/2); // 既にできているペアの要素
     std::vector<int> direction(size*size/2); // 既にできているペアの向き
+    std::vector<std::vector<int>> pairpoint(2,std::vector<int>(2));
 
     Logic::Data data(size);
 
