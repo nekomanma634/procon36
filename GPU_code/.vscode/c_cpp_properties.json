@@ -1,0 +1,20 @@
+{
+  "configurations": [
+    {
+      "name": "windows-gcc-x64",
+      "includePath": [
+        "${workspaceFolder}/**",
+        "D:/data/Main/libtorch_file/linux/libtorch/include",
+        "D:/data/Main/libtorch_file/linux/libtorch/include/torch/csrc/api/include"
+      ],
+      "compilerPath": "C:/new_mingw/mingw64/bin/gcc.exe",
+      "cStandard": "${default}",
+      "cppStandard": "${default}",
+      "intelliSenseMode": "windows-gcc-x64",
+      "compilerArgs": [
+        ""
+      ]
+    }
+  ],
+  "version": 4
+}
