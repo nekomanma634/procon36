@@ -77,6 +77,60 @@ class GraphAlgorithm : public Algorithm
 
 class MCGA : public Algorithm
 {
+    private:
+    struct Individual // 個体の作成
+    {
+        Logic::Data genedata; // genedata <- Individual内で使用するLogic::Data
+        std::vector<std::vector<int>> genemap;  // 遺伝子 (遺伝子に振り分けられたマップ)
+        std::vector<std::vector<int>> gene;     // 遺伝子 (回転座標と大きさ y:回転のy座標,回転のx座標,回転範囲 x:手数)
+        int movenum; // 手数
+        double fitness; // 適応度
+
+        void GeneMapInit(const Logic::Data& data) // constで誤ってdataの内容を書き換えないようにする
+        {
+            for(int i = 0; i < data.size; i++)
+            {
+                for(int j = 0; j < data.size; j++)
+                {
+                    genemap[i][j] = data.map[i][j];
+                }
+            }
+        }
+
+        Individual(Logic::Data data, int move): // コンストラクタ g <- 手数
+            genedata(data),
+            movenum(move),
+            gene(3, std::vector<int>(move)),
+            fitness(0.0),
+            genemap(data.size, std::vector<int>(data.size))
+            {
+                GeneMapInit(data);
+            }
+
+        void CalculateFitness(int Tmove) // Tmove <- 実際に動かした手数 適応度の計算関数 ペアがすべてできている: +0.5, できていない -0.5
+        {
+            Logic logic;
+            std::vector<int> donepair(genedata.size*genedata.size/2);
+            std::vector<int> direction(genedata.size*genedata.size/2);
+            int count = 0;
+            double fitnessMovenum = (double)(3000-Tmove)/10000 * (double)10000/3000 * (double)0.5;
+            double fitnesspair = 0.0;
+
+            logic.SearchPair(genedata);
+            logic.PairInfo(genedata, donepair, direction);
+
+            for(int i = 0; i < genedata.size*genedata.size/2; i++)
+            {
+                (donepair[i] != -1) ? count++ : 0;
+            }
+
+            fitnesspair = (count == genedata.size*genedata.size/2) ? (double)0.5 : (double)0.0;
+
+            fitness = (double)fitnesspair+(double)fitnessMovenum;
+            // printf("\n\n\n%f\n\n\n",fitness);
+        }
+    };
+
     public:
         void MyTeamAlgorithm(void);
 
