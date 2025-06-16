@@ -7,9 +7,9 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
-#include <numeric>
-#include <future>
-#include <chrono>
+// #include <numeric>
+// #include <future>
+// #include <chrono>
 
 #define HEIGHT 11
 #define WIDTH 10
@@ -73,6 +73,15 @@ class GraphAlgorithm : public Algorithm
 
         explicit GraphAlgorithm() {}
         ~GraphAlgorithm() {}
+};
+
+class MCGA : public Algorithm
+{
+    public:
+        void MyTeamAlgorithm(void);
+
+        explicit MCGA() {}
+        ~MCGA() {}
 };
 
 #endif //INCLUDELIST_HPP
