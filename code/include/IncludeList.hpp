@@ -83,7 +83,7 @@ class MCGA : public Algorithm
         Logic::Data genedata; // genedata <- Individual内で使用するLogic::Data
         std::vector<std::vector<int>> genemap;  // 遺伝子 (遺伝子に振り分けられたマップ)
         std::vector<std::vector<int>> gene;     // 遺伝子 (回転座標と大きさ y:回転のy座標,回転のx座標,回転範囲 x:手数)
-        int maxmove; // 手数
+        int movement; // 手数
         double fitness; // 適応度
 
         void GeneMapInit(const Logic::Data& data) // constで誤ってdataの内容を書き換えないようにする
@@ -97,10 +97,10 @@ class MCGA : public Algorithm
             }
         }
 
-        Individual(Logic::Data data, int move): // コンストラクタ g <- 手数
+        Individual(Logic::Data data, int maxmove): // コンストラクタ g <- 手数
             genedata(data),
-            maxmove(move),
-            gene(3, std::vector<int>(move)),
+            movement(0),
+            gene(3, std::vector<int>(maxmove)),
             fitness(0.0),
             genemap(data.size, std::vector<int>(data.size))
             {
@@ -127,11 +127,30 @@ class MCGA : public Algorithm
             fitnesspair = (count == genedata.size*genedata.size/2) ? (double)0.5 : (double)0.0;
 
             fitness = (double)fitnesspair+(double)fitnessMovenum;
-            printf("\n\n\n%f\n\n\n",fitness);
+            // printf("\n\n\n%f\n\n\n",fitness);
         }
     };
 
-    void RunGA(Logic::Data data, MCGA::Individual individual);
+    struct GAParameters
+    {
+        int populationSize;     // 個体群のサイズ
+        int geneMin;            // 遺伝子の最小値
+        int geneMax;            // 遺伝子の最大値
+        int maxGenerations;     // 最大世代数
+        double crossoverRate;   // 交差率 (0.0 <-> 1.0)
+        double mutationRate;    // 突然変異率 (0.0 <-> 1.0)
+
+        GAParameters(int PopulationSize, int GeneMin, int GeneMax, int MaxGenerations, double CrossOverRate, double MutationRate) :
+        populationSize(PopulationSize),
+        geneMin(GeneMin),
+        geneMax(GeneMax),
+        maxGenerations(MaxGenerations),
+        crossoverRate(CrossOverRate),
+        mutationRate(MutationRate) {}
+    };
+
+    void GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
+    void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);
 
     public:
         void MyTeamAlgorithm(void);

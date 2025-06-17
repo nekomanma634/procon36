@@ -13,31 +13,24 @@ void GenePrint(Logic::Data data, std::vector<std::vector<int>> genemap)
     printf("\n\n\n");
 }
 
-struct GAParameters
+void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
-    int populationSize;     // 個体群のサイズ
-    int geneMin;            // 遺伝子の最小値
-    int geneMax;            // 遺伝子の最大値
-    int maxGenerations;     // 最大世代数
-    double crossoverRate;   // 交差率 (0.0 <-> 1.0)
-    double mutationRate;    // 突然変異率 (0.0 <-> 1.0)
+    population.reserve(parameters.populationSize); // 個体群の個数の設定
 
-    GAParameters(int PopulationSize, int GeneMin, int GeneMax, int MaxGenerations, double CrossOverRate, double MutationRate) :
-    populationSize(PopulationSize),
-    geneMin(GeneMin),
-    geneMax(GeneMax),
-    maxGenerations(MaxGenerations),
-    crossoverRate(CrossOverRate),
-    mutationRate(MutationRate) {}
-};
+    for(int i = 0; i < parameters.populationSize; ++i) // 個体群のそれぞれの要素の設定
+    {
+        population.emplace_back(data, parameters.crossoverRate);
+    }
+}
 
-void MCGA::RunGA(Logic::Data data, MCGA::Individual individual)
+void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
+    GeneticAlgorithm(data, population, parameters);
     MapPrint(data);
     printf("\n\n\ngene print\n\n\n");
-    GenePrint(data, individual.genemap);
+    GenePrint(data, population[0].genemap);
 
-    individual.CalculateFitness(1500, individual.maxmove); // 実際に動かした手数を入れる
+    population[0].CalculateFitness(population[0].movement, parameters.geneMax); // 実際に動かした手数を入れる
 }
 
 void MCGA::MyTeamAlgorithm()
@@ -47,8 +40,8 @@ void MCGA::MyTeamAlgorithm()
     Logic::Data data(size);
     MapInit(data);
 
-    GAParameters parameters(50, 0, 2000, 100, 0.8, 0.1);
-
-    MCGA::Individual individual(data, parameters.geneMax); // Logic::Dataと上限手数
-    RunGA(data, individual);
+    GAParameters parameters(10, 0, 100, 10, 0.8, 0.1); // 個体群のサイズ 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
+    
+    RunGA(data, population, parameters);
 }
