@@ -83,7 +83,7 @@ class MCGA : public Algorithm
         Logic::Data genedata; // genedata <- Individual内で使用するLogic::Data
         std::vector<std::vector<int>> genemap;  // 遺伝子 (遺伝子に振り分けられたマップ)
         std::vector<std::vector<int>> gene;     // 遺伝子 (回転座標と大きさ y:回転のy座標,回転のx座標,回転範囲 x:手数)
-        int movenum; // 手数
+        int maxmove; // 手数
         double fitness; // 適応度
 
         void GeneMapInit(const Logic::Data& data) // constで誤ってdataの内容を書き換えないようにする
@@ -99,7 +99,7 @@ class MCGA : public Algorithm
 
         Individual(Logic::Data data, int move): // コンストラクタ g <- 手数
             genedata(data),
-            movenum(move),
+            maxmove(move),
             gene(3, std::vector<int>(move)),
             fitness(0.0),
             genemap(data.size, std::vector<int>(data.size))
@@ -107,13 +107,13 @@ class MCGA : public Algorithm
                 GeneMapInit(data);
             }
 
-        void CalculateFitness(int Tmove) // Tmove <- 実際に動かした手数 適応度の計算関数 ペアがすべてできている: +0.5, できていない -0.5
+        void CalculateFitness(int Tmove, int maxMove) // Tmove <- 実際に動かした手数 適応度の計算関数 ペアがすべてできている: +0.5, できていない -0.5
         {
             Logic logic;
             std::vector<int> donepair(genedata.size*genedata.size/2);
             std::vector<int> direction(genedata.size*genedata.size/2);
             int count = 0;
-            double fitnessMovenum = (double)(3000-Tmove)/10000 * (double)10000/3000 * (double)0.5;
+            double fitnessMovenum = (double)(maxMove-Tmove)/10000 * (double)10000/maxMove * (double)0.5;
             double fitnesspair = 0.0;
 
             logic.SearchPair(genedata);
@@ -127,9 +127,11 @@ class MCGA : public Algorithm
             fitnesspair = (count == genedata.size*genedata.size/2) ? (double)0.5 : (double)0.0;
 
             fitness = (double)fitnesspair+(double)fitnessMovenum;
-            // printf("\n\n\n%f\n\n\n",fitness);
+            printf("\n\n\n%f\n\n\n",fitness);
         }
     };
+
+    void RunGA(Logic::Data data, MCGA::Individual individual);
 
     public:
         void MyTeamAlgorithm(void);
