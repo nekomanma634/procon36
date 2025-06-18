@@ -30,6 +30,8 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
     printf("\n\n\ngene print\n\n\n");
     GenePrint(data, population[0].genemap);
 
+    population[0].movement = 15;
+
     population[0].CalculateFitness(population[0].movement, parameters.geneMax); // 実際に動かした手数を入れる
 }
 
@@ -40,8 +42,8 @@ void MCGA::MyTeamAlgorithm()
     Logic::Data data(size);
     MapInit(data);
 
-    GAParameters parameters(10, 0, 100, 10, 0.8, 0.1); // 個体群のサイズ 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(10, 0, 30, 10, 0.8, 0.1); // 個体群のサイズ 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
-    
+
     RunGA(data, population, parameters);
 }

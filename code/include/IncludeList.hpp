@@ -127,7 +127,7 @@ class MCGA : public Algorithm
             fitnesspair = (count == genedata.size*genedata.size/2) ? (double)0.5 : (double)0.0;
 
             fitness = (double)fitnesspair+(double)fitnessMovenum;
-            // printf("\n\n\n%f\n\n\n",fitness);
+            printf("\n\n\n%f\n\n\n",fitness);
         }
     };
 
