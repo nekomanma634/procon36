@@ -15,6 +15,7 @@ void GenePrint(Logic::Data data, std::vector<std::vector<int>> genemap)
 
 void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
+    std::vector<int> rotatePint;
     population.reserve(parameters.populationSize); // 個体群の個数の設定
 
     for(int i = 0; i < parameters.populationSize; ++i) // 個体群のそれぞれの要素の設定
@@ -101,6 +102,7 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
     printf("\n\n\ngene print\n\n\n");
     GenePrint(data, population[0].genemap);
 
+<<<<<<< HEAD
     std::vector<int> rotatePoint(RotateAxis(data));
     InitVector(rotatePoint);
     std::random_device rd; // 乱数の作成
@@ -113,6 +115,9 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
     GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
     printf("\nrotate point vextor size__%d\n", rotatePoint.size());
+=======
+    population[0].movement = 15;
+>>>>>>> e1fa75b5cbfda336e966abd150a136fe6c6b7381
 
     population[0].CalculateFitness(population[0].movement, parameters.geneMax); // 実際に動かした手数を入れる
 }
@@ -124,8 +129,8 @@ void MCGA::MyTeamAlgorithm()
     Logic::Data data(size);
     MapInit(data);
 
-    GAParameters parameters(10, 0, 100, 10, 0.8, 0.1); // 個体群のサイズ 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(10, 0, 30, 10, 0.8, 0.1); // 個体群のサイズ 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
-    
+
     RunGA(data, population, parameters);
 }
