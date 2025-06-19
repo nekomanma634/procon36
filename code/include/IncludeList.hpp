@@ -149,6 +149,8 @@ class MCGA : public Algorithm
         mutationRate(MutationRate) {}
     };
 
+    int RotateAxis(Logic::Data data);
+    std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum);
     void GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
     void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);
 
