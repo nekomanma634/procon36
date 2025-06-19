@@ -15,6 +15,7 @@ void GenePrint(Logic::Data data, std::vector<std::vector<int>> genemap)
 
 void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
+    std::vector<int> rotatePint;
     population.reserve(parameters.populationSize); // 個体群の個数の設定
 
     for(int i = 0; i < parameters.populationSize; ++i) // 個体群のそれぞれの要素の設定
