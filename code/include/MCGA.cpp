@@ -24,7 +24,7 @@ void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& pop
     }
 }
 
-int MCGA::RotateAxis(Logic::Data data)
+int MCGA::RotateAxis(Logic::Data data) // 回転軸の総和を出す関数
 {
     int totalAxis = 0;
 
@@ -36,7 +36,7 @@ int MCGA::RotateAxis(Logic::Data data)
     return totalAxis;
 }
 
-void InitVector(std::vector<int>& rotatePoint)
+void InitVector(std::vector<int>& rotatePoint) // 回転軸の個数のベクターの作成
 {
     for(int i = 0; i < rotatePoint.size(); i++)
     {
@@ -102,22 +102,18 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
     printf("\n\n\ngene print\n\n\n");
     GenePrint(data, population[0].genemap);
 
-<<<<<<< HEAD
     std::vector<int> rotatePoint(RotateAxis(data));
     InitVector(rotatePoint);
     std::random_device rd; // 乱数の作成
     std::mt19937 rng(rd());
     std::uniform_int_distribution<int> dist(0, rotatePoint.size()-1); // 範囲の設定
-    ConvertVector(data, rotatePoint, 13);
+    ConvertVector(data, rotatePoint, 2);
     // Rotation(population[0].genedata, dist(rng), dist(rng), dist(rng));
 
     printf("test\n\n");
     GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
     printf("\nrotate point vextor size__%d\n", rotatePoint.size());
-=======
-    population[0].movement = 15;
->>>>>>> e1fa75b5cbfda336e966abd150a136fe6c6b7381
 
     population[0].CalculateFitness(population[0].movement, parameters.geneMax); // 実際に動かした手数を入れる
 }
