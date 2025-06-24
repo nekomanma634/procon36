@@ -13,14 +13,13 @@ void GenePrint(Logic::Data data, std::vector<std::vector<int>> genemap)
     printf("\n\n\n");
 }
 
-void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
+void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters) // parametersをもとに個体の設定 (population <= 一個体)
 {
-    std::vector<int> rotatePint;
     population.reserve(parameters.populationSize); // 個体群の個数の設定
 
     for(int i = 0; i < parameters.populationSize; ++i) // 個体群のそれぞれの要素の設定
     {
-        population.emplace_back(data, parameters.crossoverRate);
+        population.emplace_back(data, parameters.geneMax); // crossoverRateが入っていたが修正
     }
 }
 
@@ -42,20 +41,13 @@ void InitVector(std::vector<int>& rotatePoint) // 回転軸の個数のベクタ
     {
         rotatePoint[i] = i; 
     }
-
-    // printf("\n\n");
-    // for(int i = 0; i < rotatePoint.size(); i++)
-    // {
-    //     printf("%d  ",rotatePoint[i]); 
-    // }
-    // printf("\n\n");
 }
 
 std::vector<int> MCGA::ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum)
 {
     int rotateSize = 0;
     bool end = false;
-    std::vector<int> result(3); // x y rotate_size
+    std::vector<int> result(3); // y x rotate_size
     std::vector<int> totalVPair(data.size-2); // マップにおける存在できる回転の大きさで分けたベクター(例:size4___9,12)
 
     for(int i = 2; i < data.size; i++)
@@ -79,33 +71,61 @@ std::vector<int> MCGA::ConvertVector(Logic::Data data, std::vector<int> rotatePo
             }
         }
     }
-    
 
-    printf("\n\n selectnum__%d__totalVPair___", selectNum);
-    for(int i = 0; i < data.size-2; i++)
+    if(rotateSize > 2)
     {
-        printf("%d  ",totalVPair[i]); 
-    }
-    printf("\n\nrotate size__%d\n\n", rotateSize);
+        int rotateAxissize = data.size-rotateSize+1;
+        int rotateAxissizeX = (selectNum-totalVPair[rotateSize-3]) % rotateAxissize; // data.size-rotateSize+1 <- 対応した回転軸の求める式
+        int rotateAxissizeY = ((selectNum-totalVPair[rotateSize-3]) - rotateAxissizeX) / rotateAxissize;
 
-    return totalVPair;
+        result[0] = rotateAxissizeY;
+        result[1] = rotateAxissizeX;
+        result[2] = rotateSize;
+    }
+    else if(rotateSize == 2)
+    {
+        result[0] = selectNum % (data.size-1);
+        result[1] = ((selectNum-selectNum % (data.size-1)) / (data.size-1));
+        result[2] = rotateSize;
+    }
+
+    // printf("\nslectnum_%d\n", selectNum);
+    return result;
+}
+
+void PrintInitGene(std::vector<std::vector<int>> initgene, int max)
+{
+    for(int i = 0; i < max; i++)
+    {
+        printf("%d %d %d",initgene[0][i],initgene[1][i],initgene[2][i]);
+        printf("\n");
+    }
 }
 
 void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
     GeneticAlgorithm(data, population, parameters);
-    // MapPrint(data);
+    MapPrint(data);
     // printf("\n\n\ngene print\n\n\n");
-    GenePrint(data, population[0].genemap);
+    // GenePrint(data, population[0].genemap);
 
+    std::vector<int> result(3);
+    std::vector<std::vector<int>> initgene(3, std::vector<int>(parameters.geneMax));
     std::vector<int> rotatePoint(RotateAxis(data)); // 回転軸の個数のベクター
     InitVector(rotatePoint); // 要素の初期化
     std::random_device rd; // 乱数の作成
     std::mt19937 rng(rd());
     std::uniform_int_distribution<int> dist(0, rotatePoint.size()-1); // 範囲の設定
-    ConvertVector(data, rotatePoint, dist(rng));
 
-    printf("test\n\n");
+    for(int i = 0; i < parameters.geneMax; i++) // 最初期の遺伝子の作成
+    {
+        result = ConvertVector(data, rotatePoint, dist(rng));
+        initgene[0][i] = result[0];
+        initgene[1][i] = result[1];
+        initgene[2][i] = result[2];
+    }
+    PrintInitGene(initgene, parameters.geneMax);
+
     // GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
     printf("\nrotate point vextor size__%d\n", rotatePoint.size()); // ベクターがあっているかの確認
@@ -115,13 +135,13 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
 
 void MCGA::MyTeamAlgorithm()
 {
-    int size = 24;
+    int size = 4;
     system("cls");
 
     Logic::Data data(size);
     MapInit(data);
 
-    GAParameters parameters(10, 0, 30, 10, 0.8, 0.1); // 個体群のサイズ 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(10, 0, 30, 10, 0.8, 0.1); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
 
     RunGA(data, population, parameters);
