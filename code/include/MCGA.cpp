@@ -6,7 +6,7 @@ void GenePrint(Logic::Data data, std::vector<std::vector<int>> genemap)
     {
         for(int j = 0; j < data.size; j++)
         {
-            printf("%d    ", genemap[i][j]);
+            printf("%d    ", data.map[i][j]);
         }
         printf("\n\n");
     }
@@ -102,16 +102,37 @@ void MCGA::InitGene(Logic::Data data, std::vector<MCGA::Individual>& population,
     std::mt19937 rng(rd());
     std::uniform_int_distribution<int> dist(0, rotatePoint.size()-1); // 範囲の設定
 
+    for(int i = 0; i < gaParameters.geneMax; i++)
+    {
+        result = ConvertVector(data, rotatePoint, dist(rng));
+        population[0].gene[0][i] = result[0]; // x,y,size
+        population[0].gene[1][i] = result[1];
+        population[0].gene[2][i] = result[2];
+    }
+
+    for(int j = 1; j < gaParameters.populationSize; j++)
+    {
+        for(int i = 0; i < gaParameters.geneMax; i++)
+        {
+            population[j].gene[0][i] = population[0].gene[0][i];
+            population[j].gene[1][i] = population[0].gene[1][i];
+            population[j].gene[2][i] = population[0].gene[2][i];
+        }
+    }
+
     for(int j = 0; j < gaParameters.populationSize; j++)
     {
         for(int i = 0; i < gaParameters.geneMax; i++)
         {
-            result = ConvertVector(data, rotatePoint, dist(rng));
-            population[j].gene[0][i] = result[0];
-            population[j].gene[1][i] = result[1];
-            population[j].gene[2][i] = result[2];
+            Rotation(population[j].genedata, population[j].gene[0][i], population[j].gene[1][i], population[j].gene[2][i]);
         }
     }
+
+    // for(int i = 0; i < gaParameters.populationSize; i++)
+    // {
+    //     population[i].CalculateFitness(gaParameters.geneMax,gaParameters.geneMax);
+    // }
+    population[0].CalculateFitness(gaParameters.geneMax,gaParameters.geneMax);
 }
 
 void PrintInitGene(std::vector<std::vector<int>> initgene, int max)
@@ -121,12 +142,13 @@ void PrintInitGene(std::vector<std::vector<int>> initgene, int max)
         printf("%d %d %d",initgene[0][i],initgene[1][i],initgene[2][i]);
         printf("\n");
     }
+    printf("\n\n");
 }
 
 void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
     GeneticAlgorithm(data, population, parameters);
-    MapPrint(data);
+    // MapPrint(data);
     // printf("\n\n\ngene print\n\n\n");
     // GenePrint(data, population[0].genemap);
 
@@ -151,7 +173,7 @@ void MCGA::MyTeamAlgorithm()
     Logic::Data data(size);
     MapInit(data);
 
-    GAParameters parameters(10, 0, 10, 10, 0.8, 0.1); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(10, 0, 30, 10, 0.8, 0.1); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
 
     RunGA(data, population, parameters);
