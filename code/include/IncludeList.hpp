@@ -82,7 +82,7 @@ class MCGA : public Algorithm
     {
         Logic::Data genedata;                   // genedata <- Individual内で使用するLogic::Data
         std::vector<std::vector<int>> genemap;  // 遺伝子 (遺伝子に振り分けられたマップ)
-        std::vector<std::vector<int>> gene;     // 遺伝子 (回転座標と大きさ y:回転のy座標,回転のx座標,回転範囲 x:手数)
+        std::vector<std::vector<int>> gene;     // 遺伝子 (回転のy座標,回転のx座標,回転範囲)
         int movement;                           // geneの大きさ (最大手数手数)
         double fitness;                         // 適応度
 
@@ -151,6 +151,7 @@ class MCGA : public Algorithm
 
     int RotateAxis(Logic::Data data);
     std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum); // ランダムに出された文字をベクトルに変換する
+    void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
     void GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
     void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);
 
