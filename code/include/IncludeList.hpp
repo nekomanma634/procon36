@@ -107,11 +107,11 @@ class MCGA : public Algorithm
                 GeneMapInit(data);
             }
 
-        void CalculateFitness(int Tmove, int maxMove) // Tmove <- 実際に動かした手数 適応度の計算関数 ペアがすべてできている: +0.5, できていない -0.5
+        double CalculateFitness(int Tmove, int maxMove) // Tmove <- 実際に動かした手数 適応度の計算関数 ペアがすべてできている: +0.5, できていない -0.5
         {
             Logic logic;
-            std::vector<int> donepair(genedata.size*genedata.size/2);
-            std::vector<int> direction(genedata.size*genedata.size/2);
+            std::vector<int> donepair(genedata.size*genedata.size/2);   // できているペアを保存する二次元配列
+            std::vector<int> direction(genedata.size*genedata.size/2);  // 方向を記録する配列
             int count = 0;
             double fitnessMovenum = (double)(maxMove-Tmove)/10000 * (double)10000/maxMove * (double)0.5;
             double fitnesspair = 0.0;
@@ -121,13 +121,14 @@ class MCGA : public Algorithm
 
             for(int i = 0; i < genedata.size*genedata.size/2; i++)
             {
-                (donepair[i] != -1) ? count++ : 0;
+                (donepair[i] != -1) ? count++ : 0; // ペアの要素ではない-1を排除した回数を記録する
             }
 
-            fitnesspair = (count == genedata.size*genedata.size/2) ? (double)0.5 : (double)0.0;
-
-            fitness = (double)fitnesspair+(double)fitnessMovenum;
-            printf("\n\n\n%f\n\n\n",fitness);
+            fitnesspair = (double)count / (double)(genedata.size*genedata.size); // ペアができているものとできるすべてのペアの比
+            fitness = (double)fitnesspair + (double)fitnessMovenum;
+            // printf("\n\n\n%f\n\n\n",fitness);
+            printf("\n\n\ncreated pair__%d\n\n\n",count);
+            return fitness;
         }
     };
 
@@ -149,11 +150,11 @@ class MCGA : public Algorithm
         mutationRate(MutationRate) {}
     };
 
-    int RotateAxis(Logic::Data data);
-    std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum); // ランダムに出された文字をベクトルに変換する
-    void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
-    void GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
-    void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);
+    int RotateAxis(Logic::Data data);                                                                                       // 回転軸の総和を求める関数
+    std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum);                          // ランダムに出された文字をベクトルに変換する
+    void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);            // 初期遺伝子の生成
+    void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);      // 個体の設定
+    void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                 // GAを動かす関数
 
     public:
         void MyTeamAlgorithm(void);

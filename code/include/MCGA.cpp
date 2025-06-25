@@ -13,7 +13,7 @@ void GenePrint(Logic::Data data, std::vector<std::vector<int>> genemap)
     printf("\n\n\n");
 }
 
-void MCGA::GeneticAlgorithm(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters) // parametersをもとに個体の設定 (population <= 一個体)
+void MCGA::InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters) // parametersをもとに個体の設定 (population <= 一個体)
 {
     population.reserve(parameters.populationSize); // 個体群の個数の設定
 
@@ -89,7 +89,7 @@ std::vector<int> MCGA::ConvertVector(Logic::Data data, std::vector<int> rotatePo
         result[1] = selectNum % (data.size-1);
     }
 
-    printf("\nslectnum_%d\n", selectNum);
+    // printf("\nslectnum_%d\n", selectNum);
     return result;
 }
 
@@ -128,11 +128,10 @@ void MCGA::InitGene(Logic::Data data, std::vector<MCGA::Individual>& population,
         }
     }
 
-    // for(int i = 0; i < gaParameters.populationSize; i++)
-    // {
-    //     population[i].CalculateFitness(gaParameters.geneMax,gaParameters.geneMax);
-    // }
-    population[0].CalculateFitness(gaParameters.geneMax,gaParameters.geneMax);
+    for(int i = 0; i < gaParameters.populationSize; i++)
+    {
+        population[i].CalculateFitness(gaParameters.geneMax,gaParameters.geneMax);
+    }
 }
 
 void PrintInitGene(std::vector<std::vector<int>> initgene, int max)
@@ -147,22 +146,23 @@ void PrintInitGene(std::vector<std::vector<int>> initgene, int max)
 
 void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
-    GeneticAlgorithm(data, population, parameters);
+    InitPopulation(data, population, parameters);
     // MapPrint(data);
     // printf("\n\n\ngene print\n\n\n");
     // GenePrint(data, population[0].genemap);
 
     InitGene(data, population, parameters);
 
-    for(int i = 0; i < parameters.populationSize; i++)
-    {
-        PrintInitGene(population[i].gene, parameters.geneMax);
-    }
+    // for(int i = 0; i < parameters.populationSize; i++)
+    // {
+    //     PrintInitGene(population[i].gene, parameters.geneMax);
+    //     GenePrint(data, population[i].genemap);
+    // }
 
     // GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
 
-    population[0].CalculateFitness(population[0].movement, parameters.geneMax); // 実際に動かした手数を入れる movementがゼロになっているから0.5固定に今はなっている
+    printf("\nfitness_%f\n", population[0].fitness);
 }
 
 void MCGA::MyTeamAlgorithm()
