@@ -102,12 +102,15 @@ void MCGA::InitGene(Logic::Data data, std::vector<MCGA::Individual>& population,
     std::mt19937 rng(rd());
     std::uniform_int_distribution<int> dist(0, rotatePoint.size()-1); // 範囲の設定
 
-    for(int i = 0; i < gaParameters.populationSize; i++)
+    for(int j = 0; j < gaParameters.populationSize; j++)
     {
-        result = ConvertVector(data, rotatePoint, dist(rng));
-        population[0].gene[0][i] = result[0];
-        population[0].gene[1][i] = result[1];
-        population[0].gene[2][i] = result[2];
+        for(int i = 0; i < gaParameters.geneMax; i++)
+        {
+            result = ConvertVector(data, rotatePoint, dist(rng));
+            population[j].gene[0][i] = result[0];
+            population[j].gene[1][i] = result[1];
+            population[j].gene[2][i] = result[2];
+        }
     }
 }
 
@@ -129,7 +132,10 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
 
     InitGene(data, population, parameters);
 
-    PrintInitGene(population[0].gene, parameters.geneMax);
+    for(int i = 0; i < parameters.populationSize; i++)
+    {
+        PrintInitGene(population[i].gene, parameters.geneMax);
+    }
 
     // GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
