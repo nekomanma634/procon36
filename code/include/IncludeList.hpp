@@ -7,9 +7,6 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
-// #include <numeric>
-// #include <future>
-// #include <chrono>
 
 #define HEIGHT 11
 #define WIDTH 10
@@ -127,7 +124,7 @@ class MCGA : public Algorithm
             fitnesspair = (double)count / (double)(genedata.size*genedata.size); // ペアができているものとできるすべてのペアの比
             fitness = (double)fitnesspair + (double)fitnessMovenum;
             // printf("\n\n\n%f\n\n\n",fitness);
-            // printf("\n\n\ncreated pair__%d\n\n\n",count);
+            // printf("\ncreated pair__%d\n",count);
             return fitness;
         }
     };
