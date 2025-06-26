@@ -127,7 +127,7 @@ class MCGA : public Algorithm
             fitnesspair = (double)count / (double)(genedata.size*genedata.size); // ペアができているものとできるすべてのペアの比
             fitness = (double)fitnesspair + (double)fitnessMovenum;
             // printf("\n\n\n%f\n\n\n",fitness);
-            printf("\n\n\ncreated pair__%d\n\n\n",count);
+            // printf("\n\n\ncreated pair__%d\n\n\n",count);
             return fitness;
         }
     };
@@ -150,12 +150,13 @@ class MCGA : public Algorithm
         mutationRate(MutationRate) {}
     };
 
-    int RotateAxis(Logic::Data data);                                                                                       // 回転軸の総和を求める関数
-    std::vector<int> SelectionGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);        // 適応度の高い個体を選択する関数 (次世代の親個体の作成)
-    std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum);                          // ランダムに出された文字をベクトルに変換する
-    void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);            // 初期遺伝子の生成
-    void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);      // 個体の設定
-    void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                 // GAを動かす関数
+    int RotateAxis(Logic::Data data);                                                                                                               // 回転軸の総和を求める関数
+    std::vector<int> SelectionGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                   // 適応度の高い個体を選択する関数 (次世代の親個体の作成)
+    std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum);                                                  // ランダムに出された文字をベクトルに変換する
+    void CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters, std::vector<int> selectPopu);   // 交叉をして遺伝子を更新する関数
+    void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                                    // 初期遺伝子の生成
+    void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                              // 個体の設定
+    void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                                         // GAを動かす関数
 
     public:
         void MyTeamAlgorithm(void);

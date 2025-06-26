@@ -160,10 +160,49 @@ std::vector<int> MCGA::SelectionGene(Logic::Data data, std::vector<MCGA::Individ
 
     result = {fitnessPair[0].second, fitnessPair[1].second}; // 親個体の要素数を代入
 
-    // printf("\nselect gene_%f, elemnt_%d\n",fitnessPair[0].first,result[0]);
-    // printf("\nselect gene_%f, elemnt_%d\n",fitnessPair[1].first,result[1]);
+    printf("\nselect gene_%f, elemnt_%d\n",fitnessPair[0].first,result[0]);
+    printf("\nselect gene_%f, elemnt_%d\n",fitnessPair[1].first,result[1]);
 
     return result;
+}
+
+void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters, std::vector<int> selectPopu)
+{
+    std::random_device rd; // 乱数の作成
+    std::mt19937 rng(rd());
+    std::uniform_int_distribution<int> dist(1, 1000); // 範囲の設定
+    std::vector<std::vector<int>> tempGene(3, std::vector<int>(gaParameters.geneMax));
+
+    double crossingRaite = (population[selectPopu[0]].fitness - population[selectPopu[1]].fitness) * 2 + 0.5;
+    int judgeRand = crossingRaite * 1000;
+
+    for(int i = 0; i < 2; i++) // 保存しておく親遺伝子の数が2個だから
+    {
+        for(int j = 0; j < gaParameters.geneMax; j++)
+        {
+            tempGene[0][j] = population[selectPopu[0]].gene[0][j]; // x
+            tempGene[1][j] = population[selectPopu[0]].gene[1][j]; // y
+            tempGene[2][j] = population[selectPopu[0]].gene[2][j]; // size
+        }
+    }
+
+    printf("\ncrossing raite__%f\n", crossingRaite);
+    printf("\ncrossing raite__%d\n", judgeRand);
+
+    for(int i = 0; i < gaParameters.populationSize; i++) // すべての個体の遺伝子を変更する
+    {
+        for(int j = 0; j < gaParameters.maxGenerations; j++)
+        {
+            if(judgeRand >= dist(rng)) // 高い方の交叉率の処理
+            {
+                //
+            }
+            else
+            {
+                //
+            }
+        }
+    }
 }
 
 void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
@@ -177,20 +216,21 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
 
     // for(int i = 0; i < parameters.populationSize; i++)
     // {
-    //     PrintInitGene(population[i].gene, parameters.geneMax);
+        // PrintInitGene(population[i].gene, parameters.geneMax);
     //     GenePrint(data, population[i].genemap);
     // }
 
-    SelectionGene(data, population, parameters);
+    // SelectionGene(data, population, parameters);
+    CrossingGene(data, population, parameters, SelectionGene(data, population, parameters));
 
     // GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
 
     // printf("\nfitness_%f\n", population[0].fitness);
-    for(int i = 0; i < parameters.populationSize; i++)
-    {
-        printf("\nfitness_%f\n", population[i].fitness);
-    }
+    // for(int i = 0; i < parameters.populationSize; i++)
+    // {
+    //     printf("\nfitness_%f\n", population[i].fitness);
+    // }
 }
 
 void MCGA::MyTeamAlgorithm()
