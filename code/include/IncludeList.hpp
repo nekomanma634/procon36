@@ -151,6 +151,7 @@ class MCGA : public Algorithm
     };
 
     int RotateAxis(Logic::Data data);                                                                                       // 回転軸の総和を求める関数
+    std::vector<int> SelectionGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);        // 適応度の高い個体を選択する関数 (次世代の親個体の作成)
     std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum);                          // ランダムに出された文字をベクトルに変換する
     void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);            // 初期遺伝子の生成
     void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);      // 個体の設定

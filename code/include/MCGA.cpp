@@ -102,21 +102,22 @@ void MCGA::InitGene(Logic::Data data, std::vector<MCGA::Individual>& population,
     std::mt19937 rng(rd());
     std::uniform_int_distribution<int> dist(0, rotatePoint.size()-1); // 範囲の設定
 
-    for(int i = 0; i < gaParameters.geneMax; i++)
-    {
-        result = ConvertVector(data, rotatePoint, dist(rng));
-        population[0].gene[0][i] = result[0]; // x,y,size
-        population[0].gene[1][i] = result[1];
-        population[0].gene[2][i] = result[2];
-    }
+    // for(int i = 0; i < gaParameters.geneMax; i++)
+    // {
+    //     result = ConvertVector(data, rotatePoint, dist(rng));
+    //     population[0].gene[0][i] = result[0]; // x,y,size
+    //     population[0].gene[1][i] = result[1];
+    //     population[0].gene[2][i] = result[2];
+    // }
 
-    for(int j = 1; j < gaParameters.populationSize; j++)
+    for(int j = 0; j < gaParameters.populationSize; j++)
     {
         for(int i = 0; i < gaParameters.geneMax; i++)
         {
-            population[j].gene[0][i] = population[0].gene[0][i];
-            population[j].gene[1][i] = population[0].gene[1][i];
-            population[j].gene[2][i] = population[0].gene[2][i];
+            result = ConvertVector(data, rotatePoint, dist(rng));
+            population[j].gene[0][i] = result[0]; // y
+            population[j].gene[1][i] = result[1]; // x
+            population[j].gene[2][i] = result[2]; // size
         }
     }
 
@@ -144,6 +145,27 @@ void PrintInitGene(std::vector<std::vector<int>> initgene, int max)
     printf("\n\n");
 }
 
+std::vector<int> MCGA::SelectionGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters)
+{
+    std::vector<int> result(2); // 親個体の数
+    std::vector<std::pair<double, int>> fitnessPair(gaParameters.populationSize);
+
+    for(int i = 0; i < gaParameters.populationSize; i++)
+    {
+        fitnessPair[i] = {population[i].fitness, i};
+    }
+
+    std::sort(fitnessPair.begin(), fitnessPair.end());
+    std::reverse(fitnessPair.begin(), fitnessPair.end());
+
+    result = {fitnessPair[0].second, fitnessPair[1].second}; // 親個体の要素数を代入
+
+    // printf("\nselect gene_%f, elemnt_%d\n",fitnessPair[0].first,result[0]);
+    // printf("\nselect gene_%f, elemnt_%d\n",fitnessPair[1].first,result[1]);
+
+    return result;
+}
+
 void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters parameters)
 {
     InitPopulation(data, population, parameters);
@@ -159,10 +181,16 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
     //     GenePrint(data, population[i].genemap);
     // }
 
+    SelectionGene(data, population, parameters);
+
     // GenePrint(data, population[0].genemap);
     printf("\nrotation axis total__%d\n", RotateAxis(data));
 
-    printf("\nfitness_%f\n", population[0].fitness);
+    // printf("\nfitness_%f\n", population[0].fitness);
+    for(int i = 0; i < parameters.populationSize; i++)
+    {
+        printf("\nfitness_%f\n", population[i].fitness);
+    }
 }
 
 void MCGA::MyTeamAlgorithm()
