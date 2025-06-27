@@ -123,8 +123,8 @@ class MCGA : public Algorithm
 
             fitnesspair = (double)count / (double)(genedata.size*genedata.size); // ペアができているものとできるすべてのペアの比
             fitness = (double)fitnesspair + (double)fitnessMovenum;
-            printf("\n\n\n%f\n\n\n",fitness);
-            printf("\ncreated pair__%d\n",count);
+            // printf("\n\n\n%f\n\n\n",fitness);
+            // printf("\ncreated pair__%d\n",count);
             return fitness;
         }
     };
@@ -153,6 +153,7 @@ class MCGA : public Algorithm
     void CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters, std::vector<int> selectPopu);   // 交叉をして遺伝子を更新する関数
     void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                                    // 初期遺伝子の生成
     void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                              // 個体の設定
+    void MutationGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
     void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                                         // GAを動かす関数
     void ReloadGneMap(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);
 
