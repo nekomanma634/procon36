@@ -158,6 +158,14 @@ std::vector<int> MCGA::SelectionGene(Logic::Data data, std::vector<MCGA::Individ
     return result;
 }
 
+void MCGA::ReloadGneMap(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters)
+{
+    for(int i = 0; i < Parameters.populationSize; i++)
+    {
+        population[i].genedata = data;
+    }
+}
+
 void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters, std::vector<int> selectPopu)
 {
     std::random_device rd; // 乱数の作成
@@ -165,6 +173,7 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
     std::uniform_int_distribution<int> dist(1, 1000); // 範囲の設定
     std::vector<std::vector<int>> tempGeneA(3, std::vector<int>(gaParameters.geneMax)); // 交差率の高い遺伝子を保存するベクター
     std::vector<std::vector<int>> tempGeneB(3, std::vector<int>(gaParameters.geneMax)); // 交差率が比較的低い遺伝子を保存するベクター
+    ReloadGneMap(data, population, gaParameters);
 
     double crossingRaite = (population[selectPopu[0]].fitness - population[selectPopu[1]].fitness) * 2 + 0.5;
     int judgeRand = crossingRaite * 1000;
@@ -186,7 +195,7 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
     printf("\ncrossing raite__%f\n", crossingRaite);
     printf("\ncrossing raite__%d\n", judgeRand);
 
-    for(int i = 0; i < gaParameters.populationSize; i++) // すべての個体の遺伝子を変更する
+    for(int i = 1; i < gaParameters.populationSize; i++) // 厳密には交叉の処理になっていない.親同士の遺伝子の交換ではないから.
     {
         for(int j = 0; j < gaParameters.geneMax; j++)
         {
@@ -203,6 +212,13 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
                 population[i].gene[2][j] = tempGeneB[2][j]; // size
             }
         }
+    }
+
+    for(int i = 0; i < gaParameters.geneMax; i++) // エリート遺伝子の引継ぎ
+    {
+        population[0].gene[0][i] = tempGeneA[0][i]; // y
+        population[0].gene[1][i] = tempGeneA[1][i]; // x
+        population[0].gene[2][i] = tempGeneA[2][i]; // size
     }
 
     for(int i = 0; i < gaParameters.populationSize; i++) // すべての個体の遺伝子を変更する
@@ -226,7 +242,7 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
 
     for(int i = 0; i < parameters.maxGenerations; i++)
     {
-        CrossingGene(data, population, parameters, SelectionGene(data, population, parameters)); // 親遺伝子の選択をして交叉
+        CrossingGene(data, population, parameters, SelectionGene(data, population, parameters)); // 親遺伝子の選択をして交叉し遺伝子に値を代入する
 
         // for(int i = 0; i < parameters.populationSize; i++)
         // {
@@ -253,7 +269,7 @@ void MCGA::MyTeamAlgorithm()
     Logic::Data data(size);
     MapInit(data);
 
-    GAParameters parameters(100, 0, 150, 10000000, 0.8, 0.1); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(10, 0, 12, 10, 0.8, 0.1); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
 
     RunGA(data, population, parameters);
