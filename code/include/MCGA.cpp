@@ -213,8 +213,8 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
 
     ReloadGneMap(data, population, gaParameters);
 
-    double crossingRaite = (population[selectPopu[0]].fitness - population[selectPopu[1]].fitness) * 2 + 0.5;
-    int judgeRand = crossingRaite * 1000;
+    // double crossingRaite = (population[selectPopu[0]].fitness - population[selectPopu[1]].fitness) * 2 + 0.5;
+    // int judgeRand = crossingRaite * 1000;
 
     for(int j = 0; j < gaParameters.geneMax; j++) // 親個体の保存
     {
@@ -227,8 +227,8 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
         tempGeneB[2][j] = population[selectPopu[1]].gene[2][j]; // size
     }
 
-    printf("\ncrossing raite__%f\n", crossingRaite);
-    printf("\ncrossing raite__%d\n", judgeRand);
+    // printf("\ncrossing raite__%f\n", crossingRaite);
+    // printf("\ncrossing raite__%d\n", judgeRand);
 
     for(int i = 0; i < gaParameters.populationSize; i++) // 個体の数だけループ
     {
@@ -286,17 +286,19 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
 
 void MCGA::MyTeamAlgorithm()
 {
-    int size = 4;
+    int size = 6;
     system("cls");
 
     Logic::Data data(size);
     MapInit(data);
     MapPrint(data);
 
-    GAParameters parameters(20, 0, 1700, 2000, 0.8, 0.05); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(40, 0, 20, 10000, 0.8, 0.2); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
 
     RunGA(data, population, parameters);
 
+    MapPrint(data);
     MapPrint(population[0].genedata);
+    PrintInitGene(population[0].gene, parameters.geneMax);
 }
