@@ -213,9 +213,6 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
 
     ReloadGneMap(data, population, gaParameters);
 
-    // double crossingRaite = (population[selectPopu[0]].fitness - population[selectPopu[1]].fitness) * 2 + 0.5;
-    // int judgeRand = crossingRaite * 1000;
-
     for(int j = 0; j < gaParameters.geneMax; j++) // 親個体の保存
     {
         tempGeneA[0][j] = population[selectPopu[0]].gene[0][j]; // x
@@ -227,9 +224,6 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
         tempGeneB[2][j] = population[selectPopu[1]].gene[2][j]; // size
     }
 
-    // printf("\ncrossing raite__%f\n", crossingRaite);
-    // printf("\ncrossing raite__%d\n", judgeRand);
-
     for(int i = 0; i < gaParameters.populationSize; i++) // 個体の数だけループ
     {
         MakeMaskPattern(maskPattern, gaParameters.geneMax); // マスクパターンの作成 0=tempGeneA,1=tempGeneB
@@ -237,15 +231,15 @@ void MCGA::CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& populat
         {
             if(maskPattern[j] == 0)
             {
-                population[i].gene[0][j] = tempGeneA[0][j];
-                population[i].gene[1][j] = tempGeneA[1][j];
-                population[i].gene[2][j] = tempGeneA[2][j];
+                population[i].gene[0][j] = tempGeneA[0][j]; // y
+                population[i].gene[1][j] = tempGeneA[1][j]; // x
+                population[i].gene[2][j] = tempGeneA[2][j]; // size
             }
             else // maskPattern[j] == 1
             {
-                population[i].gene[0][j] = tempGeneB[0][j];
-                population[i].gene[1][j] = tempGeneB[1][j];
-                population[i].gene[2][j] = tempGeneB[2][j];
+                population[i].gene[0][j] = tempGeneB[0][j]; // y
+                population[i].gene[1][j] = tempGeneB[1][j]; // x
+                population[i].gene[2][j] = tempGeneB[2][j]; // size
             }
         }
     }
@@ -293,7 +287,7 @@ void MCGA::MyTeamAlgorithm()
     MapInit(data);
     MapPrint(data);
 
-    GAParameters parameters(40, 0, 20, 10000, 0.8, 0.2); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(40, 0, 20, 1000, 0.8, 0.2); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
 
     RunGA(data, population, parameters);

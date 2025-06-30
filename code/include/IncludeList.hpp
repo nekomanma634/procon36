@@ -54,23 +54,26 @@ class TestType : public Algorithm // テスト用のアルゴリズム
         ~TestType() {}
 };
 
-class TypePower : public Algorithm // 力技で解決するアルゴリズム
+class TypePower : public Algorithm // 力技で解決するアルゴリズム (ある種のソートアルゴリズムのような振る舞いをさせる)
 {
+    private:
+        int InfoSection(Logic::Data data, std::vector<std::vector<int>> section, int pointX, int pointY); // data,section,今何個目なのか
+        void SelectSection(Logic::Data data);   // 左上を原点として右,下の順に選んでいく関数
+        void RunTypePower(Logic::Data data);    // このアルゴリズムを動かす関数
+
     public:
-        void MyTeamAlgorithm(void);
+        void MyTeamAlgorithm();
 
         explicit TypePower() {}
         ~TypePower() {}
 };
 
-class GraphAlgorithm : public Algorithm
-{
-    public:
-        void MyTeamAlgorithm(void);
-
-        explicit GraphAlgorithm() {}
-        ~GraphAlgorithm() {}
-};
+// MA(メメティックアルゴリズム)を使用したコードを作成する
+// 概要------------------------------------------------------------------------------------------------------------------------------------------------
+// 最適ではない解の生成 -> 遺伝的アルゴリズムによる網羅的な解の探索 -> できた解をキューに保存
+// -> キューから解を取り出し焼きなまし法などの局所探索アルゴリズムによる,解までの道のりを最適化(マルチスレッド処理などで同時に複数個(10個程度)処理する)
+// -> 一番結果の良いものを逐次結果として出力
+// ----------------------------------------------------------------------------------------------------------------------------------------------------
 
 class MCGA : public Algorithm
 {
@@ -153,9 +156,9 @@ class MCGA : public Algorithm
     void CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters, std::vector<int> selectPopu);   // 交叉をして遺伝子を更新する関数
     void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                                    // 初期遺伝子の生成
     void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                              // 個体の設定
-    void MutationGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);
+    void MutationGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                                // 突然変異を発生させる関数
     void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                                         // GAを動かす関数
-    void ReloadGneMap(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);
+    void ReloadGneMap(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                                  // 遺伝子をもとに変化させたそれぞれのmapの初期化(問題のmapに代入)
 
     public:
         void MyTeamAlgorithm(void);
