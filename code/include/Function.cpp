@@ -86,7 +86,7 @@ void Logic::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     }
 
     data.pair = NewPair; // 新しいソート済みデータを元の data.pair に代入 (ディープコピーされる)
-    // SearchPairCheck(data,index);
+    SearchPairCheck(data, index);
 }
 
 int Logic::PairSizeJudge(Data& data, int x, int y, int size)

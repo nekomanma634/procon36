@@ -33,7 +33,7 @@ class Logic
         void PairInfo(Data data, std::vector<int> &donepair, std::vector<int> &direction);      // 完成しているペアの要素の取り出しと,完成しているペアの向きを取り出す関数
         int PairSizeJudge(Data& data, int x, int y, int size);                                  // ペアを作る際に本当に作れるかの判定
         int CheckPair(Logic::Data data, int element);                                           // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
-        void MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> direction);
+        // void MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> direction);
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
@@ -57,8 +57,7 @@ class TestType : public Algorithm // テスト用のアルゴリズム
 class TypePower : public Algorithm // 力技で解決するアルゴリズム (ある種のソートアルゴリズムのような振る舞いをさせる)
 {
     private:
-        int InfoSection(Logic::Data data, std::vector<std::vector<int>> section, int pointX, int pointY); // data,section,今何個目なのか
-        void SelectSection(Logic::Data data);   // 左上を原点として右,下の順に選んでいく関数
+        void MakePair(Logic::Data data);   // 左上を原点として右,下の順に選んでいく関数
         void RunTypePower(Logic::Data data);    // このアルゴリズムを動かす関数
 
     public:
