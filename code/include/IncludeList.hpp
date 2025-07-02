@@ -57,8 +57,8 @@ class TestType : public Algorithm // テスト用のアルゴリズム
 class TypePower : public Algorithm // 力技で解決するアルゴリズム (ある種のソートアルゴリズムのような振る舞いをさせる)
 {
     private:
-        void MakePair(Logic::Data data);   // 左上を原点として右,下の順に選んでいく関数
-        void RunTypePower(Logic::Data data);    // このアルゴリズムを動かす関数
+        void MakePair(Logic::Data& data);   // 左上を原点として右,下の順に選んでいく関数
+        void RunTypePower(Logic::Data& data);    // このアルゴリズムを動かす関数
 
     public:
         void MyTeamAlgorithm();

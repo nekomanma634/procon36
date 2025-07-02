@@ -1,23 +1,38 @@
 #include <IncludeList.hpp>
 
-void TypePower::MakePair(Logic::Data data) // 左上を原点として右,下の順に選んでいく関数
+void TypePower::MakePair(Logic::Data& data) // 左上を原点として右,下の順に選んでいく関数
 {
     std::vector<std::vector<int>> section(2, std::vector<int>(2)); // sectionの大きさは2*2
 
     SearchPair(data);
 
-    for(int i = 0; i < data.size/2; i++) // 作成するペアの個数分のソートなため
+    for(int i = 0; i < data.size/2; i++) // Y 作成するペアの個数分のソートなため
     {
-        for(int j = 0; j < data.size; j++)
+        for(int j = 0; j < data.size; j++) // X
         {
-            int x = j;
-            int y = i;
-            printf("\nX_%d Y_%d\n",x,y);
+            // y = i * 2　になる
+
+            printf("\n");
+            printf("X_%d Y_%d", j, i*2);
+            printf("\n");
+
+            if((data.map[i*2][j] == data.map[i*2][j+1])&&(j < data.size-1)) // 横型のペアが出て気いる場合
+            {
+                printf("\nrepair\n");
+                // RotationSamePoint(data, i*2, j, 2, 2);
+                Rotation(data, i*2, j, 2); // 一個下を回転してる
+                Rotation(data, i*2, j, 2);
+                Rotation(data, i*2, j, 2);
+            }
+            else if(data.map[i*2][j] != data.map[i*2+1][j]) // 縦型のペアができていない場合　(隔絶された要素の場合_縦型のペアができていたならばパス)
+            {
+                //
+            }
         }
     }
 }
 
-void TypePower::RunTypePower(Logic::Data data)
+void TypePower::RunTypePower(Logic::Data& data)
 {
     system("cls");
     MapInit(data);
@@ -28,7 +43,7 @@ void TypePower::RunTypePower(Logic::Data data)
 
 void TypePower::MyTeamAlgorithm(void)
 {
-    int size = 6;
+    int size = 4;
 
     Logic::Data data(size);
 
