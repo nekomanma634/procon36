@@ -4,7 +4,7 @@ int main()
 {
     int timer = clock();
 
-    Algorithm *algorithm = new MCGA;   // Algorithm型のポインタに作成したのクラスのオブジェクトを作成し代入している
+    Algorithm *algorithm = new TypePower;   // Algorithm型のポインタに作成したのクラスのオブジェクトを作成し代入している
     algorithm -> MyTeamAlgorithm();         // ->　でポインタがさすオブジェクトのメンバーにアクセス
 
     printf("Execution Time: %.4lf sec\n\n", 1.0 * (clock() - timer) / CLOCKS_PER_SEC);
