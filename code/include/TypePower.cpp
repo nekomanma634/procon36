@@ -4,15 +4,27 @@ void PrintResult(std::vector<std::vector<int>> result, int count)
 {
     for(int i = 0; i < count; i++)
     {
-        printf("\nX_%d Y_%d size_%d\n", result[0][i], result[1][i], result[2][i]);
+        printf("\nX_%d Y_%d size_%d\n", result[1][i], result[0][i], result[2][i]);
     }
 }
 
 void SetResult(std::vector<std::vector<int>>& result, int y, int x, int count)
 {
-    for(int i = 0; i < 3; i++)
+    //
+}
+
+void SetResultTriple(std::vector<std::vector<int>>& result, int y, int x)
+{
+    if (result.size() < 3) // ベクトルの大きさが3以下であるなら
     {
-        result.push_back({y, x, 2});
+        result.resize(3); // 少なくとも3つの内部ベクトルがあることを保証
+    }
+
+    for(int i = 0; i < 3; i++) // 変数の代入
+    {
+        result[0].push_back(y);
+        result[1].push_back(x);
+        result[2].push_back(2);
     }
 }
 
@@ -38,15 +50,26 @@ void TypePower::MakePair(Logic::Data& data) // 左上を原点として右,下�
             {
                 printf("\nrepair\n");
                 RotationSamePoint(data, j, i*2, 2, 3);
-                SetResult(result, i*2, j, count);
+                SetResultTriple(result, i*2, j);
                 count += 3;
             }
             else if(data.map[i*2][j] != data.map[i*2+1][j]) // 縦型のペアができていない場合　(隔絶された要素の場合_縦型のペアができていたならばパス)
             {
-                //
+                int element = data.map[i*2][j]; // 要素
+                int distanceY = data.pair[0][element*2+1] - data.pair[0][element*2]; // 変位Y data.pair[0][element*2]現在地点の要素(X軸) data.pair[0][element*2]別な場所にある要素
+                int distanceX = data.pair[1][element*2+1] - data.pair[1][element*2]; // 変位X
+                int mirrorEleY = data.pair[0][element*2+1]; // 別の要素のY
+                int mirrorEleX = data.pair[1][element*2+1]; // 別の要素のX
+
+                if(distanceY == 0) // 自要素に対してx軸方向にある場合
+                {
+                    Rotation(data, mirrorEleX-1, mirrorEleY, 2);
+                }
+
             }
         }
     }
+    printf("\ncount_%d\n", count);
     PrintResult(result, count);
 }
 
