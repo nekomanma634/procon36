@@ -37,7 +37,7 @@ void SetResultTriple(std::vector<std::vector<int>>& result, int y, int x)
 
 void TypePower::MakePair(Logic::Data& data) // 左上を原点として右,下の順に選んでいく関数
 {
-    for(int i = 0; data.size/2; i++) // 総再起数はペア数になるようにする 縦にそろえていくため
+    for(int i = 0; i < data.size/2; i++) // 総再起数はペア数になるようにする 縦にそろえていくため
     {
         for(int j = 0; j < data.size; j++) // x軸の大きさ
         {
@@ -46,6 +46,17 @@ void TypePower::MakePair(Logic::Data& data) // 左上を原点として右,下�
             int eleY = i*2; // ソートの原点座標のY
             int eleX = j; // ソートの原点座標のX
             int element = data.map[eleY][eleX]; // ソートの原点座標にある要素
+
+            printf("\nY_%d X_%d\n", eleY, eleX);
+
+            if((data.map[eleY][eleX] == data.map[eleY][eleX+1]) && j < data.size-2) // 横にペアができている場合の処理(横がない場所はパスされる)
+            {
+                //
+            }
+            else if(data.map[eleY][eleX] != data.map[eleY+1][eleX])
+            {
+                //
+            }
         }
     }
 }

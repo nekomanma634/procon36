@@ -8,10 +8,10 @@
 #include <cmath>
 #include <ctime>
 
-#define HEIGHT 11
-#define WIDTH 10
+#define HEIGHT 11   // 縦向きのペアを表す
+#define WIDTH 10    // 横向きのペアを表す
 
-class Logic
+class Logic // 今回の問題で使用するアルゴリズムで共通して使える関数をまとめたクラス
 {
     public:
         struct Data
@@ -33,7 +33,17 @@ class Logic
         void PairInfo(Data data, std::vector<int> &donepair, std::vector<int> &direction);      // 完成しているペアの要素の取り出しと,完成しているペアの向きを取り出す関数
         int PairSizeJudge(Data& data, int x, int y, int size);                                  // ペアを作る際に本当に作れるかの判定
         int CheckPair(Logic::Data data, int element);                                           // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
-        // void MoveBestPair(Logic::Data data, std::vector<int> donepair, std::vector<int> direction);
+};
+
+class Comms // 通信部分のクラス Communicationsの略
+{
+    // OutputResultで作成された結果を鯖に投げる関数を作成する(HTTPのPOST/GET)
+    // cpp-httplibを使うかも...
+};
+
+class OutputResult : public Comms // 結果それぞれのアルゴリズムから出力された結果を保存し,選別して出力するクラス
+{
+    // 結果を送ることができるのは30回まで
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
