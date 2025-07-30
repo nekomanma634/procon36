@@ -13,6 +13,7 @@
                 "${workspaceFolder}/src/main.cpp", // {file}にしたら現在いるファイルをコンパイルする
                 "-o",
                 "./start",
+                "-lws2_32"
             ],
             "group": {
                 "kind": "build",
