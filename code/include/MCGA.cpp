@@ -284,14 +284,14 @@ void MCGA::RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MC
 
 void MCGA::MyTeamAlgorithm()
 {
-    int size = 6;
+    int size = 4;
     system("cls");
 
     Logic::Data data(size);
     MapInit(data);
     MapPrint(data);
 
-    GAParameters parameters(100, 0, 100, 2000, 0.4, 0.2); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
+    GAParameters parameters(100, 0, 10, 250, 0.4, 0.2); // 個体群のサイズ(個体の数) 遺伝子の最小値 遺伝子の最大値 最大世代数 交差率 突然変異率
     std::vector<MCGA::Individual> population; // 個体群の作成 (構造体のベクター)
 
     RunGA(data, population, parameters);

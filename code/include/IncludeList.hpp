@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
+#include <httplib.h>
+#include <nlohmann/json.hpp>
 
 #define HEIGHT 11   // 縦向きのペアを表す
 #define WIDTH 10    // 横向きのペアを表す
