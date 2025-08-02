@@ -39,13 +39,7 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
 
 class Comms // 通信部分のクラス Communicationsの略
 {
-    // OutputResultで作成された結果を鯖に投げる関数を作成する(HTTPのPOST/GET)
-    // cpp-httplibを使うかも...
-};
-
-class OutputResult : public Comms // 結果それぞれのアルゴリズムから出力された結果を保存し,選別して出力するクラス
-{
-    // 結果を送ることができるのは30回まで
+    //
 };
 
 class Algorithm : public  Logic // Logicをpublic継承

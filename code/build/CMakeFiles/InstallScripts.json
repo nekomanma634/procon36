@@ -1,7 +1,7 @@
 {
 	"InstallScripts" : 
 	[
-		"D:/data/Main/procon_test/project1/procon2025/code/build/cmake_install.cmake"
+		"D:/data/Main/procon_2025/code/build/cmake_install.cmake"
 	],
 	"Parallel" : false
 }
