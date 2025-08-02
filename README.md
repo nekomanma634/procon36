@@ -1,15 +1,10 @@
 ### 使用している環境
-<dl>
-    <dt>vscode</dt>
-        <dd>コードエディタです</dd>
-    <dt>g++</dt>
-        <dd>コンパイラです</dd>
-    <dt>nlohmann_lib</dt>
-        <dd>c++でjsonファイルを使用するために必要なlibです</dd>
-    <dt>http_lib</dt>
-        <dd>http通信を使用するためのlibです</dd>
-    <dt>Cmake</dt>
-        <dd>ビルドシステムです</dd>
-    <dt>Ninja</dt>
-        <dd>ビルドを高速化させるためのビルドツールです</dd>
-</dl>
+
+---
+
+- **vscode**: コードエディタです 
+- **g++**: コンパイラです
+- **nlohmann_lib**: C++でJSONファイルを使用するために必要なライブラリです
+- **http_lib**: HTTP通信を使用するためのライブラリです
+- **CMake**: ビルドシステムを生成するツールです
+- **Ninja**: 高速なビルドを実行するビルドシステムです
