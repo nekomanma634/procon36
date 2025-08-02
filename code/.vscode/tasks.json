@@ -2,30 +2,45 @@
     "version": "2.0.0",
     "tasks": [
         {
-            "label": "build c++",
+            "label": "Configure with CMake and Ninja",
             "type": "shell",
-            "command": "g++",
+            "command": "cmake",
             "args": [
-                "-g",
-                "-std=c++23",
-                "-I${workspaceFolder}/include",
-                "${workspaceFolder}/include/*.cpp", //includeフォルダー内のすべての .cpp ファイルをコンパイル
-                "${workspaceFolder}/src/main.cpp", // {file}にしたら現在いるファイルをコンパイルする
-                "-o",
-                "./start",
-                "-lws2_32"
+                "-G", "Ninja",
+                "-S", ".",
+                "-B", "build"
             ],
-            "group": {
-                "kind": "build",
-                "isDefault": true // デフォルトのビルドタスクに設定する場合
-            },
+            "group": "none",
+            "problemMatcher": [],
             "presentation": {
                 "reveal": "always",
                 "panel": "new"
-            },
-            "problemMatcher": [
-                "$gcc"
-            ]
+            }
         },
+        {
+            "label": "Build with Ninja",
+            "type": "shell",
+            "command": "cmake --build build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": ["$gcc"],
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        },
+        {
+            "label": "Build and Run",
+            "dependsOn": ["Build with Ninja"],
+            "type": "shell",
+            "command": "./build/app",
+            "group": "none",
+            "presentation": {
+                "reveal": "always",
+                "panel": "new"
+            }
+        }
     ]
 }
