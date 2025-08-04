@@ -44,12 +44,6 @@ cmake_ninja_workdir = D$:/data/Main/procon_2025/code/build/
 
 build cmake_object_order_depends_target_MyLib: phony || .
 
-build CMakeFiles/MyLib.dir/lib/Algorithm_Test.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Algorithm_Test.cpp || cmake_object_order_depends_target_MyLib
-  DEP_FILE = CMakeFiles\MyLib.dir\lib\Algorithm_Test.cpp.obj.d
-  INCLUDES = -ID:/data/Main/procon_2025/code/include
-  OBJECT_DIR = CMakeFiles\MyLib.dir
-  OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
-
 build CMakeFiles/MyLib.dir/lib/Comms.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Comms.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\Comms.cpp.obj.d
   INCLUDES = -ID:/data/Main/procon_2025/code/include
@@ -62,12 +56,6 @@ build CMakeFiles/MyLib.dir/lib/Function.cpp.obj: CXX_COMPILER__MyLib_unscanned_ 
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
 
-build CMakeFiles/MyLib.dir/lib/GraphAlgorithm.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/GraphAlgorithm.cpp || cmake_object_order_depends_target_MyLib
-  DEP_FILE = CMakeFiles\MyLib.dir\lib\GraphAlgorithm.cpp.obj.d
-  INCLUDES = -ID:/data/Main/procon_2025/code/include
-  OBJECT_DIR = CMakeFiles\MyLib.dir
-  OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
-
 build CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/MCGA.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\MCGA.cpp.obj.d
   INCLUDES = -ID:/data/Main/procon_2025/code/include
@@ -76,6 +64,12 @@ build CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/
 
 build CMakeFiles/MyLib.dir/lib/Map.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Map.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\Map.cpp.obj.d
+  INCLUDES = -ID:/data/Main/procon_2025/code/include
+  OBJECT_DIR = CMakeFiles\MyLib.dir
+  OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
+
+build CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/RunCommsTest.cpp || cmake_object_order_depends_target_MyLib
+  DEP_FILE = CMakeFiles\MyLib.dir\lib\RunCommsTest.cpp.obj.d
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -100,7 +94,7 @@ build CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj: CXX_COMPILER__MyLib_unscanned_
 #############################################
 # Link the static library libMyLib.a
 
-build libMyLib.a: CXX_STATIC_LIBRARY_LINKER__MyLib_ CMakeFiles/MyLib.dir/lib/Algorithm_Test.cpp.obj CMakeFiles/MyLib.dir/lib/Comms.cpp.obj CMakeFiles/MyLib.dir/lib/Function.cpp.obj CMakeFiles/MyLib.dir/lib/GraphAlgorithm.cpp.obj CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj CMakeFiles/MyLib.dir/lib/Map.cpp.obj CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj
+build libMyLib.a: CXX_STATIC_LIBRARY_LINKER__MyLib_ CMakeFiles/MyLib.dir/lib/Comms.cpp.obj CMakeFiles/MyLib.dir/lib/Function.cpp.obj CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj CMakeFiles/MyLib.dir/lib/Map.cpp.obj CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj
   OBJECT_DIR = CMakeFiles\MyLib.dir
   POST_BUILD = cd .
   PRE_LINK = cd .

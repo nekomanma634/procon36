@@ -39,7 +39,7 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
 
 class Comms // 通信部分のクラス Communicationsの略
 {
-    //
+    public:
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
@@ -51,13 +51,15 @@ class Algorithm : public  Logic // Logicをpublic継承
         virtual ~Algorithm() {}
 };
 
-class TestType : public Algorithm // テスト用のアルゴリズム
+class CommsTest : public Algorithm // 通信部分のテスト実行用のクラス
 {
+    private:
+        Comms comms;
     public:
         void MyTeamAlgorithm(void);
 
-        explicit TestType() {}
-        ~TestType() {}
+        explicit CommsTest() {}
+        ~CommsTest() {}
 };
 
 class TypePower : public Algorithm // 力技で解決するアルゴリズム (ある種のソートアルゴリズムのような振る舞いをさせる)
