@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
+#include <fstream>
+#include <sstream>
 #include <httplib.h>
 #include <nlohmann/json.hpp>
 
@@ -37,9 +39,11 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         int CheckPair(Logic::Data data, int element);                                           // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
 };
 
-class Comms // 通信部分のクラス Communicationsの略
+class Comms : public Logic // 通信部分のクラス Communicationsの略
 {
     public:
+        void MakeMatchData();
+        std::string ReadFileToString(const std::string& filename);
 };
 
 class Algorithm : public  Logic // Logicをpublic継承

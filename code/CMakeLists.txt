@@ -17,5 +17,6 @@ add_executable(App src/main.cpp)
 target_link_libraries(App PRIVATE MyLib)
 
 if(WIN32)
+    add_compile_options("/execution-charset:cp932")
     target_link_libraries(App PUBLIC ws2_32)
 endif()
