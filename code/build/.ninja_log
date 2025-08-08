@@ -1,0 +1,11 @@
+# ninja log v7
+44	16432	7763875812416339	CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj	1defe30a2abb4c1a
+50	16505	7763875812476528	CMakeFiles/App.dir/src/main.cpp.obj	2f8e0c258a7dbd82
+25	16539	7763875812225365	CMakeFiles/MyLib.dir/lib/Map.cpp.obj	f8e25b87611fade2
+36	16611	7763875812356050	CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj	12d386d6df830cd1
+16	16933	7763875812134954	CMakeFiles/MyLib.dir/lib/Function.cpp.obj	10100f8b60744876
+20	17028	7763875812175009	CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj	c71507c1ace9f3b6
+4	18080	7763875812019664	CMakeFiles/MyLib.dir/lib/Comms.cpp.obj	2da6ac41332609f2
+30	18194	7763875812275407	CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj	dd5f2ed04bd89e59
+18195	55394	7763875993924961	libMyLib.a	8d6464da2ec1d844
+55395	76043	7763876365922357	App.exe	2e0aa4473f809334

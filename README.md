@@ -12,7 +12,10 @@
 ---
 
 ### メモ
-- **ビルドファイルを作成する**: cmake -G Ninja -S . -B build
+  **ビルドファイルを作成する**
+  ```bash
+  cmake -G Ninja -S . -B build
+  ```
 ---
 
 <br><br><br><br><br>
