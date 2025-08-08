@@ -1,6 +1,14 @@
 cmake_minimum_required(VERSION 3.10)
 project(LibraryExample CXX)
 
+if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
+    # ソースコードをUTF-8として読み込むようコンパイラに指示
+    add_compile_options("-finput-charset=utf-8")
+    
+    # 実行ファイル内の文字列リテラルをUTF-8として埋め込む
+    add_compile_options("-fexec-charset=utf-8")
+endif()
+
 # ヘッダファイルがあるディレクトリを指定
 include_directories(include)
 
@@ -17,6 +25,5 @@ add_executable(App src/main.cpp)
 target_link_libraries(App PRIVATE MyLib)
 
 if(WIN32)
-    add_compile_options("/execution-charset:cp932")
     target_link_libraries(App PUBLIC ws2_32)
 endif()

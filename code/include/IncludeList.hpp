@@ -11,6 +11,7 @@
 #include <sstream>
 #include <httplib.h>
 #include <nlohmann/json.hpp>
+#include <windows.h>
 
 #define HEIGHT 11   // 縦向きのペアを表す
 #define WIDTH 10    // 横向きのペアを表す
@@ -42,8 +43,20 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
 class Comms : public Logic // 通信部分のクラス Communicationsの略
 {
     public:
-        void MakeMatchData();
-        std::string ReadFileToString(const std::string& filename);
+        struct CommsData
+        {
+            const std::string IPAddres;
+            const int port;
+
+            CommsData(const std::string IP, const int PORT):
+            IPAddres(IP),
+            port(PORT) {}
+        };
+
+        void MakeMatchData();                                        // マッチのjsonファイルを作成する関数
+        CommsData MakeMatch();                                       // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
+        CommsData GetCommsDataInfo();
+        std::string ReadFileToString(const std::string& filename);   // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
