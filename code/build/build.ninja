@@ -46,7 +46,7 @@ build cmake_object_order_depends_target_MyLib: phony || .
 
 build CMakeFiles/MyLib.dir/lib/Comms.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Comms.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\Comms.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -55,7 +55,7 @@ build CMakeFiles/MyLib.dir/lib/Comms.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:
 
 build CMakeFiles/MyLib.dir/lib/Function.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Function.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\Function.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -64,7 +64,7 @@ build CMakeFiles/MyLib.dir/lib/Function.cpp.obj: CXX_COMPILER__MyLib_unscanned_ 
 
 build CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/MCGA.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\MCGA.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -73,7 +73,7 @@ build CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/
 
 build CMakeFiles/MyLib.dir/lib/Map.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Map.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\Map.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -82,7 +82,7 @@ build CMakeFiles/MyLib.dir/lib/Map.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/d
 
 build CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/RunCommsTest.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\RunCommsTest.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -91,7 +91,7 @@ build CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj: CXX_COMPILER__MyLib_unscann
 
 build CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/TypePower.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\TypePower.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -100,7 +100,7 @@ build CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj: CXX_COMPILER__MyLib_unscanned_
 
 build CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/algorithm.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\algorithm.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
@@ -134,7 +134,7 @@ build cmake_object_order_depends_target_App: phony || cmake_object_order_depends
 
 build CMakeFiles/App.dir/src/main.cpp.obj: CXX_COMPILER__App_unscanned_ D$:/data/Main/procon_2025/code/src/main.cpp || cmake_object_order_depends_target_App
   DEP_FILE = CMakeFiles\App.dir\src\main.cpp.obj.d
-  FLAGS = -finput-charset=utf-8 -fexec-charset=utf-8
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\App.dir
   OBJECT_FILE_DIR = CMakeFiles\App.dir\src
@@ -150,7 +150,7 @@ build CMakeFiles/App.dir/src/main.cpp.obj: CXX_COMPILER__App_unscanned_ D$:/data
 # Link the executable App.exe
 
 build App.exe: CXX_EXECUTABLE_LINKER__App_ CMakeFiles/App.dir/src/main.cpp.obj | libMyLib.a || libMyLib.a
-  LINK_LIBRARIES = libMyLib.a  -lws2_32  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
+  LINK_LIBRARIES = libMyLib.a  -lws2_32  -lIphlpapi  -lkernel32 -luser32 -lgdi32 -lwinspool -lshell32 -lole32 -loleaut32 -luuid -lcomdlg32 -ladvapi32
   OBJECT_DIR = CMakeFiles\App.dir
   POST_BUILD = cd .
   PRE_LINK = cd .

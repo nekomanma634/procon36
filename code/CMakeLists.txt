@@ -1,6 +1,9 @@
 cmake_minimum_required(VERSION 3.10)
 project(LibraryExample CXX)
 
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
 if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
     # ソースコードをUTF-8として読み込むようコンパイラに指示
     add_compile_options("-finput-charset=utf-8")
@@ -22,6 +25,7 @@ add_library(MyLib STATIC ${LIBSOURCE_FILES})
 add_executable(App src/main.cpp)
 
 # 実行ファイル「App」に、ライブラリ「MyLib」をリンク
+target_link_libraries(MyLib PRIVATE Iphlpapi)
 target_link_libraries(App PRIVATE MyLib)
 
 if(WIN32)

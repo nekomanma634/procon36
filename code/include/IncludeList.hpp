@@ -12,6 +12,8 @@
 #include <httplib.h>
 #include <nlohmann/json.hpp>
 #include <windows.h>
+#include <winsock2.h>
+#include <iphlpapi.h>
 
 #define HEIGHT 11   // 縦向きのペアを表す
 #define WIDTH 10    // 横向きのペアを表す
@@ -43,6 +45,8 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
 class Comms : public Logic // 通信部分のクラス Communicationsの略
 {
     public:
+        WSADATA wasData;
+
         struct CommsData
         {
             const std::string IPAddres;
@@ -54,9 +58,11 @@ class Comms : public Logic // 通信部分のクラス Communicationsの略
         };
 
         void MakeMatchData();                                        // マッチのjsonファイルを作成する関数
-        CommsData MakeMatch();                                       // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
-        CommsData GetCommsDataInfo();
+        void InitWinsock();                                          // Winsockの初期化
+        std::string GetLocalIpv4();                                  // ローカルIP(v4)を取得する関数
         std::string ReadFileToString(const std::string& filename);   // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
+        std::string GetIpv4Addres();                                 // IPアドレスを直接入力することで取得する関数
+        CommsData MakeMatch();                                       // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
 };
 
 class Algorithm : public  Logic // Logicをpublic継承

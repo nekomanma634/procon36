@@ -127,7 +127,7 @@ Comms::CommsData Comms::MakeMatch()
 
     if(auto res = cli.Post(path.c_str(), matchData, contentType))
     {
-        if(res->status == 200) // postリクエストが成功したとき
+        if(res -> status == 200) // postリクエストが成功したとき
         {
             std::cout << "post request successful." << std::endl;
             std::cout << "status code::" << res->status << std::endl;
@@ -150,7 +150,69 @@ Comms::CommsData Comms::MakeMatch()
     return commsdata; // ipとportをリターンで返す(構造体でまとめている)
 }
 
-Comms::CommsData Comms::GetCommsDataInfo()
+void Comms::InitWinsock()
 {
+    if(WSAStartup(MAKEWORD(2, 2), &wasData) != 0) // バージョン指定とエラー処理
+    {
+        std::cerr << "WSAStartup failed." << std::endl;
+        std::exit(1); // winsockを初期化できなかったら
+    }
+}
+
+std::string Comms::GetLocalIpv4()
+{
+    std::vector<std::string> addresses;
+    ULONG bufferSize = 0; // IP_ADAPTER_INFOのサイズを格納する変数
+
+    GetAdaptersInfo(nullptr, &bufferSize); // 最初の呼び出しで必要なバッファサイズを取得
+
+    std::vector<BYTE> buffer(bufferSize); // 必要なサイズのバッファを確保
+    PIP_ADAPTER_INFO pAdapterInfo = reinterpret_cast<PIP_ADAPTER_INFO>(buffer.data());
+
+    if(GetAdaptersInfo(pAdapterInfo, &bufferSize) != ERROR_SUCCESS) // アダプター情報を取得(得られなかったらアドレスを返して関数を終了する)
+    {
+        std::cerr << "GetAdaptersInfo failed." << std::endl;
+        std::exit(1);
+    }
+
+    PIP_ADAPTER_INFO pAdapter = pAdapterInfo;
+    while(pAdapter) // IPアドレスが有効なアダプターのみ対象
+    {
+        if(pAdapter -> IpAddressList.IpAddress.String[0] != '\0' && std::string(pAdapter -> IpAddressList.IpAddress.String) != "0.0.0.0")
+        {
+            addresses.push_back(pAdapter -> IpAddressList.IpAddress.String);
+        }
+        pAdapter = pAdapter -> Next;
+    }
+
+    std::vector<std::string> ipv4Addresses = addresses;
+    if(ipv4Addresses.empty()) // ipv4アドレスが存在しなかったら
+    {
+        std::cout << "No IPv4 addresses found." << std::endl;
+    }
+    else // ipv4アドレスが存在する場合
+    {
+        std::cout << "Found IPv4 addresses:" << std::endl;
+        for(int i = 0; const auto& addr : ipv4Addresses)
+        {
+            std::cout << i << ":_ " << addr << std::endl;
+            i++;
+        }
+    }
+
+    int resultnum = 0;
+    std::cout << "Please specify the address with numbers starting from 0 in order from the top." << std::endl;
+    std::cin >> resultnum;
+
+    return ipv4Addresses[resultnum];
+}
+
+std::string Comms::GetIpv4Addres()
+{
+    std::string ipv4Addres;
+
     std::cout << "Please enter your IP address and port number." << std::endl;
+    std::cin >> ipv4Addres;
+
+    return ipv4Addres;
 }

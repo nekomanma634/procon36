@@ -222,6 +222,9 @@ LibraryExample_IS_TOP_LEVEL:STATIC=ON
 //Value Computed by CMake
 LibraryExample_SOURCE_DIR:STATIC=D:/data/Main/procon_2025/code
 
+//Dependencies for the target
+MyLib_LIB_DEPENDS:STATIC=general;Iphlpapi;
+
 
 ########################
 # INTERNAL cache entries
