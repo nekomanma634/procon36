@@ -2,43 +2,56 @@
 
 void CommsTest::MyTeamAlgorithm(void)
 {
-    system("cls");
     comms.InitWinsock();
+    
+    Comms::CommsData commsdata = comms.GetCommsData();
 
-    int port;                   // ポート番号
-    std::string ipv4Addres;     // ipv4アドレス
-    std::string Searchjudge;
-    std::string judgebreak;
+    comms.WriteCommsdata(commsdata);
+
+    httplib::Client cli(commsdata.IPAddres, commsdata.port);
+    const std::string accessToken = "kushiro9c1b078d21baaf64b17501a8ec45953aec5962e4cd99381075a024b50";  // アクセストークンの設定
+
+    httplib::Headers headers; // ヘッダーを作成するためのマップを作成
+    headers.emplace("Procon-Token", accessToken);
 
     while(1)
     {
-        std::cout << "Search for IP address? Yes,No" << std::endl;
-        std::cin >> Searchjudge;
-
-        if((Searchjudge == "yes")||(Searchjudge == "y")||(Searchjudge == "Yes")||(Searchjudge == "Y"))
+        if(auto res = cli.Get("/", headers))
         {
-            ipv4Addres = comms.GetLocalIpv4();
-        }
-        else if((Searchjudge == "no")||(Searchjudge == "No")||(Searchjudge == "n")||(Searchjudge == "N"))
-        {
-            ipv4Addres = comms.GetIpv4Addres();
-        }
+            if(res -> status == 200)
+            {
+                std::cout << "Get request successful" << std::endl;
+                std::cout << "status code::" << res -> status << std::endl;
+                std::cout << "response body::" << res -> body << std::endl;
 
-        std::cout << "Please enter the port." << std::endl;
-        std::cin >> port;
-
-        std::cout << "Is this IP address,port okay?" << std::endl << ipv4Addres << std::endl;
-        std::cin >> judgebreak;
-
-        if((judgebreak == "yes")||(judgebreak == "y")||(judgebreak == "Yes")||(judgebreak == "Y"))
-        {
-            break;
+                std::ofstream ofs("../problem/problem.json"); // getリクエストして受け取った問題をjsonfileとして出力
+                nlohmann::json MyJson = nlohmann::json::parse(res -> body);
+                if(ofs.is_open())
+                {
+                    ofs << MyJson.dump(4, ' ', false);
+                    ofs.close();
+                    std::cout << std::endl << std::endl << "Json file created." << std::endl << std::endl;
+                    break;
+                }
+                else
+                {
+                    std::cerr << "The file could not be opened." << std::endl;
+                }
+            }
+            else
+            {
+                std::cout << "Get request failed." << std::endl << "status code::" << res -> status << std::endl;
+                std::cout << "response body::" << res -> body << std::endl;
+            }
         }
-        else if((judgebreak != "no")||(judgebreak != "No")||(judgebreak != "n")||(judgebreak != "N"))
+        else
         {
-            std::exit(1);
+            auto err = res.error();
+            std::cout << "Get request failed." << std::endl << "error code::" << httplib::to_string(err) << std::endl;
         }
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        system("cls");
     }
-    
+
     WSACleanup(); // winsockの後処理
 }

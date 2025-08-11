@@ -2,6 +2,7 @@
 
 int main()
 {
+    SetConsoleOutputCP(CP_UTF8);
     int timer = clock();
 
     Algorithm *algorithm = new CommsTest;   // Algorithm型のポインタに作成したのクラスのオブジェクトを作成し代入している

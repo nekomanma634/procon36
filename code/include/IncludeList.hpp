@@ -7,6 +7,8 @@
 #include <algorithm>
 #include <cmath>
 #include <ctime>
+#include <chrono>
+#include <thread>
 #include <fstream>
 #include <sstream>
 #include <httplib.h>
@@ -59,9 +61,11 @@ class Comms : public Logic // 通信部分のクラス Communicationsの略
 
         void MakeMatchData();                                        // マッチのjsonファイルを作成する関数
         void InitWinsock();                                          // Winsockの初期化
+        void WriteCommsdata(CommsData commsdata);                    // IPアドレスとポートをコンソールに表示する関数
         std::string GetLocalIpv4();                                  // ローカルIP(v4)を取得する関数
         std::string ReadFileToString(const std::string& filename);   // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
         std::string GetIpv4Addres();                                 // IPアドレスを直接入力することで取得する関数
+        CommsData GetCommsData();                                    // IPアドレスとポートを取得する関数
         CommsData MakeMatch();                                       // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
 };
 

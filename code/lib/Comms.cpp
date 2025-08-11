@@ -20,8 +20,8 @@ void Comms::MakeMatchData()
     nlohmann::json playerArry = nlohmann::json::array();
 
     nlohmann::json playerInfo_1;
-    playerInfo_1["token"] = "player1";
-    playerInfo_1["name"] = "高専1";
+    playerInfo_1["token"] = "kushiro9c1b078d21baaf64b17501a8ec45953aec5962e4cd99381075a024b50";
+    playerInfo_1["name"] = "釧路高専";
     playerArry.push_back(playerInfo_1);
 
     nlohmann::json playerInfo_2;
@@ -70,7 +70,6 @@ std::string Comms::ReadFileToString(const std::string& filename)
 
 Comms::CommsData Comms::MakeMatch()
 {
-    SetConsoleOutputCP(CP_UTF8);
     system("cls");
 
     MakeMatchData(); // matchData.jsonの作成
@@ -130,14 +129,14 @@ Comms::CommsData Comms::MakeMatch()
         if(res -> status == 200) // postリクエストが成功したとき
         {
             std::cout << "post request successful." << std::endl;
-            std::cout << "status code::" << res->status << std::endl;
-            std::cout << "response body::" << res->body << std::endl;
+            std::cout << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
         }
         else // ポストできたけど成功しなかったとき
         {
             std::cout << "post request failed." << std::endl; 
-            std::cout << " status code::" << res->status << std::endl;
-            std::cout << "response body::" << res->body << std::endl;
+            std::cout << " status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
         }
     }
     else // そもそもポストできなかったとき
@@ -157,6 +156,12 @@ void Comms::InitWinsock()
         std::cerr << "WSAStartup failed." << std::endl;
         std::exit(1); // winsockを初期化できなかったら
     }
+}
+
+void Comms::WriteCommsdata(CommsData commsdata)
+{
+    system("cls");
+    std::cout << "IP Addres::" << commsdata.IPAddres << std::endl << "port::" << commsdata.port << std::endl;
 }
 
 std::string Comms::GetLocalIpv4()
@@ -215,4 +220,47 @@ std::string Comms::GetIpv4Addres()
     std::cin >> ipv4Addres;
 
     return ipv4Addres;
+}
+
+Comms::CommsData Comms::GetCommsData()
+{
+    system("cls");
+
+    int port;                   // ポート番号
+    std::string ipv4Addres;     // ipv4アドレス
+    std::string Searchjudge;
+    std::string judgebreak;
+
+    while(1)
+    {
+        std::cout << "Search for IP address? Yes,No" << std::endl;
+        std::cin >> Searchjudge;
+
+        if((Searchjudge == "yes")||(Searchjudge == "y")||(Searchjudge == "Yes")||(Searchjudge == "Y"))
+        {
+            ipv4Addres = GetLocalIpv4();
+        }
+        else if((Searchjudge == "no")||(Searchjudge == "No")||(Searchjudge == "n")||(Searchjudge == "N"))
+        {
+            ipv4Addres = GetIpv4Addres();
+        }
+
+        std::cout << "Please enter the port." << std::endl;
+        std::cin >> port;
+
+        std::cout << "Is this IP address, port okay? yes no" << std::endl << ipv4Addres  << std::endl << port << std::endl;
+        std::cin >> judgebreak;
+
+        if((judgebreak == "yes")||(judgebreak == "y")||(judgebreak == "Yes")||(judgebreak == "Y"))
+        {
+            break;
+        }
+        else if((judgebreak != "no")||(judgebreak != "No")||(judgebreak != "n")||(judgebreak != "N"))
+        {
+            std::exit(1);
+        }
+    }
+
+    CommsData result(ipv4Addres, port);
+    return result;
 }

@@ -17,6 +17,11 @@
   cmake -G Ninja -S . -B build
   ```  
 
+  ### 高専プロコン競技練習場
+  ```URL
+  https://procon2025.kasahara.dev/
+  ```
+
   ### make_match.exeの使い方
 
   1.簡易サーバーを起動する(詳しくは簡易サーバーマニュアルを参照して下さい)
