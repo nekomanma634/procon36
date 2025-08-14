@@ -52,6 +52,32 @@ void Comms::MakeMatchData()
     }
 }
 
+void Comms::CreateResultJson(ResultData resultdata)
+{
+    nlohmann::json resultJson;
+    nlohmann::json resultArray = nlohmann::json::array();
+    resultdata.operationInfo[0] = {1, 2, 3};
+
+    for(int i = 0; i < resultdata.operationInfo.size(); i++) // 操作回数回のループで出力
+    {
+        resultArray.push_back({{"x", resultdata.operationInfo[i][0]}, {"y", resultdata.operationInfo[i][1]}, {"size", resultdata.operationInfo[i][2]}});
+    }
+
+    resultJson["ops"] = resultArray;
+
+    std::ofstream ofs("../result/result.json");
+    if(ofs.is_open())
+    {
+        ofs << resultJson.dump(4, ' ', false); //dumpでインデント4で成形,falseでキーのソートを無効化
+        ofs.close();
+        std::cout << std::endl << std::endl << "Json file created." << std::endl << std::endl;
+    }
+    else
+    {
+        std::cerr << "The file could not be opened." << std::endl;
+    }
+}
+
 std::string Comms::ReadFileToString(const std::string& filename)
 {
     std::ifstream file(filename);
@@ -68,7 +94,7 @@ std::string Comms::ReadFileToString(const std::string& filename)
     return buffer.str();
 }
 
-Comms::CommsData Comms::MakeMatch()
+void Comms::MakeMatch()
 {
     system("cls");
 
@@ -144,9 +170,142 @@ Comms::CommsData Comms::MakeMatch()
         auto err = res.error();
         std::cout << "post request failed. error code::" << httplib::to_string(err) << std::endl;
     }
+}
 
-    Comms::CommsData commsdata(ipAddres, port);
-    return commsdata; // ipとportをリターンで返す(構造体でまとめている)
+void Comms::PostResult(CommsData commsdata, ResultData resultdata)
+{
+    system("cls");
+
+    CreateResultJson(resultdata);
+
+    httplib::Client cli(commsdata.IPAddres, commsdata.port);
+    const std::string contentType = "application/json"; // 送信するデータをjson形式に設定
+    std::string resultData = ReadFileToString("../result/result");
+
+    if(auto res = cli.Post("/", resultData, contentType))
+    {
+        if(res -> status == 200)
+        {
+            std::cout << "Post request successful" << std::endl;
+            std::cout << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+        }
+        else
+        {
+            std::cout << "Post request failed." << std::endl << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+        }
+    }
+    else
+    {
+        auto err = res.error();
+        std::cout << "Post request failed." << std::endl << "error code::" << httplib::to_string(err) << std::endl;
+    }
+}
+
+Comms::CommsData Comms::GetStart()
+{
+    Comms::CommsData commsdata = GetCommsData(); // ipとポートを取得
+
+    WriteCommsdata(commsdata); // ipとポートの出力
+
+    httplib::Client cli(commsdata.IPAddres, commsdata.port);
+
+    const std::string accessToken = "kushiro9c1b078d21baaf64b17501a8ec45953aec5962e4cd99381075a024b50";  // アクセストークンの設定
+    httplib::Headers headers = MakeHeaders("Procon-Token", accessToken); // ヘッダーを作成するためのマップを作成
+
+    while(1) // 情報が取得できるまで繰り返す
+    {
+        if(auto res = cli.Get("/", headers))
+        {
+            if(res -> status == 200)
+            {
+                std::cout << "Get request successful" << std::endl;
+                std::cout << "status code::" << res -> status << std::endl;
+                std::cout << "response body::" << res -> body << std::endl;
+
+                CreateProblemJson(res -> body);
+
+                break;
+            }
+            else
+            {
+                std::cout << "Get request failed." << std::endl << "status code::" << res -> status << std::endl;
+                std::cout << "response body::" << res -> body << std::endl;
+            }
+        }
+        else
+        {
+            auto err = res.error();
+            std::cout << "Get request failed." << std::endl << "error code::" << httplib::to_string(err) << std::endl;
+        }
+        std::this_thread::sleep_for(std::chrono::seconds(1));
+        system("cls");
+    }
+
+    std::ifstream problemfile("../problem/problem.json"); // jsonfileの読み込み
+    nlohmann::json problemjson;
+    problemfile >> problemjson;
+
+    std::time_t startUnixTime = problemjson["startsAt"];
+
+    std::tm StartTime = DereferenceTmptr(GetTime(startUnixTime));
+    WaitingStartTime(StartTime); // 試合が開始されるまで待機
+
+    if(auto res = cli.Get("/", headers))
+    {
+        if(res -> status == 200)
+        {
+            std::cout << "Get request successful" << std::endl;
+            std::cout << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+
+            CreateProblemJson(res -> body);
+        }
+        else
+        {
+            std::cout << "Get request failed." << std::endl << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+        }
+    }
+    else
+    {
+        auto err = res.error();
+        std::cout << "Get request failed." << std::endl << "error code::" << httplib::to_string(err) << std::endl;
+    }
+
+    commsdata.headers = headers;
+    return commsdata;
+}
+
+void Comms::UPdataMatch(CommsData commsdata)
+{
+    system("cls");
+
+    httplib::Client cli(commsdata.IPAddres, commsdata.port);
+
+    if(auto res = cli.Get("/", commsdata.headers))
+    {
+        if(res -> status == 200)
+        {
+            std::cout << "Get request successful" << std::endl;
+            std::cout << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+            std::cout << "updata match json." << std::endl;
+
+            CreateProblemJson(res -> body);
+        }
+        else
+        {
+            std::cout << "Get request failed." << std::endl << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+        }
+    }
+    else
+    {
+        auto err = res.error();
+        std::cout << "Get request failed." << std::endl << "error code::" << httplib::to_string(err) << std::endl;
+    }
 }
 
 void Comms::InitWinsock()
@@ -263,4 +422,74 @@ Comms::CommsData Comms::GetCommsData()
 
     CommsData result(ipv4Addres, port);
     return result;
+}
+
+httplib::Headers Comms::MakeHeaders(std::string key, const std::string token)
+{
+    httplib::Headers headers; // ヘッダーを作成するためのマップを作成
+    headers.emplace(key, token);
+
+    return headers;
+}
+
+std::tm* Comms::GetTime(std::time_t unixTime)
+{
+    if(unixTime == 0) // 現在時刻の取得
+    {
+        std::time_t currentTime = std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
+        return std::localtime(&currentTime);
+    }
+    else // unixtimeの変換
+    {
+        std::tm* localTimeInfo = std::localtime(&unixTime);
+        return localTimeInfo;
+    }
+}
+
+void Comms::PrintTime(std::tm* timeInfo)
+{
+    if(timeInfo)
+    {
+        char buffer[80];
+        std::strftime(buffer, sizeof(buffer), "%H:%M:%S", timeInfo);
+
+        std::cout << buffer << std::endl;
+    }
+}
+
+std::tm Comms::DereferenceTmptr(std::tm* tmPtr)
+{
+    return *tmPtr;
+}
+
+void Comms::WaitingStartTime(const std::tm& targetTm)
+{
+    while(1) // 開始時間になるまで繰り返す
+    {
+        std::tm* nowTimeInfo = Comms::GetTime(0);
+
+        if((nowTimeInfo -> tm_min > targetTm.tm_min) || (nowTimeInfo -> tm_min == targetTm.tm_min && nowTimeInfo -> tm_sec >= targetTm.tm_sec)) // 開始時刻になったらbreak
+        {
+            std::cout << "It's time for the game to start." << std::endl << "Processing will begin." << std::endl;
+            break;
+        }
+
+        std::this_thread::sleep_for(std::chrono::seconds(1)); // 時間になっていないなら一秒待機
+    }
+}
+
+void Comms::CreateProblemJson(std::string resBody)
+{
+    std::ofstream ofs("../problem/problem.json"); // getリクエストして受け取った問題をjsonfileとして出力
+    nlohmann::json MyJson = nlohmann::json::parse(resBody);
+    if(ofs.is_open())
+    {
+        ofs << MyJson.dump(4, ' ', false);
+        ofs.close();
+        std::cout << std::endl << std::endl << "Json file created." << std::endl << std::endl;
+    }
+    else
+    {
+        std::cerr << "The file could not be opened." << std::endl;
+    }
 }

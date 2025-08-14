@@ -32,6 +32,13 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
             Data(int s) : size(s), map(s, std::vector<int>(s)), pair(3, std::vector<int>(s*s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数 オブジェクトの初期設定
         };
 
+        struct ResultData
+        {
+            std::vector<std::vector<int>> operationInfo; // 操作したx,y座標と回転範囲の記録(x, y, size)の順
+
+            ResultData(int operationSize) : operationInfo(operationSize, std::vector<int>(3)) {}
+        };
+
         void MapInit(Data& data);                                                               // 仮マップの作成
         void MapPrint(Data& data);                                                              // マップをコンソール上に描画
         void Rotation(Data& data, int x, int y, int size);                                      // 回転させる関数
@@ -53,20 +60,31 @@ class Comms : public Logic // 通信部分のクラス Communicationsの略
         {
             const std::string IPAddres;
             const int port;
+            httplib::Headers headers;
 
             CommsData(const std::string IP, const int PORT):
             IPAddres(IP),
             port(PORT) {}
         };
 
-        void MakeMatchData();                                        // マッチのjsonファイルを作成する関数
-        void InitWinsock();                                          // Winsockの初期化
-        void WriteCommsdata(CommsData commsdata);                    // IPアドレスとポートをコンソールに表示する関数
-        std::string GetLocalIpv4();                                  // ローカルIP(v4)を取得する関数
-        std::string ReadFileToString(const std::string& filename);   // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
-        std::string GetIpv4Addres();                                 // IPアドレスを直接入力することで取得する関数
-        CommsData GetCommsData();                                    // IPアドレスとポートを取得する関数
-        CommsData MakeMatch();                                       // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
+        void MakeMatch();                                                           // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
+        void UPdataMatch(CommsData commsdata);                                      // ゲットリクエストを出して新たに試合情報を取得する
+        void PostResult(CommsData commsdata, ResultData resultdata);                // 回答を送信する関数
+        void MakeMatchData();                                                       // マッチのjsonファイルを作成する関数
+        void InitWinsock();                                                         // Winsockの初期化
+        void WriteCommsdata(CommsData commsdata);                                   // IPアドレスとポートをコンソールに表示する関数
+        void PrintTime(std::tm* timeInfo);                                          // 時間をコンソールに表示する関数
+        void WaitingStartTime(const std::tm& targetTm);                             // 指定時間まで待機する関数
+        void CreateProblemJson(std::string resBody);                                // 送られてきた問題をjsonファイルとして出力する関数
+        void CreateResultJson(ResultData resultdata);                               // ResultData形式の物を送信可能なjson形式として出力する関数
+        httplib::Headers MakeHeaders(std::string key, const std::string token);     // ヘッダーを作成する関数
+        std::tm* GetTime(std::time_t unixTime);                                     // スタート時間と現在時刻を取得することが出来る関数(引数が0の場合は現在時刻を返す)
+        std::tm DereferenceTmptr(std::tm* tmPtr);                                   // tm*をtmとして返す関数
+        std::string GetLocalIpv4();                                                 // ローカルIP(v4)を取得する関数
+        std::string ReadFileToString(const std::string& filename);                  // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
+        std::string GetIpv4Addres();                                                // IPアドレスを直接入力することで取得する関数
+        CommsData GetCommsData();                                                   // IPアドレスとポートを取得する関数
+        CommsData GetStart();                                                       // 試合が開始されるまで待機して開始されたら問題を取得する関数
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
