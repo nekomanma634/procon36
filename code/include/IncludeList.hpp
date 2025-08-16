@@ -32,23 +32,21 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
             Data(int s) : size(s), map(s, std::vector<int>(s)), pair(3, std::vector<int>(s*s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数 オブジェクトの初期設定
         };
 
-        struct ResultData
-        {
-            std::vector<std::vector<int>> operationInfo; // 操作したx,y座標と回転範囲の記録(x, y, size)の順
-
-            ResultData(int operationSize) : operationInfo(operationSize, std::vector<int>(3)) {}
-        };
-
-        void MapInit(Data& data);                                                               // 仮マップの作成
-        void MapPrint(Data& data);                                                              // マップをコンソール上に描画
-        void Rotation(Data& data, int x, int y, int size);                                      // 回転させる関数
-        void RotationSamePoint(Data& data, int x, int y, int size, int trynum);                 // 同じところを回転させる関数
-        void SearchPair(Data& data);                                                            // 要素をもとにペアの座標を二次元行列にソートし,わかりやすくまとめる関数
-        void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index);                // コンソール上にSearchPairの情報を書き込む
-        void MakePair(Data& data, int element);                                                 // 要素をもとにペアの作成
-        void PairInfo(Data data, std::vector<int> &donepair, std::vector<int> &direction);      // 完成しているペアの要素の取り出しと,完成しているペアの向きを取り出す関数
-        int PairSizeJudge(Data& data, int x, int y, int size);                                  // ペアを作る際に本当に作れるかの判定
-        int CheckPair(Logic::Data data, int element);                                           // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
+        void MapInit(Data& data);                                                                           // 仮マップの作成
+        void MapPrint(Data& data);                                                                          // マップをコンソール上に描画
+        void Rotation(Data& data, int x, int y, int size);                                                  // 回転させる関数
+        void RotationSamePoint(Data& data, int x, int y, int size, int trynum);                             // 同じところを回転させる関数
+        void SearchPair(Data& data);                                                                        // 要素をもとにペアの座標を二次元行列にソートし,わかりやすくまとめる関数
+        void SearchPairCheck(Data& data, std::vector<std::pair<int,int>> index);                            // コンソール上にSearchPairの情報を書き込む
+        void MakePair(Data& data, int element);                                                             // 要素をもとにペアの作成
+        void PairInfo(Data data, std::vector<int> &donepair, std::vector<int> &direction);                  // 完成しているペアの要素の取り出しと,完成しているペアの向きを取り出す関数
+        void ResultDataPushBack(std::vector<std::vector<int>> &result, std::vector<int> pushBackData);      // リザルト形式の二次元配列にデータを追加する関数
+        void PrintResult(std::vector<std::vector<int>> result);                                             // resultをコンソールに表示する関数
+        int PairSizeJudge(Data& data, int x, int y, int size);                                              // ペアを作る際に本当に作れるかの判定
+        int CheckPair(Logic::Data data, int element);                                                       // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
+        int RotateAxis(Logic::Data data);                                                                   // 回転軸の総和を求める関数
+        int RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien);                               // 総和からの数字で回転サイズを求める関数(mapのsizeが4の場合1~13の間でサイズを判定する)
+        Data ReadProblem();                                                                                 // jsonファイルを読み込んで問題をdata型として出力する関数
 };
 
 class Comms : public Logic // 通信部分のクラス Communicationsの略
@@ -67,24 +65,25 @@ class Comms : public Logic // 通信部分のクラス Communicationsの略
             port(PORT) {}
         };
 
-        void MakeMatch();                                                           // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
-        void UPdataMatch(CommsData commsdata);                                      // ゲットリクエストを出して新たに試合情報を取得する
-        void PostResult(CommsData commsdata, ResultData resultdata);                // 回答を送信する関数
-        void MakeMatchData();                                                       // マッチのjsonファイルを作成する関数
-        void InitWinsock();                                                         // Winsockの初期化
-        void WriteCommsdata(CommsData commsdata);                                   // IPアドレスとポートをコンソールに表示する関数
-        void PrintTime(std::tm* timeInfo);                                          // 時間をコンソールに表示する関数
-        void WaitingStartTime(const std::tm& targetTm);                             // 指定時間まで待機する関数
-        void CreateProblemJson(std::string resBody);                                // 送られてきた問題をjsonファイルとして出力する関数
-        void CreateResultJson(ResultData resultdata);                               // ResultData形式の物を送信可能なjson形式として出力する関数
-        httplib::Headers MakeHeaders(std::string key, const std::string token);     // ヘッダーを作成する関数
-        std::tm* GetTime(std::time_t unixTime);                                     // スタート時間と現在時刻を取得することが出来る関数(引数が0の場合は現在時刻を返す)
-        std::tm DereferenceTmptr(std::tm* tmPtr);                                   // tm*をtmとして返す関数
-        std::string GetLocalIpv4();                                                 // ローカルIP(v4)を取得する関数
-        std::string ReadFileToString(const std::string& filename);                  // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
-        std::string GetIpv4Addres();                                                // IPアドレスを直接入力することで取得する関数
-        CommsData GetCommsData();                                                   // IPアドレスとポートを取得する関数
-        CommsData GetStart();                                                       // 試合が開始されるまで待機して開始されたら問題を取得する関数
+        void MakeMatch();                                                                               // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
+        void UPdataMatch(CommsData commsdata);                                                          // ゲットリクエストを出して新たに試合情報を取得する
+        void PostResult(CommsData commsdata, std::vector<std::vector<int>> resultdata);                 // 回答を送信する関数
+        void Kakashikun(CommsData commsdata);                                                           // 簡易サーバーで使用する相手側の高専の接続確認をさせる関数(本番では不使用)
+        void MakeMatchData();                                                                           // マッチのjsonファイルを作成する関数
+        void InitWinsock();                                                                             // Winsockの初期化
+        void WriteCommsdata(CommsData commsdata);                                                       // IPアドレスとポートをコンソールに表示する関数
+        void PrintTime(std::tm* timeInfo);                                                              // 時間をコンソールに表示する関数
+        void WaitingStartTime(const std::tm& targetTm);                                                 // 指定時間まで待機する関数
+        void CreateProblemJson(std::string resBody);                                                    // 送られてきた問題をjsonファイルとして出力する関数
+        void CreateResultJson(std::vector<std::vector<int>> resultdata);                                // ResultData形式の物を送信可能なjson形式として出力する関数
+        httplib::Headers MakeHeaders(std::string key, const std::string token);                         // ヘッダーを作成する関数
+        std::tm* GetTime(std::time_t unixTime);                                                         // スタート時間と現在時刻を取得することが出来る関数(引数が0の場合は現在時刻を返す)
+        std::tm DereferenceTmptr(std::tm* tmPtr);                                                       // tm*をtmとして返す関数
+        std::string GetLocalIpv4();                                                                     // ローカルIP(v4)を取得する関数
+        std::string ReadFileToString(const std::string& filename);                                      // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
+        std::string GetIpv4Addres();                                                                    // IPアドレスを直接入力することで取得する関数
+        CommsData GetCommsData();                                                                       // IPアドレスとポートを取得する関数
+        CommsData GetStart();                                                                           // 試合が開始されるまで待機して開始されたら問題を取得する関数
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
@@ -118,6 +117,17 @@ class TypePower : public Algorithm // 力技で解決するアルゴリズム (�
 
         explicit TypePower() {}
         ~TypePower() {}
+};
+
+class SA : public Algorithm // 焼きなまし法
+{
+    private:
+        double CalculationRating(std::vector<std::vector<int>> actionInfo); // x y size の形式のデータから評価値を計算してdoubleで返す
+    public:
+        void MyTeamAlgorithm();
+
+        explicit SA() {}
+        ~SA() {}
 };
 
 // MA(メメティックアルゴリズム)を使用したコードを作成する

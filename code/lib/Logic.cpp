@@ -1,5 +1,87 @@
 #include <IncludeList.hpp>
 
+void Logic::MapInit(Data& data)
+{
+    std::vector<int> random;
+    int n = 0;
+
+    if(data.size %2 != 0)
+    {
+        n = 1;
+    }
+
+    for(int i = 0; i < data.size*data.size/2+n; i++)
+    {
+        random.push_back(i); // numbersに要素iを追加
+        random.push_back(i);
+    }
+
+    std::random_device rd; //乱数生成器
+    std::mt19937 gen(rd());
+
+    std::shuffle(random.begin(), random.end(), gen); // シャッフルtime
+
+    for(int i = 0; i < data.size; i++)
+    {
+        for(int j = 0; j < data.size; j++)
+        {
+            data.map[i][j] = random[i*data.size+j];
+        }
+    }
+}
+
+Logic::Data Logic::ReadProblem()
+{
+    const std::string& filename = "../problem/problem.json"; 
+    std::ifstream file(filename);
+    nlohmann::json jsondata;
+
+    if(!file.is_open())
+    {
+        std::cerr << "Error: Could not open file" << filename << std::endl;
+        std::exit(1);
+    }
+
+    try
+    {
+        file >> jsondata; // ファイルの中身を移せなかったら
+    }
+    catch (nlohmann::json::parse_error& e)
+    {
+        std::cerr << "Error: JSON parse error - " << e.what() << std::endl;
+        std::exit(1);
+    }
+
+    nlohmann::json fielddata = jsondata["problem"]["field"];
+
+    if(fielddata.contains("entities") && fielddata["entities"].is_array())
+    {
+        std::vector<std::vector<int>> map = fielddata["entities"].get<std::vector<std::vector<int>>>();
+        Data data(map.size());
+
+        data.map = map;
+
+        return data;
+    }
+
+    Data data(0);
+    return data;
+}
+
+void Logic::MapPrint(Data& data)
+{
+    printf("\n\n");
+
+    for(int i = 0; i < data.size; i++)
+    {
+        for(int j = 0; j < data.size; j++)
+        {
+            printf("%d    ",data.map[i][j]);
+        }
+        printf("\n\n");
+    }
+}
+
 void Logic::Rotation(Data& data, int x, int y, int size)
 {
     std::vector<int> temp(size-1); // 外周を回転させる
@@ -185,5 +267,55 @@ void Logic::MakePair(Data& data, int element)
                 }
             }
         }
+    }
+}
+
+int Logic::RotateAxis(Logic::Data data) // 回転軸の総和を出す関数
+{
+    int totalAxis = 0;
+
+    for(int i = 2; i < data.size; i++)
+    {
+        totalAxis = totalAxis + std::pow(i, 2);
+    }
+
+    return totalAxis;
+}
+
+int Logic::RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien)
+{
+    int resultSize = 2; // 外回りだから2から始まる
+    int judgeNum = 0;
+    
+    for(int i = data.size-1; i > 1; i--) // mapサイズが4だったら3~2までの二回を繰り返しデクリメントしていく
+    {
+        judgeNum = judgeNum + pow(i, 2); // size=4の場合) 9 13
+
+        if((rotateOrien <= judgeNum) && (rotateOrien > 0)) // size=4の場合)1~13選択されている数がサイズの二乗より小さかったら
+        {
+            return resultSize;
+        }
+
+        resultSize++;
+    }
+
+    std::cout << "\n not 1~map.size \n";
+    return -1;
+}
+
+void Logic::ResultDataPushBack(std::vector<std::vector<int>> &result, std::vector<int> pushBackData)
+{
+    result.push_back(pushBackData);
+}
+
+void Logic::PrintResult(std::vector<std::vector<int>> result)
+{
+    for(const auto& row : result)
+    {
+        for(const auto& element : row)
+        {
+            std::cout << element << " ";
+        }
+        std::cout << std::endl;
     }
 }

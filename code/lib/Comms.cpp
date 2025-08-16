@@ -25,7 +25,7 @@ void Comms::MakeMatchData()
     playerArry.push_back(playerInfo_1);
 
     nlohmann::json playerInfo_2;
-    playerInfo_2["token"] = "player2";
+    playerInfo_2["token"] = "Kakashikun";
     playerInfo_2["name"] = "高専2";
     playerArry.push_back(playerInfo_2);
 
@@ -52,15 +52,14 @@ void Comms::MakeMatchData()
     }
 }
 
-void Comms::CreateResultJson(ResultData resultdata)
+void Comms::CreateResultJson(std::vector<std::vector<int>> resultdata)
 {
     nlohmann::json resultJson;
     nlohmann::json resultArray = nlohmann::json::array();
-    resultdata.operationInfo[0] = {1, 2, 3};
 
-    for(int i = 0; i < resultdata.operationInfo.size(); i++) // 操作回数回のループで出力
+    for(int i = 0; i < resultdata.size(); i++) // 操作回数回のループで出力
     {
-        resultArray.push_back({{"x", resultdata.operationInfo[i][0]}, {"y", resultdata.operationInfo[i][1]}, {"size", resultdata.operationInfo[i][2]}});
+        resultArray.push_back({{"x", resultdata[i][0]}, {"y", resultdata[i][1]}, {"n", resultdata[i][2]}});
     }
 
     resultJson["ops"] = resultArray;
@@ -172,7 +171,38 @@ void Comms::MakeMatch()
     }
 }
 
-void Comms::PostResult(CommsData commsdata, ResultData resultdata)
+void Comms::Kakashikun(CommsData commsdata)
+{
+    system("cls");
+
+    httplib::Client cli(commsdata.IPAddres, commsdata.port);
+    httplib::Headers headers = MakeHeaders("Procon-Token", "player2");
+
+    if(auto res = cli.Get("/", headers))
+    {
+        if(res -> status == 200)
+        {
+            std::cout << "KAKASHI Get request successful" << std::endl;
+            std::cout << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+            std::cout << "updata match json." << std::endl;
+
+            CreateProblemJson(res -> body);
+        }
+        else
+        {
+            std::cout << "Get request failed." << std::endl << "status code::" << res -> status << std::endl;
+            std::cout << "response body::" << res -> body << std::endl;
+        }
+    }
+    else
+    {
+        auto err = res.error();
+        std::cout << "Get request failed." << std::endl << "error code::" << httplib::to_string(err) << std::endl;
+    }
+}
+
+void Comms::PostResult(CommsData commsdata, std::vector<std::vector<int>> resultdata)
 {
     system("cls");
 
@@ -180,9 +210,9 @@ void Comms::PostResult(CommsData commsdata, ResultData resultdata)
 
     httplib::Client cli(commsdata.IPAddres, commsdata.port);
     const std::string contentType = "application/json"; // 送信するデータをjson形式に設定
-    std::string resultData = ReadFileToString("../result/result");
+    std::string resultData = ReadFileToString("../result/result.json");
 
-    if(auto res = cli.Post("/", resultData, contentType))
+    if(auto res = cli.Post("/", commsdata.headers, resultData, contentType))
     {
         if(res -> status == 200)
         {
