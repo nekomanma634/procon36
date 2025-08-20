@@ -26,8 +26,8 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         struct Data
         {
             int size;
-            std::vector<std::vector<int>> map;
-            std::vector<std::vector<int>> pair;
+            std::vector<std::vector<int>> map; // 問題
+            std::vector<std::vector<int>> pair; // y x 要素
 
             Data(int s) : size(s), map(s, std::vector<int>(s)), pair(3, std::vector<int>(s*s)){} // コンストラクタ <- オブジェクトが作られる瞬間に自動的に呼ばれる特別な名前の関数 オブジェクトの初期設定
         };
@@ -43,6 +43,7 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         void ResultDataPushBack(std::vector<std::vector<int>> &result, std::vector<int> pushBackData);      // リザルト形式の二次元配列にデータを追加する関数
         void PrintResult(std::vector<std::vector<int>> result);                                             // resultをコンソールに表示する関数
         int PairSizeJudge(Data& data, int x, int y, int size);                                              // ペアを作る際に本当に作れるかの判定
+        int CountPair(Data data);                                                                           // 現在作成されているペア数を返す関数
         int CheckPair(Logic::Data data, int element);                                                       // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
         int RotateAxis(Logic::Data data);                                                                   // 回転軸の総和を求める関数
         int RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien);                               // 総和からの数字で回転サイズを求める関数(mapのsizeが4の場合1~13の間でサイズを判定する)
@@ -106,17 +107,13 @@ class CommsTest : public Algorithm // 通信部分のテスト実行用のクラ
         ~CommsTest() {}
 };
 
-class TypePower : public Algorithm // 力技で解決するアルゴリズム (ある種のソートアルゴリズムのような振る舞いをさせる)
+class MySort : public Logic // 単純なソートアルゴリズム(最初に実行する)ペアを作成して(又はできているペアを)移動させてそろえていく
 {
-    private:
-        void MakePair(Logic::Data& data);   // 左上を原点として右,下の順に選んでいく関数
-        void RunTypePower(Logic::Data& data);    // このアルゴリズムを動かす関数
-
     public:
-        void MyTeamAlgorithm();
+        std::vector<std::vector<int>> RunMySort(Logic::Data maindata);
 
-        explicit TypePower() {}
-        ~TypePower() {}
+        explicit MySort() {}
+        ~MySort() {}
 };
 
 class SA : public Algorithm // 焼きなまし法
@@ -227,6 +224,12 @@ class MCGA : public Algorithm
 
         explicit MCGA() {}
         ~MCGA() {}
+};
+
+class Frame : public Comms, public MySort, public SA
+{
+    public:
+        void Run();
 };
 
 #endif // INCLUDELIST_HPP

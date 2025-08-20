@@ -10,7 +10,7 @@ void SA::MyTeamAlgorithm(void)
     
     MapPrint(data);
 
-    std::cout << "総和:" << RotateAxis(data) << std::endl << "回転する範囲:" << RotateSize(data, RotateAxis(data), 13) << std::endl;
-    ResultDataPushBack(resultInfo, {2,1,1});
-    PrintResult(resultInfo);
+    // std::cout << "総和:" << RotateAxis(data) << std::endl << "回転する範囲:" << RotateSize(data, RotateAxis(data), 13) << std::endl;
+    // ResultDataPushBack(resultInfo, {2,1,1});
+    // PrintResult(resultInfo);
 }

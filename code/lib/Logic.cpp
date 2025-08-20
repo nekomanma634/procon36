@@ -168,7 +168,7 @@ void Logic::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     }
 
     data.pair = NewPair; // 新しいソート済みデータを元の data.pair に代入 (ディープコピーされる)
-    SearchPairCheck(data, index);
+    // SearchPairCheck(data, index);
 }
 
 int Logic::PairSizeJudge(Data& data, int x, int y, int size)
@@ -318,4 +318,34 @@ void Logic::PrintResult(std::vector<std::vector<int>> result)
         }
         std::cout << std::endl;
     }
+}
+
+int Logic::CountPair(Data data)
+{
+    int count = 0;
+
+    for(int y = 0; y < data.size; y++)
+    {
+        for(int x = 0; x < data.size; x++)
+        {
+            if(x + 1 < data.size && data.map[y][x] == data.map[y][x+1]) // 右に同じ数があるなら
+            {
+                count++;
+            }
+            else if(y + 1 < data.size && data.map[y][x] == data.map[y+1][x]) // 下に同じ数があるなら
+            {
+                count++;
+            }
+            else if(x - 1 >= 0 && data.map[y][x] == data.map[y][x-1]) // 左に同じ数があるなら
+            {
+                count++;
+            }
+            else if(y - 1 >= 0 && data.map[y][x] == data.map[y-1][x]) // 上に同じ数があるなら
+            {
+                count++;
+            }
+        }
+    }
+
+    return count;
 }

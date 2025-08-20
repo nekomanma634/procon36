@@ -204,8 +204,6 @@ void Comms::Kakashikun(CommsData commsdata)
 
 void Comms::PostResult(CommsData commsdata, std::vector<std::vector<int>> resultdata)
 {
-    system("cls");
-
     CreateResultJson(resultdata);
 
     httplib::Client cli(commsdata.IPAddres, commsdata.port);
@@ -310,8 +308,6 @@ Comms::CommsData Comms::GetStart()
 
 void Comms::UPdataMatch(CommsData commsdata)
 {
-    system("cls");
-
     httplib::Client cli(commsdata.IPAddres, commsdata.port);
 
     if(auto res = cli.Get("/", commsdata.headers))

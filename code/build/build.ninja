@@ -51,6 +51,13 @@ build CMakeFiles/MyLib.dir/lib/Comms.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
 
+build CMakeFiles/MyLib.dir/lib/Frame.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Frame.cpp || cmake_object_order_depends_target_MyLib
+  DEP_FILE = CMakeFiles\MyLib.dir\lib\Frame.cpp.obj.d
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
+  INCLUDES = -ID:/data/Main/procon_2025/code/include
+  OBJECT_DIR = CMakeFiles\MyLib.dir
+  OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
+
 build CMakeFiles/MyLib.dir/lib/Logic.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/Logic.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\Logic.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
@@ -65,6 +72,13 @@ build CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
 
+build CMakeFiles/MyLib.dir/lib/MySort.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/MySort.cpp || cmake_object_order_depends_target_MyLib
+  DEP_FILE = CMakeFiles\MyLib.dir\lib\MySort.cpp.obj.d
+  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
+  INCLUDES = -ID:/data/Main/procon_2025/code/include
+  OBJECT_DIR = CMakeFiles\MyLib.dir
+  OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
+
 build CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/RunCommsTest.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\RunCommsTest.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
@@ -74,13 +88,6 @@ build CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj: CXX_COMPILER__MyLib_unscann
 
 build CMakeFiles/MyLib.dir/lib/SA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/SA.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\lib\SA.cpp.obj.d
-  FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -ID:/data/Main/procon_2025/code/include
-  OBJECT_DIR = CMakeFiles\MyLib.dir
-  OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\lib
-
-build CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj: CXX_COMPILER__MyLib_unscanned_ D$:/data/Main/procon_2025/code/lib/TypePower.cpp || cmake_object_order_depends_target_MyLib
-  DEP_FILE = CMakeFiles\MyLib.dir\lib\TypePower.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
   INCLUDES = -ID:/data/Main/procon_2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
@@ -101,7 +108,7 @@ build CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj: CXX_COMPILER__MyLib_unscanned_
 #############################################
 # Link the static library libMyLib.a
 
-build libMyLib.a: CXX_STATIC_LIBRARY_LINKER__MyLib_ CMakeFiles/MyLib.dir/lib/Comms.cpp.obj CMakeFiles/MyLib.dir/lib/Logic.cpp.obj CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj CMakeFiles/MyLib.dir/lib/SA.cpp.obj CMakeFiles/MyLib.dir/lib/TypePower.cpp.obj CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj
+build libMyLib.a: CXX_STATIC_LIBRARY_LINKER__MyLib_ CMakeFiles/MyLib.dir/lib/Comms.cpp.obj CMakeFiles/MyLib.dir/lib/Frame.cpp.obj CMakeFiles/MyLib.dir/lib/Logic.cpp.obj CMakeFiles/MyLib.dir/lib/MCGA.cpp.obj CMakeFiles/MyLib.dir/lib/MySort.cpp.obj CMakeFiles/MyLib.dir/lib/RunCommsTest.cpp.obj CMakeFiles/MyLib.dir/lib/SA.cpp.obj CMakeFiles/MyLib.dir/lib/algorithm.cpp.obj
   OBJECT_DIR = CMakeFiles\MyLib.dir
   POST_BUILD = cd .
   PRE_LINK = cd .
