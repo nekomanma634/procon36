@@ -21,7 +21,9 @@
   ```URL
   https://procon2025.kasahara.dev/
 
+  ```
   GET
+  ```URL
   curl -X GET 'https://proconapi.kasahara.dev/procon2025/problems/1' -H 'Authorization: Bearer 0fdb8b14a61b7772639f35a1df4cc0342481f989858f083554cf742b12cc726d' --ssl-no-revoke
   ```
 
