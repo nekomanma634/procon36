@@ -1,16 +1,13 @@
 #include <IncludeList.hpp>
 
-void SA::MyTeamAlgorithm(void)
+std::vector<std::vector<int>> SA::RunSA(Logic::Data maindata, std::vector<std::vector<int>> seedResult)
 {
-    system("cls");
-    std::cout << "SA Algorithm" << std::endl;
+    std::cout << "SA\n\n";
+    Logic::Data data = maindata;
+    std::vector<std::vector<int>> resultInfo = seedResult;
 
-    std::vector<std::vector<int>> resultInfo; // x y sizeの順
-    Data data = ReadProblem(); // 問題の読み込み
-    
+    BeseResultData(data, seedResult);
     MapPrint(data);
 
-    // std::cout << "総和:" << RotateAxis(data) << std::endl << "回転する範囲:" << RotateSize(data, RotateAxis(data), 13) << std::endl;
-    // ResultDataPushBack(resultInfo, {2,1,1});
-    // PrintResult(resultInfo);
+    return resultInfo;
 }

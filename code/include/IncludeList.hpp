@@ -42,6 +42,7 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         void PairInfo(Data data, std::vector<int> &donepair, std::vector<int> &direction);                  // 完成しているペアの要素の取り出しと,完成しているペアの向きを取り出す関数
         void ResultDataPushBack(std::vector<std::vector<int>> &result, std::vector<int> pushBackData);      // リザルト形式の二次元配列にデータを追加する関数
         void PrintResult(std::vector<std::vector<int>> result);                                             // resultをコンソールに表示する関数
+        void BeseResultData(Logic::Data& data, std::vector<std::vector<int>> resultInfo);                    // resultをもとにデータを再構築する関数
         int PairSizeJudge(Data& data, int x, int y, int size);                                              // ペアを作る際に本当に作れるかの判定
         int CountPair(Data data);                                                                           // 現在作成されているペア数を返す関数
         int CheckPair(Logic::Data data, int element);                                                       // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
@@ -116,12 +117,12 @@ class MySort : public Logic // 単純なソートアルゴリズム(最初に実
         ~MySort() {}
 };
 
-class SA : public Algorithm // 焼きなまし法
+class SA : public Logic // 焼きなまし法
 {
     private:
         double CalculationRating(std::vector<std::vector<int>> actionInfo); // x y size の形式のデータから評価値を計算してdoubleで返す
     public:
-        void MyTeamAlgorithm();
+        std::vector<std::vector<int>> RunSA(Logic::Data maindata, std::vector<std::vector<int>> seedResult);
 
         explicit SA() {}
         ~SA() {}

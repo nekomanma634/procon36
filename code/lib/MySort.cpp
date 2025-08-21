@@ -1,28 +1,6 @@
 #include <IncludeList.hpp>
 #include <queue>
 
-bool JudgePair(Logic::Data data, int x, int y) // ペアができているかどうかを座標で確認する関数
-{
-    if(x + 1 < data.size && data.map[y][x] == data.map[y][x+1]) // 右に同じ数があるなら
-    {
-        return true;
-    }
-    else if(y + 1 < data.size && data.map[y][x] == data.map[y+1][x]) // 下に同じ数があるなら
-    {
-        return true;
-    }
-    else if(x - 1 >= 0 && data.map[y][x] == data.map[y][x-1]) // 左に同じ数があるなら
-    {
-        return true;
-    }
-    else if(y - 1 >= 0 && data.map[y][x] == data.map[y-1][x]) // 上に同じ数があるなら
-    {
-        return true;
-    }
-
-    return false;
-}
-
 void RubyMainLogic(Logic& logic, Logic::Data& data, std::vector<std::vector<int>>& ops) {
     int N = data.size;
 
@@ -154,156 +132,28 @@ void RubyMainLogic(Logic& logic, Logic::Data& data, std::vector<std::vector<int>
     }
 }
 
-void MakePair(Logic::Data &data, int x, int y, std::vector<std::vector<int>>& resultInfo)
-{
-    // Logic logic;
-    // logic.SearchPair(data);
-    // int element = data.map[y][x];
-
-    // int max_elements = data.size * data.size;
-    // int pair_size = static_cast<int>(data.pair[0].size());
-
-    // // 要素番号とペア配列の妥当性チェック
-    // if (element < 0 || element * 2 + 1 >= pair_size) {
-    //     return;
-    // }
-
-    // // ペア座標取得
-    // int current_y = data.pair[0][element * 2];
-    // int current_x = data.pair[1][element * 2];
-    // int pair_y = data.pair[0][element * 2 + 1];
-    // int pair_x = data.pair[1][element * 2 + 1];
-
-    // // 境界チェック用ラムダ
-    // auto is_valid = [&](int px, int py) {
-    //     return px >= 0 && px + 1 < data.size && py >= 0 && py + 1 < data.size;
-    // };
-
-    // // 隣接なら何もしない
-    // if (std::abs(current_x - pair_x) <= 1 && std::abs(current_y - pair_y) <= 1) {
-    //     return;
-    // }
-
-    // // X座標が同じ場合
-    // if (pair_x == current_x) {
-    //     int dy = pair_y - current_y;
-    //     int step = (dy > 0) ? 1 : -1;
-    //     for (int i = 1; i < std::abs(dy); ++i) {
-    //         int ry = pair_y - i * step;
-    //         if (is_valid(pair_x, ry)) {
-    //             logic.Rotation(data, pair_x, ry, 2);
-    //             logic.ResultDataPushBack(resultInfo, {pair_x, ry, 2});
-    //         }
-    //     }
-    // }
-    // // Y座標が同じ場合
-    // else if (pair_y == current_y) {
-    //     int dx = pair_x - current_x;
-    //     int step = (dx > 0) ? 1 : -1;
-    //     for (int i = 1; i < std::abs(dx); ++i) {
-    //         int rx = pair_x - i * step;
-    //         if (is_valid(rx, pair_y)) {
-    //             logic.Rotation(data, rx, pair_y, 2);
-    //             logic.ResultDataPushBack(resultInfo, {rx, pair_y, 2});
-    //         }
-    //     }
-    // }
-    // // 対角線上の場合
-    // else {
-    //     int move_count = 0;
-    //     const int MAX_DIAGONAL_MOVES = 20;
-
-    //     // Y座標を揃える
-    //     while (current_y != pair_y && move_count < MAX_DIAGONAL_MOVES) {
-    //         logic.SearchPair(data);
-
-    //         // ペア配列の境界確認
-    //         if (element * 2 + 1 >= static_cast<int>(data.pair[0].size())) break;
-
-    //         current_y = data.pair[0][element * 2];
-    //         current_x = data.pair[1][element * 2];
-    //         pair_y = data.pair[0][element * 2 + 1];
-    //         pair_x = data.pair[1][element * 2 + 1];
-
-    //         if (current_y == pair_y) break;
-
-    //         if (current_y < pair_y) {
-    //             if (is_valid(current_x, current_y)) {
-    //                 logic.Rotation(data, current_x, current_y, 2);
-    //                 logic.ResultDataPushBack(resultInfo, {current_x, current_y, 2});
-    //             } else {
-    //                 break;
-    //             }
-    //         } else {
-    //             if (is_valid(current_x, current_y - 1)) {
-    //                 logic.Rotation(data, current_x, current_y - 1, 2);
-    //                 logic.ResultDataPushBack(resultInfo, {current_x, current_y - 1, 2});
-    //             } else {
-    //                 break;
-    //             }
-    //         }
-    //         move_count++;
-    //     }
-
-    //     // X座標を揃える
-    //     move_count = 0;
-    //     while (current_x != pair_x && move_count < MAX_DIAGONAL_MOVES) {
-    //         logic.SearchPair(data);
-
-    //         if (element * 2 + 1 >= static_cast<int>(data.pair[0].size())) break;
-
-    //         current_y = data.pair[0][element * 2];
-    //         current_x = data.pair[1][element * 2];
-    //         pair_y = data.pair[0][element * 2 + 1];
-    //         pair_x = data.pair[1][element * 2 + 1];
-
-    //         if (current_x == pair_x) break;
-
-    //         if (current_x < pair_x) {
-    //             if (is_valid(current_x, current_y)) {
-    //                 logic.Rotation(data, current_x, current_y, 2);
-    //                 logic.ResultDataPushBack(resultInfo, {current_x, current_y, 2});
-    //             } else {
-    //                 break;
-    //             }
-    //         } else {
-    //             if (is_valid(current_x - 1, current_y)) {
-    //                 logic.Rotation(data, current_x - 1, current_y, 2);
-    //                 logic.ResultDataPushBack(resultInfo, {current_x - 1, current_y, 2});
-    //             } else {
-    //                 break;
-    //             }
-    //         }
-    //         move_count++;
-    //     }
-    // }
-}
-
 std::vector<std::vector<int>> Solve(Logic::Data &data)
 {
     std::vector<std::vector<int>> resultInfo;
     Logic logic;
 
-    // for(int y = 0; y < data.size; y++) // マップを一個ずつ確認していく
-    // {
-    //     for(int x = 0; x < data.size; x++)
-    //     {
-    //         if(JudgePair(data, x, y) == false) // ペアが作成されていないなら
-    //         {
-    //             // std::cout << std::endl << x << " " << y << std::endl;
-    //             MakePair(data, x, y, resultInfo);
-    //             // logic.MapPrint(data);
-
-    //             // std::cout << std::endl;
-    //             // std::cout << std::endl << "cout:" << y*data.size+x << std::endl << std::endl << std::endl <<std::endl << std::endl;
-    //             logic.SearchPair(data);
-    //         }
-    //     }
-    // }
     RubyMainLogic(logic, data, resultInfo);
-    std::cout << "end" << std::endl;
 
     return resultInfo;
+}
+
+void ThreadTask1(Logic logic, Logic::Data data)
+{    
+    logic.MapPrint(data);
+    std::cout << std::endl << "pair count:" << logic.CountPair(data) << std::endl;
+}
+
+void ThreadTask2(Logic logic, Logic::Data data, std::vector<std::vector<int>> resultInfo)
+{    
+    logic.MapPrint(data);
+    logic.PrintResult(resultInfo);
+    std::cout << std::endl << "result size:" << resultInfo.size() << std::endl;
+    std::cout << std::endl << "pair count:" << logic.CountPair(data) << std::endl;
 }
 
 std::vector<std::vector<int>> MySort::RunMySort(Logic::Data maindata)
@@ -311,18 +161,17 @@ std::vector<std::vector<int>> MySort::RunMySort(Logic::Data maindata)
     system("cls");
     std::vector<std::vector<int>> resultInfo; // 最終的な捜査結果を保存する配列
     Data data = maindata; // problem.jsonの読み込み
+    Logic logic;
 
-    MapPrint(data);
-    
-    std::cout << std::endl << "pair count:" << CountPair(data) << std::endl;
+    std::thread consoleThread(ThreadTask1, logic, data);
 
     resultInfo = Solve(data);
 
-    MapPrint(data);
+    // ここに送信部分をつけると最速で送れる
 
-    PrintResult(resultInfo);
-    std::cout << std::endl << "result size:" << resultInfo.size() << std::endl;
-    std::cout << std::endl << "pair count:" << CountPair(data) << std::endl;
+    consoleThread.join();
+    std::thread consoleThread2(ThreadTask2, logic, data, resultInfo);
+    consoleThread2.join();
 
     return resultInfo;
 }

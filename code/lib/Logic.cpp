@@ -349,3 +349,13 @@ int Logic::CountPair(Data data)
 
     return count;
 }
+
+void Logic::BeseResultData(Logic::Data& data, std::vector<std::vector<int>> resultInfo)
+{
+    for(int i = 0; i < resultInfo.size(); i++)
+    {
+        Rotation(data, resultInfo[i][0], resultInfo[i][1], resultInfo[i][2]);
+    }
+
+    SearchPair(data);
+}
