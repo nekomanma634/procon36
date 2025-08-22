@@ -324,23 +324,26 @@ int Logic::CountPair(Data data)
 {
     int count = 0;
 
-    for(int y = 0; y < data.size; y++)
+    for(int i = 0; i < data.size*data.size/2; i++)
     {
-        for(int x = 0; x < data.size; x++)
+        if(data.pair[0][i*2] == data.pair[0][i*2+1]) //y軸が同じとき
         {
-            if(x + 1 < data.size && data.map[y][x] == data.map[y][x+1]) // 右に同じ数があるなら
+            if((data.pair[1][i*2] == data.pair[1][i*2+1]+1)) // 右にペア
             {
                 count++;
             }
-            else if(y + 1 < data.size && data.map[y][x] == data.map[y+1][x]) // 下に同じ数があるなら
+            else if((data.pair[1][i*2] == data.pair[1][i*2+1]-1)) // 左にペア
             {
                 count++;
             }
-            else if(x - 1 >= 0 && data.map[y][x] == data.map[y][x-1]) // 左に同じ数があるなら
+        }
+        else if(data.pair[1][i*2] == data.pair[1][i*2+1]) // x軸が同じとき
+        {
+            if(data.pair[0][i*2] == data.pair[0][i*2+1]+1) // 下にペア
             {
                 count++;
             }
-            else if(y - 1 >= 0 && data.map[y][x] == data.map[y-1][x]) // 上に同じ数があるなら
+            else if(data.pair[0][i*2] == data.pair[0][i*2+1]-1) // 上にペア
             {
                 count++;
             }
@@ -358,4 +361,12 @@ void Logic::BeseResultData(Logic::Data& data, std::vector<std::vector<int>> resu
     }
 
     SearchPair(data);
+}
+
+void Logic::RemoveMatrixRow(std::vector<std::vector<int>>& matrix, size_t row_to_remove)
+{
+    if(row_to_remove < matrix.size())
+    {
+        matrix.erase(matrix.begin() + row_to_remove);
+    }
 }
