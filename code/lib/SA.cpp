@@ -1,143 +1,299 @@
 #include <IncludeList.hpp>
 
-bool SA::CalculationRating(Logic::Data data, Logic::Data tempdata, std::vector<std::vector<int>> resultInfo, std::vector<std::vector<int>> actionInfo) // 変更後の解が今よりいいとtrue反対はfalse
+bool SA::CalculationRating(Logic::Data data, Logic::Data tempdata, std::vector<std::vector<int>> resultInfo, std::vector<std::vector<int>> actionInfo)
 {
-    int pairNum[2] = {Logic::CountPair(data), Logic::CountPair(tempdata)}; // ペアが何個作成されているか 元のデータ,現在のデータの順
-    size_t operationSize[2] = {resultInfo.size(), actionInfo.size()}; // 操作回数の確認
+    int pairNum[2] = {Logic::CountPair(data), Logic::CountPair(tempdata)};
+    size_t operationSize[2] = {resultInfo.size(), actionInfo.size()};
 
-    double pairSuccessRate[2] = {((double)pairNum[0] / (double)(data.size * data.size / 2)), ((double)pairNum[1] / (double)(data.size * data.size / 2))}; // すべて揃って1
-    int pairRateSet = 10; // ペアがそろっている個数に対しての重みの定数
+    double pairSuccessRate[2] = {
+        ((double)pairNum[0] / (double)(data.size * data.size / 2)), 
+        ((double)pairNum[1] / (double)(data.size * data.size / 2))
+    };
+    int pairRateSet = 100;
 
-    // std::cout << pairNum[0] << "\n" << pairNum[1] << "\n";
-    // std::cout << pairSuccessRate[0] << "\n" << pairSuccessRate[1] << "\n";
-    // std::cout << operationSize[0]-pairSuccessRate[0]*pairRateSet << "\n" << operationSize[1]-pairSuccessRate[1]*pairRateSet << "\n";
+    // 括弧を追加して計算順序を明確化
+    double currentScore = (double)operationSize[0] - (pairSuccessRate[0] * pairRateSet);
+    double newScore = (double)operationSize[1] - (pairSuccessRate[1] * pairRateSet);
 
-    if(operationSize[0]-pairSuccessRate[0]*pairRateSet > operationSize[1]-pairSuccessRate[1]*pairRateSet) // 変更後の方が優れているなら 値が少ない方が良い
-    {
-        return true;
-    }
-
-    return false;
+    // 値が少ない方が良い（手数が少なく、ペア数が多い）
+    return newScore < currentScore;
 }
 
 void SA::CreateApprox(Logic::Data& actiondata, std::vector<std::vector<int>>& actionInfo)
 {
     auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count();
-    int opeDelete = 1; // 操作結果を削除する確率
     std::mt19937 gen(seed);
-    std::uniform_int_distribution<int> createDist(0, 100000);
-    std::uniform_int_distribution<int> changeSizeDist(1, RotateAxis(actiondata)); // サイズを変化させるためのやつ
+    std::uniform_int_distribution<int> createDist(0, 100);
+    
+    // RotateAxisが0を返す場合の安全な処理
+    int maxAxis = RotateAxis(actiondata);
+    if(maxAxis <= 0)
+    {
+        std::cout << "Warning: RotateAxis returned " << maxAxis << ", using default range" << std::endl;
+        maxAxis = 10; // デフォルト値
+    }
+    std::uniform_int_distribution<int> changeSizeDist(1, maxAxis);
 
-    // for(int i = 0; i < 3; i++)
-    // {
-        // std::cout << "\n" << i << std::endl;
-
-        if(actionInfo.empty()) // 行数が0の場合はスキップ
+    try
+    {
+        if(actionInfo.empty())
         {
-            std::cout << "actionInfo is empty, skipping." << std::endl;
+            // 空の場合は新しい操作を1つ追加
+            int changeOrien = changeSizeDist(gen);
+            int changeSize = RotateSize(actiondata, maxAxis, changeOrien);
+            
+            // RotateSizeが有効な値を返すかチェック
+            if(changeSize < 2 || changeSize >= actiondata.size)
+            {
+                changeSize = 2; // デフォルトサイズ
+            }
+            
+            int x = AxisElementX(actiondata, changeOrien, changeSize);
+            int y = AxisElementY(actiondata, changeOrien, changeSize);
+            
+            // 座標が有効範囲内かチェック
+            if(RotateSizeJudge(actiondata, x, y, changeSize) == 0)
+            {
+                actionInfo.push_back({x, y, changeSize});
+            }
+            else
+            {
+                // 安全な座標を設定
+                actionInfo.push_back({0, 0, 2});
+            }
         }
         else
         {
-            std::uniform_int_distribution<int> removeDist(0, actionInfo.size() - 1); // 最新のサイズに基づいて乱数分布を生成
+            std::uniform_int_distribution<int> removeDist(0, actionInfo.size() - 1);
             int randomIndex = removeDist(gen);
 
-            actionInfo[randomIndex][2] = RotateSize(actiondata, RotateAxis(actiondata), changeSizeDist(gen)); // sizeをランダムに変化させる
+            // ランダムな操作の種類を選択
+            int operationType = createDist(gen);
 
-            if(createDist(gen) > opeDelete) // 要素の削除
+            if(operationType < 30) // 30%の確率で要素のサイズを変更
+            {
+                int changeOrien = changeSizeDist(gen);
+                int newSize = RotateSize(actiondata, maxAxis, changeOrien);
+                
+                if(newSize < 2 || newSize >= actiondata.size)
+                {
+                    newSize = 2; // デフォルトサイズ
+                }
+                
+                // 境界チェックを行ってから更新
+                if(RotateSizeJudge(actiondata, actionInfo[randomIndex][0], actionInfo[randomIndex][1], newSize) == 0)
+                {
+                    actionInfo[randomIndex][2] = newSize;
+                }
+            }
+            else if(operationType < 60) // 30%の確率で新しい要素を追加
+            {
+                int changeOrien = changeSizeDist(gen);
+                int changeSize = RotateSize(actiondata, maxAxis, changeOrien);
+                
+                if(changeSize < 2 || changeSize >= actiondata.size)
+                {
+                    changeSize = 2;
+                }
+                
+                int x = AxisElementX(actiondata, changeOrien, changeSize);
+                int y = AxisElementY(actiondata, changeOrien, changeSize);
+                
+                // 境界チェックと重複チェック
+                if(RotateSizeJudge(actiondata, x, y, changeSize) == 0 && actionInfo.size() < 15)
+                {
+                    std::vector<int> newRow = {x, y, changeSize};
+                    AddRow(actionInfo, randomIndex, newRow);
+                }
+            }
+            else if(operationType < 80 && actionInfo.size() > 1) // 20%の確率で要素を削除
             {
                 RemoveMatrixRow(actionInfo, randomIndex);
             }
+            // 20%の確率で何も変更しない
         }
 
-    std::cout << "\n BeseResultData \n";
-    PrintResult(actionInfo);
-    BeseResultData(actiondata, actionInfo); // dataの変形
-    std::cout << "\n SearchPair \n";
-    SearchPair(actiondata);
+        // 安全にデータを適用
+        if(!actionInfo.empty())
+        {
+            BeseResultData(actiondata, actionInfo);
+            SearchPair(actiondata);
+        }
+    }
+    catch(const std::exception& e)
+    {
+        std::cout << "Error in CreateApprox: " << e.what() << std::endl;
+        // エラーが発生した場合は元のデータを維持
+    }
 }
 
-bool SA::Boltzmann(Logic::Data data, Logic::Data actiondata, std::vector<std::vector<int>> resultInfo, std::vector<std::vector<int>> actionInfo, double temperature) // 解を受け入れる場合はtrue,受け入れない場合はfalse
+bool SA::Boltzmann(Logic::Data data, Logic::Data actiondata, std::vector<std::vector<int>> resultInfo, std::vector<std::vector<int>> actionInfo, double temperature)
 {
+    // 温度が0以下の場合は受け入れない
+    if (temperature <= 0.0) {
+        return false;
+    }
+
     std::mt19937 mt(static_cast<long unsigned int>(std::chrono::high_resolution_clock::now().time_since_epoch().count()));
     std::uniform_real_distribution<> dist(0.0, 1.0);
 
-    int pairNum[2] = {Logic::CountPair(data), Logic::CountPair(actiondata)}; // ペアが何個作成されているか 元のデータ,現在のデータの順
-    size_t operationSize[2] = {resultInfo.size(), actionInfo.size()}; // 操作回数の確認
+    int pairNum[2] = {Logic::CountPair(data), Logic::CountPair(actiondata)};
+    size_t operationSize[2] = {resultInfo.size(), actionInfo.size()};
 
-    double pairSuccessRate[2] = {((double)pairNum[0] / (double)(data.size * data.size / 2)), ((double)pairNum[1] / (double)(data.size * data.size / 2))}; // すべて揃って1
-    int pairRateSet = 10;                                                                                                                                 // ペアがそろっている個数に対しての重みの定数
-    double deltaE = (double)operationSize[1]-pairSuccessRate[1]*pairRateSet - (double)operationSize[0]-pairSuccessRate[0]*pairRateSet;                    // 悪化率
+    double pairSuccessRate[2] = {
+        ((double)pairNum[0] / (double)(data.size * data.size / 2)), 
+        ((double)pairNum[1] / (double)(data.size * data.size / 2))
+    };
+    int pairRateSet = 100;
+    
+    // 括弧を追加して計算を明確化
+    double currentScore = (double)operationSize[0] - (pairSuccessRate[0] * pairRateSet);
+    double newScore = (double)operationSize[1] - (pairSuccessRate[1] * pairRateSet);
+    double deltaE = newScore - currentScore; // 悪化量（正の値が悪化）
 
-    double acceptanceProb = std::exp(-deltaE / temperature); // 受け入れる確率
+    double acceptanceProb = std::exp(-deltaE / temperature);
     double randomValue = dist(mt);
 
-    if(randomValue < acceptanceProb) // 解が受け入れられる場合
-    {
-        return true;
-    }
-
-    return false;
+    return randomValue < acceptanceProb;
 }
 
 std::vector<std::vector<int>> SA::RunSA(Logic::Data maindata, std::vector<std::vector<int>> seedResult)
 {
-    std::cout << "SA\n\n";                                      // 初期設定
-    Logic::Data Bestdata = maindata;                            // 優れている方のデータ
-    Logic::Data actiondata = Bestdata;                          // 変化させるデータ
-    std::vector<std::vector<int>> BestresultInfo = seedResult;  // 優れている方のデータ
-    std::vector<std::vector<int>> actionInfo = seedResult;      // 変化させるデータ
-    BeseResultData(Bestdata, seedResult);
-    BeseResultData(actiondata, seedResult);
-    MapPrint(Bestdata);
-    SearchPair(Bestdata);
-    SearchPair(actiondata);
-
-    std::cout << "\nrotateAxis:" << RotateAxis(actiondata) << std::endl;
-    SAparameter parameter(1000.0, 0.0, 0.99);            // 初期温度,終了温度,冷却率の順
-    std::cout << std::fixed << std::setprecision(5);    // 小数点以下五桁で表示するようにする
-
-    double T = parameter.T_initial; // 実際に扱う温度変数の宣言
-    int iteration = 0;              // 焼きなまし法のループ回数
-
-    while(T > parameter.T_final)
+    std::cout << "SA Start\n";
+    
+    // 入力データの検証
+    if(maindata.size <= 0 || seedResult.empty())
     {
-        std::cout<<"\nmain roop\n";
-        CreateApprox(actiondata, actionInfo);
-        std::cout<<"\nCreateApprox\n";
-
-        if(CalculationRating(Bestdata, actiondata, BestresultInfo, actionInfo) == true) // 変化後の方が良い場合
+        std::cout << "Error: Invalid input data" << std::endl;
+        return seedResult;
+    }
+    
+    // 初期化
+    Logic::Data bestData = maindata;
+    Logic::Data currentData = maindata;
+    std::vector<std::vector<int>> bestResultInfo = seedResult;
+    std::vector<std::vector<int>> currentResultInfo = seedResult;
+    
+    try
+    {
+        // 初期データの設定
+        BeseResultData(bestData, seedResult);
+        SearchPair(bestData);
+        
+        int initialPairs = CountPair(bestData);
+        std::cout << "Initial state - Pairs: " << initialPairs << std::endl;
+        
+        // 異常な値のチェック
+        if(initialPairs > bestData.size * bestData.size)
         {
-            std::cout<<"\nCalculationRating\n";
-            Bestdata = actiondata; // 値の更新
-            BestresultInfo = actionInfo;
-            SearchPair(Bestdata);
-            BeseResultData(Bestdata, BestresultInfo);
+            std::cout << "Warning: Abnormal pair count detected: " << initialPairs << std::endl;
+            return seedResult; // 安全のため早期リターン
         }
-        else // 悪化した場合は確率的に採用
+        
+        currentData = bestData;
+        
+        // SAパラメータ
+        SAparameter parameter(100000.0, 0.000001, 0.99);
+        double T = parameter.T_initial;
+        unsigned int long long iteration = 0;
+        int acceptCount = 0;
+        int improveCount = 0;
+        unsigned int long long maxIterations = 1000000000000000; // 反復回数を減らして安全性を向上
+
+        while(T > parameter.T_final) // hoken (T > parameter.T_final && iteration < maxIterations)
         {
-            std::cout<<"\nCalculationRating(else)\n";
-            if(Boltzmann(Bestdata, actiondata, BestresultInfo, actionInfo, T) == true) // 一定確率で受け入れる場合の処理
+            try
             {
-                std::cout<<"\nBoltzmann\n";
-                Bestdata = actiondata; // 値の更新
-                BestresultInfo = actionInfo;
-                SearchPair(Bestdata);
-                BeseResultData(Bestdata, BestresultInfo);
+                // 現在の解から近似解を生成
+                Logic::Data actionData = currentData;
+                std::vector<std::vector<int>> actionInfo = currentResultInfo;
+                
+                CreateApprox(actionData, actionInfo);
+                
+                // データの整合性チェック
+                int actionPairs = CountPair(actionData);
+                if(actionPairs > actionData.size * actionData.size)
+                {
+                    std::cout << "Warning: Abnormal pair count in action: " << actionPairs << std::endl;
+                    T *= parameter.alpha; // 温度だけ下げて次のイテレーションへ
+                    iteration++;
+                    continue;
+                }
+
+                if(CalculationRating(currentData, actionData, currentResultInfo, actionInfo))
+                {
+                    // 解が改善された場合
+                    currentData = actionData;
+                    currentResultInfo = actionInfo;
+                    improveCount++;
+                    
+                    // 最良解も更新
+                    if(CalculationRating(bestData, actionData, bestResultInfo, actionInfo))
+                    {
+                        bestData = actionData;
+                        bestResultInfo = actionInfo;
+                    }
+                }
+                else
+                {
+                    // 悪化した場合、確率的に受け入れる
+                    if(Boltzmann(currentData, actionData, currentResultInfo, actionInfo, T))
+                    {
+                        currentData = actionData;
+                        currentResultInfo = actionInfo;
+                        acceptCount++;
+                    }
+                    // 受け入れられない場合は現在の解を維持
+                }
+
+                // 温度の冷却
+                T *= parameter.alpha;
+                iteration++;
+                
+                // 進行状況の表示（頻度を下げる）
+                if(iteration % 200 == 0)
+                {
+                    int bestPairs = CountPair(bestData);
+                    int currentPairs = CountPair(currentData);
+                    
+                    std::cout << "Iter: " << iteration << ", T: " << std::fixed << std::setprecision(6) << T 
+                             << ", Best: " << bestPairs << ", Current: " << currentPairs
+                             << ", Acc: " << acceptCount << ", Imp: " << improveCount << std::endl;
+                }
+            }
+            catch(const std::exception& e)
+            {
+                std::cout << "Error in iteration " << iteration << ": " << e.what() << std::endl;
+                // エラーが発生した場合は温度を下げて続行
+                T *= parameter.alpha;
+                iteration++;
             }
         }
 
-        T *= parameter.alpha; // 温度の冷却
+        std::cout << "\nSA Completed:" << std::endl;
+        std::cout << "Final Temperature: " << T << std::endl;
+        std::cout << "Total Iterations: " << iteration << std::endl;
+        std::cout << "Accepted Solutions: " << acceptCount << std::endl;
+        std::cout << "Improved Solutions: " << improveCount << std::endl;
+        std::cout << "Best Pair Count: " << CountPair(bestData) << std::endl;
+        std::cout << "Best Result Size: " << bestResultInfo.size() << std::endl;
 
-        // if(iteration % 1000 == 0) // 進行状況の表示
-        // {
-        //     //
-        // }
+        // 最終結果の表示（エラーが起きやすいので try-catch で囲む）
+        try
+        {
+            MapPrint(bestData);
+            PrintResult(bestResultInfo);
+        }
+        catch(const std::exception& e)
+        {
+            std::cout << "Error in final output: " << e.what() << std::endl;
+        }
 
-        iteration++;
+        return bestResultInfo;
     }
-
-    MapPrint(Bestdata);
-    PrintResult(BestresultInfo);
-
-    return BestresultInfo;
+    catch(const std::exception& e)
+    {
+        std::cout << "Critical error in RunSA: " << e.what() << std::endl;
+        return seedResult; // エラーが発生した場合は元の結果を返す
+    }
 }

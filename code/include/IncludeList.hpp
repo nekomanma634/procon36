@@ -44,7 +44,10 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         void PrintResult(std::vector<std::vector<int>> result);                                             // resultをコンソールに表示する関数
         void BeseResultData(Logic::Data& data, std::vector<std::vector<int>> resultInfo);                   // resultをもとにデータを再構築する関数
         void RemoveMatrixRow(std::vector<std::vector<int>>& matrix, size_t row_to_remove);                  // 二次元ベクターの指定された行を削除する関数
-        int PairSizeJudge(Data& data, int x, int y, int size);                                              // ペアを作る際に本当に作れるかの判定
+        void AddRow(std::vector<std::vector<int>>& matrix, size_t index, const std::vector<int>& new_row);  // 二次元配列の特定の行の次に要素を追加する関数
+        int AxisElementY(Logic::Data data, int axisElement, int rotateSize);                                // 総和形式でY座標を取得する関数
+        int AxisElementX(Logic::Data data, int axisElement, int rotateSize);                                // 総和形式でX座標を取得する関数
+        int RotateSizeJudge(Data& data, int x, int y, int size);                                              // ペアを作る際に本当に作れるかの判定
         int CountPair(Data data);                                                                           // 現在作成されているペア数を返す関数
         int CheckPair(Logic::Data data, int element);                                                       // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
         int RotateAxis(Logic::Data data);                                                                   // 回転軸の総和を求める関数
@@ -68,25 +71,25 @@ class Comms : public Logic // 通信部分のクラス Communicationsの略
             port(PORT) {}
         };
 
-        void MakeMatch();                                                                               // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
-        void UPdataMatch(CommsData commsdata);                                                          // ゲットリクエストを出して新たに試合情報を取得する
-        void PostResult(CommsData commsdata, std::vector<std::vector<int>> resultdata);                 // 回答を送信する関数
-        void Kakashikun(CommsData commsdata);                                                           // 簡易サーバーで使用する相手側の高専の接続確認をさせる関数(本番では不使用)
-        void MakeMatchData();                                                                           // マッチのjsonファイルを作成する関数
-        void InitWinsock();                                                                             // Winsockの初期化
-        void WriteCommsdata(CommsData commsdata);                                                       // IPアドレスとポートをコンソールに表示する関数
-        void PrintTime(std::tm* timeInfo);                                                              // 時間をコンソールに表示する関数
-        void WaitingStartTime(const std::tm& targetTm);                                                 // 指定時間まで待機する関数
-        void CreateProblemJson(std::string resBody);                                                    // 送られてきた問題をjsonファイルとして出力する関数
-        void CreateResultJson(std::vector<std::vector<int>> resultdata);                                // ResultData形式の物を送信可能なjson形式として出力する関数
-        httplib::Headers MakeHeaders(std::string key, const std::string token);                         // ヘッダーを作成する関数
-        std::tm* GetTime(std::time_t unixTime);                                                         // スタート時間と現在時刻を取得することが出来る関数(引数が0の場合は現在時刻を返す)
-        std::tm DereferenceTmptr(std::tm* tmPtr);                                                       // tm*をtmとして返す関数
-        std::string GetLocalIpv4();                                                                     // ローカルIP(v4)を取得する関数
-        std::string ReadFileToString(const std::string& filename);                                      // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
-        std::string GetIpv4Addres();                                                                    // IPアドレスを直接入力することで取得する関数
-        CommsData GetCommsData();                                                                       // IPアドレスとポートを取得する関数
-        CommsData GetStart();                                                                           // 試合が開始されるまで待機して開始されたら問題を取得する関数
+        void MakeMatch();                                                                                   // マッチを作成する(サーバーにjsonファイルを投げる関数)戻り値はgetに必要な情報
+        void UPdataMatch(CommsData commsdata);                                                              // ゲットリクエストを出して新たに試合情報を取得する
+        void PostResult(CommsData commsdata, std::vector<std::vector<int>> resultdata);                     // 回答を送信する関数
+        void Kakashikun(CommsData commsdata);                                                               // 簡易サーバーで使用する相手側の高専の接続確認をさせる関数(本番では不使用)
+        void MakeMatchData();                                                                               // マッチのjsonファイルを作成する関数
+        void InitWinsock();                                                                                 // Winsockの初期化
+        void WriteCommsdata(CommsData commsdata);                                                           // IPアドレスとポートをコンソールに表示する関数
+        void PrintTime(std::tm* timeInfo);                                                                  // 時間をコンソールに表示する関数
+        void WaitingStartTime(const std::tm& targetTm);                                                     // 指定時間まで待機する関数
+        void CreateProblemJson(std::string resBody);                                                        // 送られてきた問題をjsonファイルとして出力する関数
+        void CreateResultJson(std::vector<std::vector<int>> resultdata);                                    // ResultData形式の物を送信可能なjson形式として出力する関数
+        httplib::Headers MakeHeaders(std::string key, const std::string token);                             // ヘッダーを作成する関数
+        std::tm* GetTime(std::time_t unixTime);                                                             // スタート時間と現在時刻を取得することが出来る関数(引数が0の場合は現在時刻を返す)
+        std::tm DereferenceTmptr(std::tm* tmPtr);                                                           // tm*をtmとして返す関数
+        std::string GetLocalIpv4();                                                                         // ローカルIP(v4)を取得する関数
+        std::string ReadFileToString(const std::string& filename);                                          // jsonファイルをstring型の文字列として読み取るためのヘルパー関数
+        std::string GetIpv4Addres();                                                                        // IPアドレスを直接入力することで取得する関数
+        CommsData GetCommsData();                                                                           // IPアドレスとポートを取得する関数
+        CommsData GetStart();                                                                               // 試合が開始されるまで待機して開始されたら問題を取得する関数
 };
 
 class Algorithm : public  Logic // Logicをpublic継承
@@ -140,12 +143,60 @@ class SA : public Logic // 焼きなまし法
         ~SA() {}
 };
 
-// MA(メメティックアルゴリズム)を使用したコードを作成する
-// 概要------------------------------------------------------------------------------------------------------------------------------------------------
-// 最適ではない解の生成 -> 遺伝的アルゴリズムによる網羅的な解の探索 -> できた解をキューに保存
-// -> キューから解を取り出し焼きなまし法などの局所探索アルゴリズムによる,解までの道のりを最適化(マルチスレッド処理などで同時に複数個(10個程度)処理する)
-// -> 一番結果の良いものを逐次結果として出力
-// ----------------------------------------------------------------------------------------------------------------------------------------------------
+class TSandHC : public Logic // タブー探索&山登り方
+{
+    // 解を一つ削除する -> n回サイズだけを変更して解が改善されるか確かめる -> 改善されなければ別の解を削除 -> 解が少しでも改善されたらストップ
+    private:
+        struct Parameter
+        {
+            int ratingMaxIterations;                          // 解を削除した後に解が優れるようになるか確かめる回数
+            int maxIterations;                                // メインループの最大反復回数
+
+            Parameter(int RATING_MAX_ITERATIONS, int MAX_ITERATIONS) : ratingMaxIterations(RATING_MAX_ITERATIONS), maxIterations(MAX_ITERATIONS) {}
+        };
+
+        double CalculationRating(Logic::Data data, std::vector<std::vector<int>> info);                         // 解の評価関数
+        void CreateApprox(Logic::Data& data, bool deleteElement, std::vector<std::vector<int>>& info);          // 近似解の作成
+    public:
+        std::vector<std::vector<int>> RunTSandHC(Logic::Data seedData, std::vector<std::vector<int>> seedResult);
+};
+
+class GA : public Logic
+{
+    private:
+        struct Individual // 個体のデータ型
+        {
+            Logic::Data data;                   // 個体ごとに用意するmap
+            std::vector<std::vector<int>> gene; // 操作した順番を記録する変数(遺伝子)
+            double fitness;                     // 適応度
+
+            Individual(Logic::Data DATA, std::vector<std::vector<int>> operationInfo) : data(DATA), gene(operationInfo) {}
+        };
+
+        struct GAparameter
+        {
+            int populationSize;     // 個体群のサイズ
+            int geneMin;            // 遺伝子の最小値
+            int maxGenerations;     // 最大世代数
+            double crossoverRate;   // 交差率 (0.0 <-> 1.0)
+            double mutationRate;    // 突然変異率 (0.0 <-> 1.0)
+
+            GAparameter(int PopulationSize, int GeneMin, int MaxGenerations, double CrossOverRate, double MutationRate) :
+            populationSize(PopulationSize),
+            geneMin(GeneMin),
+            maxGenerations(MaxGenerations),
+            crossoverRate(CrossOverRate),
+            mutationRate(MutationRate) {}
+        };
+
+        void InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seedInfo,  std::vector<GA::Individual>& population, int populationSize); // 個体群を形成する関数
+        void CrossingGene();                                                            // 交叉部分の関数
+        void MutationGene();                                                            // 突然変異の部分の関数
+        int SelectParent(std::vector<GA::Individual> population);                       // トーナメント選択で親を決定する関数
+        double CalculateFitness(Logic::Data data, std::vector<std::vector<int>> gene);  // 評価関数
+    public:
+        void RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
+};
 
 class MCGA : public Algorithm
 {
@@ -239,7 +290,7 @@ class MCGA : public Algorithm
         ~MCGA() {}
 };
 
-class Frame : public Comms, public MySort, public SA
+class Frame : public Comms, public MySort, public SA, public TSandHC, public GA
 {
     public:
         void Run();

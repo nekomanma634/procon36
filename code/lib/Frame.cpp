@@ -14,10 +14,11 @@ void Frame::Run()
     Logic::Data maindata = logic.ReadProblem();
 
     std::vector<std::vector<int>> sortResult = RunMySort(maindata);
-    RunSA(maindata, sortResult);
+    // RunSA(maindata, sortResult);
+    // RunTSandHC(maindata, sortResult);
+    RunGA(maindata, sortResult);
 
-    // Comms::PostResult(commsdata, sortResult); // 結果の送信
-    
+    // Comms::PostResult(commsdata, RunSA(maindata, sortResult)); // 結果の送信   
     // Comms::UPdataMatch(commsdata); // マッチの更新
 
     WSACleanup(); // winsockの後処理

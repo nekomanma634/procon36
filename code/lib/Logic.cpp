@@ -171,7 +171,7 @@ void Logic::SearchPair(Data& data) // 同じ数を配列内で隣(x軸)にして
     // SearchPairCheck(data, index);
 }
 
-int Logic::PairSizeJudge(Data& data, int x, int y, int size)
+int Logic::RotateSizeJudge(Data& data, int x, int y, int size)
 {
     if((x+size > data.size)||(x < 0))
     {
@@ -234,7 +234,7 @@ void Logic::MakePair(Data& data, int element)
         {
             if(data.pair[1][element*2] < data.pair[1][element*2+1]) // x < x' (右に移動)
             {
-                if(PairSizeJudge(data, data.pair[1][element*2], data.pair[0][element*2], size) == 0)
+                if(RotateSizeJudge(data, data.pair[1][element*2], data.pair[0][element*2], size) == 0)
                 {
                     Rotation(data, data.pair[1][element*2], data.pair[0][element*2], size);
                 }
@@ -244,7 +244,7 @@ void Logic::MakePair(Data& data, int element)
         {
             if(data.pair[0][element*2] < data.pair[0][element*2+1]) // y < y' (下に移動)
             {
-                if(PairSizeJudge(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size) == 0)
+                if(RotateSizeJudge(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size) == 0)
                 {
                     Rotation(data, data.pair[1][element*2]-(size-1), data.pair[0][element*2], size);
                 }
@@ -254,14 +254,14 @@ void Logic::MakePair(Data& data, int element)
         {
             if(data.pair[1][element*2] < data.pair[1][element*2+1]) // x < x' (右下に移動)
             {
-                if(PairSizeJudge(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size) == 0)
+                if(RotateSizeJudge(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size) == 0)
                 {
                     Rotation(data, data.pair[1][element*2]-(size-line[0][0]), data.pair[0][element*2], size);
                 }
             }
             else if(data.pair[1][element*2] > data.pair[1][element*2+1]) // x > x' (左下に移動)
             {
-                if(PairSizeJudge(data,  data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size) == 0)
+                if(RotateSizeJudge(data,  data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size) == 0)
                 {
                     Rotation(data,  data.pair[1][element*2+1], data.pair[0][element*2+1]-line[0][1], size);
                 }
@@ -289,7 +289,7 @@ int Logic::RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien)
     
     for(int i = data.size-1; i > 1; i--) // mapサイズが4だったら3~2までの二回を繰り返しデクリメントしていく
     {
-        judgeNum = judgeNum + pow(i, 2); // size=4の場合) 9 13
+        judgeNum = judgeNum + i*i; // size=4の場合) 9 13
 
         if((rotateOrien <= judgeNum) && (rotateOrien > 0)) // size=4の場合)1~13選択されている数がサイズの二乗より小さかったら
         {
@@ -302,6 +302,74 @@ int Logic::RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien)
     std::cout << "\n not 1~map.size \n";
     return -1;
 }
+int Logic::AxisElementX(Logic::Data data, int axisElement, int rotateSize)
+{
+    int x = 0;
+    int index = 0;
+
+    // axisElementが0以下の場合のエラーハンドリング
+    if (axisElement <= 0) {
+        return 0;
+    }
+
+    for(int i = data.size-1; i > 1; i--)
+    {
+        if(i*i >= axisElement)
+        {
+            if(i == data.size-1)
+            {
+                x = (axisElement - 1) % i;  // 0ベースのインデックスに修正
+                return x;
+            }
+            else
+            {
+                x = (axisElement - index - 1) % i;  // 0ベースのインデックスに修正
+                return x;
+            }
+        }
+        else
+        {
+            index = index + i*i;
+        }
+    }
+
+    return 0;  // デフォルト値を返す
+};
+
+int Logic::AxisElementY(Logic::Data data, int axisElement, int rotateSize)
+{
+    int y = 0;
+    int index = 0;
+
+    // axisElementが0以下の場合のエラーハンドリング
+    if (axisElement <= 0) {
+        return 0;
+    }
+
+    for(int i = data.size-1; i > 1; i--)
+    {
+        if(i*i >= axisElement)
+        {
+            if(i == data.size-1)
+            {
+                y = (axisElement - 1) / i;  // 0ベースのインデックスに修正
+                return y;
+            }
+            else
+            {
+                y = (axisElement - index - 1) / i;  // 0ベースのインデックスに修正
+                return y;
+            }
+        }
+        else
+        {
+            index = index + i*i;
+        }
+    }
+
+    // ここに到達した場合のエラーハンドリング
+    return 0;  // デフォルト値を返す
+};
 
 void Logic::ResultDataPushBack(std::vector<std::vector<int>> &result, std::vector<int> pushBackData)
 {
@@ -367,6 +435,14 @@ void Logic::RemoveMatrixRow(std::vector<std::vector<int>>& matrix, size_t row_to
 {
     if(row_to_remove < matrix.size())
     {
-        matrix.erase(matrix.begin() + row_to_remove);
+        matrix.erase(matrix.begin() + row_to_remove); // 行を削除
+    }
+}
+
+void Logic::AddRow(std::vector<std::vector<int>>& matrix, size_t index, const std::vector<int>& new_row)
+{
+    if(index >= 0 && index <= matrix.size())
+    {
+        matrix.insert(matrix.begin() + index, new_row);
     }
 }
