@@ -302,7 +302,8 @@ int Logic::RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien)
     std::cout << "\n not 1~map.size \n";
     return -1;
 }
-int Logic::AxisElementX(Logic::Data data, int axisElement, int rotateSize)
+
+int Logic::AxisElementX(Logic::Data data, int axisElement) // rotateSizeは不要なので削除
 {
     int x = 0;
     int index = 0;
@@ -312,31 +313,27 @@ int Logic::AxisElementX(Logic::Data data, int axisElement, int rotateSize)
         return 0;
     }
 
-    for(int i = data.size-1; i > 1; i--)
+    for (int i = data.size - 1; i > 1; i--)
     {
-        if(i*i >= axisElement)
+        // axisElementが現在のグリッドグループ内にあるかチェック
+        if (axisElement <= index + i * i) 
         {
-            if(i == data.size-1)
-            {
-                x = (axisElement - 1) % i;  // 0ベースのインデックスに修正
-                return x;
-            }
-            else
-            {
-                x = (axisElement - index - 1) % i;  // 0ベースのインデックスに修正
-                return x;
-            }
+            // 現在のグループ内での0ベースのインデックスを計算
+            int local_index = axisElement - index - 1;
+            x = local_index % i;
+            return x;
         }
         else
         {
-            index = index + i*i;
+            // 次のグループに移るため、現在のグループの座標数を加算
+            index = index + i * i;
         }
     }
 
-    return 0;  // デフォルト値を返す
-};
+    return 0; // どのグループにも属さない場合（エラー）
+}
 
-int Logic::AxisElementY(Logic::Data data, int axisElement, int rotateSize)
+int Logic::AxisElementY(Logic::Data data, int axisElement) // rotateSizeは不要なので削除
 {
     int y = 0;
     int index = 0;
@@ -346,30 +343,25 @@ int Logic::AxisElementY(Logic::Data data, int axisElement, int rotateSize)
         return 0;
     }
 
-    for(int i = data.size-1; i > 1; i--)
+    for (int i = data.size - 1; i > 1; i--)
     {
-        if(i*i >= axisElement)
+        // axisElementが現在のグリッドグループ内にあるかチェック
+        if (axisElement <= index + i * i)
         {
-            if(i == data.size-1)
-            {
-                y = (axisElement - 1) / i;  // 0ベースのインデックスに修正
-                return y;
-            }
-            else
-            {
-                y = (axisElement - index - 1) / i;  // 0ベースのインデックスに修正
-                return y;
-            }
+            // 現在のグループ内での0ベースのインデックスを計算
+            int local_index = axisElement - index - 1;
+            y = local_index / i;
+            return y;
         }
         else
         {
-            index = index + i*i;
+            // 次のグループに移るため、現在のグループの座標数を加算
+            index = index + i * i;
         }
     }
 
-    // ここに到達した場合のエラーハンドリング
-    return 0;  // デフォルト値を返す
-};
+    return 0; // どのグループにも属さない場合（エラー）
+}
 
 void Logic::ResultDataPushBack(std::vector<std::vector<int>> &result, std::vector<int> pushBackData)
 {

@@ -16,6 +16,7 @@ void Frame::Run()
     std::vector<std::vector<int>> sortResult = RunMySort(maindata);
     // RunSA(maindata, sortResult);
     // RunTSandHC(maindata, sortResult);
+
     RunGA(maindata, sortResult);
 
     // Comms::PostResult(commsdata, RunSA(maindata, sortResult)); // 結果の送信   

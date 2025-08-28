@@ -11,6 +11,7 @@
 #include <thread>
 #include <fstream>
 #include <sstream>
+#include <mutex>
 #include <httplib.h>
 #include <nlohmann/json.hpp>
 #include <windows.h>
@@ -45,9 +46,9 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         void BeseResultData(Logic::Data& data, std::vector<std::vector<int>> resultInfo);                   // resultをもとにデータを再構築する関数
         void RemoveMatrixRow(std::vector<std::vector<int>>& matrix, size_t row_to_remove);                  // 二次元ベクターの指定された行を削除する関数
         void AddRow(std::vector<std::vector<int>>& matrix, size_t index, const std::vector<int>& new_row);  // 二次元配列の特定の行の次に要素を追加する関数
-        int AxisElementY(Logic::Data data, int axisElement, int rotateSize);                                // 総和形式でY座標を取得する関数
-        int AxisElementX(Logic::Data data, int axisElement, int rotateSize);                                // 総和形式でX座標を取得する関数
-        int RotateSizeJudge(Data& data, int x, int y, int size);                                              // ペアを作る際に本当に作れるかの判定
+        int AxisElementY(Logic::Data data, int axisElement);                                                // 総和形式でY座標を取得する関数
+        int AxisElementX(Logic::Data data, int axisElement);                                                // 総和形式でX座標を取得する関数
+        int RotateSizeJudge(Data& data, int x, int y, int size);                                             // ペアを作る際に本当に作れるかの判定
         int CountPair(Data data);                                                                           // 現在作成されているペア数を返す関数
         int CheckPair(Logic::Data data, int element);                                                       // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
         int RotateAxis(Logic::Data data);                                                                   // 回転軸の総和を求める関数
@@ -190,12 +191,13 @@ class GA : public Logic
         };
 
         void InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seedInfo,  std::vector<GA::Individual>& population, int populationSize);                                                // 個体群を形成する関数
-        int SelectParent(std::vector<GA::Individual> population);                                                                                                                                       // トーナメント選択で親を決定する関数
+        int SelectParent(Logic::Data seedData, std::vector<GA::Individual> population);                                                                                                                 // トーナメント選択で親を決定する関数
         double CalculateFitness(Logic::Data data, std::vector<std::vector<int>> gene);                                                                                                                  // 評価関数
-        void MutationGene(GA::Individual& child);                                                                                                                                                                  // 突然変異の部分の関数(確率によって解の一部を削除・追加する)
+        void MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedInfo);                                                                                                               // 突然変異の部分の関数(確率によって解の一部を削除・追加する)
         std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> SmithWaterman(GA::Individual parent1, GA::Individual parent2, int matchScore, int missMatchScore, int gapPenalty);      // 交叉で使用する,遺伝子の共通部分を捜索して,対応する要素を二つ返す関数
-        std::pair<GA::Individual, GA::Individual> SVLC_CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                                                    // 交叉部分の関数(SVLC方式)
-        std::pair<GA::Individual, GA::Individual> CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                                                         // 単純な一点交叉を行う関数
+        std::pair<GA::Individual, GA::Individual> SVLC_CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                              // 交叉部分の関数(SVLC方式)
+        std::pair<GA::Individual, GA::Individual> CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                                   // 単純な一点交叉を行う関数
+        GA::Individual FindBestIndividual(std::vector<GA::Individual> population);
     public:
         void RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
 };

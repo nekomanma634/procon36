@@ -48,8 +48,8 @@ void SA::CreateApprox(Logic::Data& actiondata, std::vector<std::vector<int>>& ac
                 changeSize = 2; // デフォルトサイズ
             }
             
-            int x = AxisElementX(actiondata, changeOrien, changeSize);
-            int y = AxisElementY(actiondata, changeOrien, changeSize);
+            int x = AxisElementX(actiondata, changeOrien);
+            int y = AxisElementY(actiondata, changeOrien);
             
             // 座標が有効範囲内かチェック
             if(RotateSizeJudge(actiondata, x, y, changeSize) == 0)
@@ -96,8 +96,8 @@ void SA::CreateApprox(Logic::Data& actiondata, std::vector<std::vector<int>>& ac
                     changeSize = 2;
                 }
                 
-                int x = AxisElementX(actiondata, changeOrien, changeSize);
-                int y = AxisElementY(actiondata, changeOrien, changeSize);
+                int x = AxisElementX(actiondata, changeOrien);
+                int y = AxisElementY(actiondata, changeOrien);
                 
                 // 境界チェックと重複チェック
                 if(RotateSizeJudge(actiondata, x, y, changeSize) == 0 && actionInfo.size() < 15)
