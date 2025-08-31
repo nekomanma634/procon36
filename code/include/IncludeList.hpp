@@ -102,17 +102,6 @@ class Algorithm : public  Logic // Logicをpublic継承
         virtual ~Algorithm() {}
 };
 
-class CommsTest : public Algorithm // 通信部分のテスト実行用のクラス
-{
-    private:
-        Comms comms;
-    public:
-        void MyTeamAlgorithm(void);
-
-        explicit CommsTest() {}
-        ~CommsTest() {}
-};
-
 class MySort : public Logic // 単純なソートアルゴリズム(最初に実行する)ペアを作成して(又はできているペアを)移動させてそろえていく
 {
     public:
@@ -120,28 +109,6 @@ class MySort : public Logic // 単純なソートアルゴリズム(最初に実
 
         explicit MySort() {}
         ~MySort() {}
-};
-
-class SA : public Logic // 焼きなまし法
-{
-    private:
-        struct SAparameter
-        {
-            double T_initial;   // 初期温度
-            double T_final;     // 終了温度
-            double alpha;       // 冷却率
-
-            SAparameter(double T_INITIAL, double T_FINAL, double ALPHA): T_initial(T_INITIAL), T_final(T_FINAL), alpha(ALPHA) {}
-        };
-
-        bool CalculationRating(Logic::Data data, Logic::Data tempdata, std::vector<std::vector<int>> resultInfo, std::vector<std::vector<int>> actionInfo); // x y size の形式のデータから評価値を計算してdoubleで返す
-        bool Boltzmann(Logic::Data data, Logic::Data actiondata, std::vector<std::vector<int>> resultInfo, std::vector<std::vector<int>> actionInfo, double temperature);         // 解が悪化した際に一定確率で解を受け入れるための計算
-        void CreateApprox(Logic::Data& actiondata, std::vector<std::vector<int>>& actionInfo); // 近似解の作成
-    public:
-        std::vector<std::vector<int>> RunSA(Logic::Data maindata, std::vector<std::vector<int>> seedResult);
-
-        explicit SA() {}
-        ~SA() {}
 };
 
 class TSandHC : public Logic // タブー探索&山登り方
@@ -190,111 +157,22 @@ class GA : public Logic
             mutationRate(MutationRate) {}
         };
 
+        std::vector<GA::Individual> savePopulation; // 最大ペア数に達したときに個体群の遺伝子サイズを削るときの保険用の変数
+
         void InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seedInfo,  std::vector<GA::Individual>& population, int populationSize);                                                // 個体群を形成する関数
-        int SelectParent(Logic::Data seedData, std::vector<GA::Individual> population);                                                                                                                 // トーナメント選択で親を決定する関数
-        double CalculateFitness(Logic::Data data, std::vector<std::vector<int>> gene);                                                                                                                  // 評価関数
         void MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedInfo);                                                                                                               // 突然変異の部分の関数(確率によって解の一部を削除・追加する)
+        void CalculateFitness(GA::Individual& individual);                                                                                                                                              // 評価関数
+        int SelectParent(Logic::Data seedData, std::vector<GA::Individual> population);                                                                                                                 // トーナメント選択で親を決定する関数
         std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> SmithWaterman(GA::Individual parent1, GA::Individual parent2, int matchScore, int missMatchScore, int gapPenalty);      // 交叉で使用する,遺伝子の共通部分を捜索して,対応する要素を二つ返す関数
         std::pair<GA::Individual, GA::Individual> SVLC_CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                              // 交叉部分の関数(SVLC方式)
         std::pair<GA::Individual, GA::Individual> CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                                   // 単純な一点交叉を行う関数
-        GA::Individual FindBestIndividual(std::vector<GA::Individual> population);
+        GA::Individual FindBestIndividual(std::vector<GA::Individual> population);                                                                                                                      // 一番fitnessの値が良い個体を返す関数
+        std::vector<GA::Individual> DeleteGeneElement(Logic::Data seedData, std::vector<GA::Individual>& population);                                                                                   // 最大ペア数になった遺伝子が一つでもあったら,個体群の遺伝子サイズすべて小さくする
     public:
         void RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
 };
 
-class MCGA : public Algorithm
-{
-    private:
-    struct Individual                           // 個体の作成
-    {
-        Logic::Data genedata;                   // genedata <- Individual内で使用するLogic::Data
-        std::vector<std::vector<int>> genemap;  // 遺伝子 (遺伝子に振り分けられたマップ)
-        std::vector<std::vector<int>> gene;     // 遺伝子 (回転のy座標,回転のx座標,回転範囲)
-        int movement;                           // geneの大きさ (最大手数手数)
-        double fitness;                         // 適応度
-
-        void GeneMapInit(const Logic::Data& data) // constで誤ってdataの内容を書き換えないようにする
-        {
-            for(int i = 0; i < data.size; i++)
-            {
-                for(int j = 0; j < data.size; j++)
-                {
-                    genemap[i][j] = data.map[i][j];
-                }
-            }
-        }
-
-        Individual(Logic::Data data, int maxmove): // コンストラクタ g <- 手数
-            genedata(data),
-            movement(0),
-            gene(3, std::vector<int>(maxmove)),
-            fitness(0.0),
-            genemap(data.size, std::vector<int>(data.size))
-            {
-                GeneMapInit(data);
-            }
-
-        double CalculateFitness(int Tmove, int maxMove) // Tmove <- 実際に動かした手数 適応度の計算関数 ペアがすべてできている: +0.5, できていない -0.5
-        {
-            Logic logic;
-            std::vector<int> donepair(genedata.size*genedata.size/2);   // できているペアを保存する二次元配列
-            std::vector<int> direction(genedata.size*genedata.size/2);  // 方向を記録する配列
-            int count = 0;
-            double fitnessMovenum = (double)(maxMove-Tmove)/10000 * (double)10000/maxMove * (double)0.5;
-            double fitnesspair = 0.0;
-
-            logic.SearchPair(genedata);
-            logic.PairInfo(genedata, donepair, direction);
-
-            for(int i = 0; i < genedata.size*genedata.size/2; i++)
-            {
-                (donepair[i] != -1) ? count++ : 0; // ペアの要素ではない-1を排除した回数を記録する
-            }
-
-            fitnesspair = (double)count / (double)(genedata.size*genedata.size); // ペアができているものとできるすべてのペアの比
-            fitness = (double)fitnesspair + (double)fitnessMovenum;
-            // printf("\n\n\n%f\n\n\n",fitness);
-            // printf("\ncreated pair__%d\n",count);
-            return fitness;
-        }
-    };
-
-    struct GAParameters
-    {
-        int populationSize;     // 個体群のサイズ
-        int geneMin;            // 遺伝子の最小値
-        int geneMax;            // 遺伝子の最大値
-        int maxGenerations;     // 最大世代数
-        double crossoverRate;   // 交差率 (0.0 <-> 1.0)
-        double mutationRate;    // 突然変異率 (0.0 <-> 1.0)
-
-        GAParameters(int PopulationSize, int GeneMin, int GeneMax, int MaxGenerations, double CrossOverRate, double MutationRate) :
-        populationSize(PopulationSize),
-        geneMin(GeneMin),
-        geneMax(GeneMax),
-        maxGenerations(MaxGenerations),
-        crossoverRate(CrossOverRate),
-        mutationRate(MutationRate) {}
-    };
-
-    int RotateAxis(Logic::Data data);                                                                                                               // 回転軸の総和を求める関数
-    std::vector<int> SelectionGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                   // 適応度の高い個体を選択する関数 (次世代の親個体の作成)
-    std::vector<int> ConvertVector(Logic::Data data, std::vector<int> rotatePoint, int selectNum);                                                  // ランダムに出された文字をベクトルに変換する
-    void CrossingGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters, std::vector<int> selectPopu);   // 交叉をして遺伝子を更新する関数
-    void InitGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                                    // 初期遺伝子の生成
-    void InitPopulation(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                              // 個体の設定
-    void MutationGene(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters gaParameters);                                // 突然変異を発生させる関数
-    void RunGA(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                                         // GAを動かす関数
-    void ReloadGneMap(Logic::Data data, std::vector<MCGA::Individual>& population, MCGA::GAParameters Parameters);                                  // 遺伝子をもとに変化させたそれぞれのmapの初期化(問題のmapに代入)
-
-    public:
-        void MyTeamAlgorithm(void);
-
-        explicit MCGA() {}
-        ~MCGA() {}
-};
-
-class Frame : public Comms, public MySort, public SA, public TSandHC, public GA
+class Frame : public Comms, public MySort, public TSandHC, public GA
 {
     public:
         void Run();
