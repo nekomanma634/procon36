@@ -13,10 +13,10 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 # ヘッダファイルがあるディレクトリを指定
-include_directories(include)
+include_directories(include/HPP)
 
 # lib/ ディレクトリ内のすべての.cppファイルを検索し、LIBSOURCE_FILES変数に格納
-file(GLOB LIBSOURCE_FILES "lib/*.cpp")
+file(GLOB LIBSOURCE_FILES "src/function/*.cpp")
 
 # 静的ライブラリの定義add_libraryにLIBSOURCE_FILES変数を渡す
 add_library(MyLib STATIC ${LIBSOURCE_FILES})

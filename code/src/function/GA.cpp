@@ -263,6 +263,7 @@ std::vector<GA::Individual> GA::DeleteGeneElement(Logic::Data seedData, std::vec
 
     if(CountPair(bestIndi.data) == seedData.size*seedData.size/2) // ペア数が上限ならば
     {
+        PrintResult(bestIndi.gene);
         for(int i = 0; i < population.size(); i++)
         {
             if(population[i].gene.size() > 0)                    // 遺伝子のサイズが最低限1はあるようにする
@@ -272,6 +273,7 @@ std::vector<GA::Individual> GA::DeleteGeneElement(Logic::Data seedData, std::vec
         }
 
         bestIndi.data = seedData; // dataの初期化
+        // savePopulation = population; // 最高値の個体群の保存
     }
     return savePopulation;
 }
@@ -339,7 +341,7 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo)
     std::mt19937 gen(seed);
     std::uniform_real_distribution<double> actionRand(0.0, 1.0);
 
-    GAparameter parameter(50, 1, 10000, 0.8, 0.2);
+    GAparameter parameter(50, 1, 300, 0.8, 0.2);
     std::vector<GA::Individual> population;
     InitPopulation(seedData, seedInfo, population, parameter.populationSize);
 
@@ -407,8 +409,8 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo)
 
         population = nextGeneration; // 個体群の更新
 
-        if(i % 10 == 0) // 10世代ごとに内容を表示する
-        {
+        // if(i % 10 == 0) // 10世代ごとに内容を表示する
+        // {
             Individual bestIndi = FindBestIndividual(population);
             bestIndi.data = seedData;
             BeseResultData(bestIndi.data, bestIndi.gene);
@@ -426,6 +428,7 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo)
             std::cout << "--------------------------------------------------------------------------------\n\n";
             
             bestIndi.data = seedData;
-        }
+        // }
     }
+    PrintResult(FindBestIndividual(savePopulation).gene);
 }

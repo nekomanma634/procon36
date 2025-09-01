@@ -93,15 +93,6 @@ class Comms : public Logic // 通信部分のクラス Communicationsの略
         CommsData GetStart();                                                                               // 試合が開始されるまで待機して開始されたら問題を取得する関数
 };
 
-class Algorithm : public  Logic // Logicをpublic継承
-{
-    public:
-        virtual void MyTeamAlgorithm(void) = 0; // 仮想関数の作成
-        void RunAlgorithm(void);
-
-        virtual ~Algorithm() {}
-};
-
 class MySort : public Logic // 単純なソートアルゴリズム(最初に実行する)ペアを作成して(又はできているペアを)移動させてそろえていく
 {
     public:
@@ -113,8 +104,7 @@ class MySort : public Logic // 単純なソートアルゴリズム(最初に実
 
 class TSandHC : public Logic // タブー探索&山登り方
 {
-    // 解を一つ削除する -> n回サイズだけを変更して解が改善されるか確かめる -> 改善されなければ別の解を削除 -> 解が少しでも改善されたらストップ
-    private:
+    private: // 解を一つ削除する -> n回サイズだけを変更して解が改善されるか確かめる -> 改善されなければ別の解を削除 -> 解が少しでも改善されたらストップ
         struct Parameter
         {
             int ratingMaxIterations;                          // 解を削除した後に解が優れるようになるか確かめる回数
@@ -132,7 +122,7 @@ class TSandHC : public Logic // タブー探索&山登り方
 class GA : public Logic
 {
     private:
-        struct Individual // 個体のデータ型
+        struct Individual                       // 個体のデータ型
         {
             Logic::Data data;                   // 個体ごとに用意するmap
             std::vector<std::vector<int>> gene; // 操作した順番を記録する変数(遺伝子)
@@ -172,8 +162,14 @@ class GA : public Logic
         void RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
 };
 
-class Frame : public Comms, public MySort, public TSandHC, public GA
+class Frame
 {
+    private:
+        Logic logic;
+        Comms comms;
+        MySort mysort;
+        TSandHC tsandhc;
+        GA ga;
     public:
         void Run();
 };

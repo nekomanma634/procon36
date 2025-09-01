@@ -1,4 +1,4 @@
-set(CMAKE_RC_COMPILER "D:/data/compiler/mingw64/bin/windres.exe")
+set(CMAKE_RC_COMPILER "C:/new_mingw/mingw64/bin/windres.exe")
 set(CMAKE_RC_COMPILER_ARG1 "")
 set(CMAKE_RC_COMPILER_LOADED 1)
 set(CMAKE_RC_SOURCE_FILE_EXTENSIONS rc;RC)
