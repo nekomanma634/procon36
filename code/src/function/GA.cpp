@@ -303,13 +303,13 @@ void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedI
     int x = AxisElementX(child.data, axisOrien);
     int y = AxisElementY(child.data, axisOrien);
 
-    if(RotateSizeJudge(child.data, x, y, rotateSize) == 0 && select == 0)   // **要素の置換** 本当に回転できるなら要素を追加する
+    if(RotateSizeJudge(child.data, x, y, rotateSize) == 0 && select == 0)   // **要素の置換** 本当に回転できるなら要素を追加する 1~遺伝子の長さまででランダムに変化させるようにする
     {
         int changeSizeIndex = geneSizeRand(gen);                            // 要素を一つ消して別の内容の要素を一つ追加する
         std::vector<int> newRow = {x, y, rotateSize};
         child.gene[changeSizeIndex] = newRow;                               // 直接代入して値を変化させる
     }
-    else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 後で専用の関数を作成して遺伝子の長さを動的に操作するようにする
+    else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
     {
         RemoveMatrixRow(child.gene, deleteRand);
     }
@@ -335,7 +335,7 @@ GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
     return result;
 }
 
-void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo)
+void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 遺伝子の長さを短くしすぎて局所解に陥った場合は、逆算的に要素を足していき解決するようにする
 {
     auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count();
     std::mt19937 gen(seed);
@@ -409,8 +409,8 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo)
 
         population = nextGeneration; // 個体群の更新
 
-        // if(i % 10 == 0) // 10世代ごとに内容を表示する
-        // {
+        if(i % 10 == 0) // 10世代ごとに内容を表示する
+        {
             Individual bestIndi = FindBestIndividual(population);
             bestIndi.data = seedData;
             BeseResultData(bestIndi.data, bestIndi.gene);
@@ -428,7 +428,7 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo)
             std::cout << "--------------------------------------------------------------------------------\n\n";
             
             bestIndi.data = seedData;
-        // }
+        }
     }
     PrintResult(FindBestIndividual(savePopulation).gene);
 }
