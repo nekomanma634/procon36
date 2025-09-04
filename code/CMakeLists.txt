@@ -13,7 +13,7 @@ if(CMAKE_CXX_COMPILER_ID MATCHES "GNU|Clang")
 endif()
 
 # ヘッダファイルがあるディレクトリを指定
-include_directories(include/HPP)
+include_directories(include)
 
 # lib/ ディレクトリ内のすべての.cppファイルを検索し、LIBSOURCE_FILES変数に格納
 file(GLOB LIBSOURCE_FILES "src/function/*.cpp")
