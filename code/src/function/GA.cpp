@@ -16,20 +16,26 @@ void GA::InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seed
     }
 }
 
-void GA::CalculateFitness(GA::Individual& individual) // 値が多い方が好ましい
+void GA::CalculateFitness(std::vector<GA::Individual>& population)                  // 値が多い方が好ましい
 {
-    const int PAIR_WEIGHT = 50;
-    int pairNum = CountPair(individual.data);
-    int maxPairs = individual.data.size * individual.data.size / 2;
+    for(int i = 0; i < population.size(); i++)                                      // 個体群全体を計算する方式で
+    {
+        for(int j = 0; j < population[i].gene.size()-1; j++)
+        {
+            const int PAIR_WEIGHT = 50;
+            int pairNum = CountPair(population[j].data);
+            int maxPairs = population[j].data.size * population[j].data.size / 2;
 
-    if (pairNum == maxPairs && maxPairs > 0) // すべてのペアが完成した場合 
-    {
-        double completionBonus = maxPairs * PAIR_WEIGHT * 10; // 全ペア完成という大きな成果を評価し、さらに手数が少ないことを評価する
-        individual.fitness = completionBonus - individual.gene.size(); // PAIR_WEIGHTの10倍など、通常では到達し得ない高いスコアをベースとする
-    }
-    else
-    {
-        individual.fitness = (double)pairNum * PAIR_WEIGHT - individual.gene.size(); // 通常時：ペアの数を評価し、手数をペナルティとして引く
+            if (pairNum == maxPairs && maxPairs > 0)                                    // すべてのペアが完成した場合 
+            {
+                double completionBonus = maxPairs * PAIR_WEIGHT * 10;                   // 全ペア完成という大きな成果を評価し、さらに手数が少ないことを評価する
+                population[j].fitness = completionBonus - population[j].gene.size();    // PAIR_WEIGHTの10倍など、通常では到達し得ない高いスコアをベースとする
+            }
+            else
+            {
+                population[j].fitness = (double)pairNum * PAIR_WEIGHT - population[j].gene.size(); // 通常時：ペアの数を評価し、手数をペナルティとして引く
+            }
+        }
     }
 }
 
@@ -52,7 +58,7 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
     {
         population[number[i]].data = seedData;                                                              // dataの初期化
         BeseResultData(population[number[i]].data, population[number[i]].gene);                             // 遺伝子に基づいたdataの変更
-        CalculateFitness(population[number[i]]);                                                            // 適応度を計算して個体のfitnessの値に代入
+        // CalculateFitness(population[number[i]]);                                                            // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
         population[number[i]].data = seedData;                                                              // dataの初期化
     }
@@ -321,7 +327,7 @@ GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
 
     for(int i = 0; i < population.size(); i++)
     {
-        CalculateFitness(population[i]);
+        // CalculateFitness(population[i]);
         double fitnessIdx = population[i].fitness;
 
         if(fitnessIdx > bestIndi.second)
@@ -351,14 +357,15 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         numThreads = 2; // 取得できない場合のデフォルト値
     }
 
-    for (int i = 0; i < parameter.maxGenerations; i++)
+    for (int i = 0; i < parameter.maxGenerations; i++) // メインループ
     {
         std::vector<GA::Individual> nextGeneration;
-        std::mutex mtx; // nextGenerationへの同時書き込みを防ぐためのミューテックス
+        std::mutex mtx;                                                      // nextGenerationへの同時書き込みを防ぐためのミューテックス
 
         GA::savePopulation = DeleteGeneElement(seedData, population);        // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
+        CalculateFitness(nextGeneration);                                    // すべての個体の適応度計算
 
-        std::vector<std::thread> threads; // スレッドによる並列処理
+        std::vector<std::thread> threads;                                    // スレッドによる並列処理
         for (unsigned int t = 0; t < numThreads; ++t)
         {
             threads.emplace_back([&]()

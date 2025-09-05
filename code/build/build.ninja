@@ -47,42 +47,42 @@ build cmake_object_order_depends_target_MyLib: phony || .
 build CMakeFiles/MyLib.dir/src/function/Comms.cpp.obj: CXX_COMPILER__MyLib_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/function/Comms.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\src\function\Comms.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\src\function
 
 build CMakeFiles/MyLib.dir/src/function/Frame.cpp.obj: CXX_COMPILER__MyLib_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/function/Frame.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\src\function\Frame.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\src\function
 
 build CMakeFiles/MyLib.dir/src/function/GA.cpp.obj: CXX_COMPILER__MyLib_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/function/GA.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\src\function\GA.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\src\function
 
 build CMakeFiles/MyLib.dir/src/function/Logic.cpp.obj: CXX_COMPILER__MyLib_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/function/Logic.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\src\function\Logic.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\src\function
 
 build CMakeFiles/MyLib.dir/src/function/MySort.cpp.obj: CXX_COMPILER__MyLib_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/function/MySort.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\src\function\MySort.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\src\function
 
 build CMakeFiles/MyLib.dir/src/function/TSHillClimbing.cpp.obj: CXX_COMPILER__MyLib_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/function/TSHillClimbing.cpp || cmake_object_order_depends_target_MyLib
   DEP_FILE = CMakeFiles\MyLib.dir\src\function\TSHillClimbing.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\MyLib.dir
   OBJECT_FILE_DIR = CMakeFiles\MyLib.dir\src\function
 
@@ -113,7 +113,7 @@ build cmake_object_order_depends_target_App: phony || cmake_object_order_depends
 build CMakeFiles/App.dir/src/main.cpp.obj: CXX_COMPILER__App_unscanned_ C$:/Users/nekom/data/procon/2025/code/src/main.cpp || cmake_object_order_depends_target_App
   DEP_FILE = CMakeFiles\App.dir\src\main.cpp.obj.d
   FLAGS = -std=gnu++20 -finput-charset=utf-8 -fexec-charset=utf-8
-  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include/HPP
+  INCLUDES = -IC:/Users/nekom/data/procon/2025/code/include
   OBJECT_DIR = CMakeFiles\App.dir
   OBJECT_FILE_DIR = CMakeFiles\App.dir\src
 
