@@ -16,6 +16,14 @@
   ```bash
   cmake -G Ninja -S . -B build
   ```  
+  リリースビルドの場合(ビルドの最適化により処理速度が上がる)
+  ```bash
+  cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release
+  ```
+  ビルドを行う
+  ```bash
+  cmake --build build 
+  ```
 
   ### 高専プロコン競技練習場
   ```URL
