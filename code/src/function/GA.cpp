@@ -25,7 +25,7 @@ void GA::CalculateFitness(GA::Individual& individual)                  // 値が
     if (pairNum == maxPairs && maxPairs > 0)                                    // すべてのペアが完成した場合 
     {
         double completionBonus = maxPairs * PAIR_WEIGHT * 10;                   // 全ペア完成という大きな成果を評価し、さらに手数が少ないことを評価する
-        individual.fitness = completionBonus - individual.gene.size();    // PAIR_WEIGHTの10倍など、通常では到達し得ない高いスコアをベースとする
+        individual.fitness = completionBonus - individual.gene.size();          // PAIR_WEIGHTの10倍など、通常では到達し得ない高いスコアをベースとする
     }
     else
     {
