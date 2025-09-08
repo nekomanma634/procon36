@@ -151,7 +151,7 @@ class GA : public Logic
 
         void InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seedInfo,  std::vector<GA::Individual>& population, int populationSize);                                                // 個体群を形成する関数
         void MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedInfo);                                                                                                               // 突然変異の部分の関数(確率によって解の一部を削除・追加する)
-        void CalculateFitness(std::vector<GA::Individual>& population);                                                                                                                                              // 評価関数
+        void CalculateFitness(GA::Individual& individual);                                                                                                                                              // 評価関数
         int SelectParent(Logic::Data seedData, std::vector<GA::Individual> population);                                                                                                                 // トーナメント選択で親を決定する関数
         std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> SmithWaterman(GA::Individual parent1, GA::Individual parent2, int matchScore, int missMatchScore, int gapPenalty);      // 交叉で使用する,遺伝子の共通部分を捜索して,対応する要素を二つ返す関数
         std::pair<GA::Individual, GA::Individual> SVLC_CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                              // 交叉部分の関数(SVLC方式)

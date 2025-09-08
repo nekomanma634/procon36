@@ -7,7 +7,7 @@ void GA::InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seed
     {
         GA::Individual pushbackIndi(seedData, seedInfo);
 
-        for(int j = 0; j < seedInfo.size()/2; j++)
+        for(int j = 0; j < seedInfo.size()/4; j++)
         {
             MutationGene(pushbackIndi, seedInfo);   // 突然変異を数回行い近似解を作成する
         }
@@ -16,26 +16,20 @@ void GA::InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seed
     }
 }
 
-void GA::CalculateFitness(std::vector<GA::Individual>& population)                  // 値が多い方が好ましい
+void GA::CalculateFitness(GA::Individual& individual)                  // 値が多い方が好ましい
 {
-    for(int i = 0; i < population.size(); i++)                                      // 個体群全体を計算する方式で
-    {
-        for(int j = 0; j < population[i].gene.size()-1; j++)
-        {
-            const int PAIR_WEIGHT = 50;
-            int pairNum = CountPair(population[j].data);
-            int maxPairs = population[j].data.size * population[j].data.size / 2;
+    const int PAIR_WEIGHT = 50;
+    int pairNum = CountPair(individual.data);
+    int maxPairs = individual.data.size * individual.data.size / 2;
 
-            if (pairNum == maxPairs && maxPairs > 0)                                    // すべてのペアが完成した場合 
-            {
-                double completionBonus = maxPairs * PAIR_WEIGHT * 10;                   // 全ペア完成という大きな成果を評価し、さらに手数が少ないことを評価する
-                population[j].fitness = completionBonus - population[j].gene.size();    // PAIR_WEIGHTの10倍など、通常では到達し得ない高いスコアをベースとする
-            }
-            else
-            {
-                population[j].fitness = (double)pairNum * PAIR_WEIGHT - population[j].gene.size(); // 通常時：ペアの数を評価し、手数をペナルティとして引く
-            }
-        }
+    if (pairNum == maxPairs && maxPairs > 0)                                    // すべてのペアが完成した場合 
+    {
+        double completionBonus = maxPairs * PAIR_WEIGHT * 10;                   // 全ペア完成という大きな成果を評価し、さらに手数が少ないことを評価する
+        individual.fitness = completionBonus - individual.gene.size();    // PAIR_WEIGHTの10倍など、通常では到達し得ない高いスコアをベースとする
+    }
+    else
+    {
+        individual.fitness = (double)pairNum * PAIR_WEIGHT - individual.gene.size(); // 通常時：ペアの数を評価し、手数をペナルティとして引く
     }
 }
 
@@ -58,7 +52,7 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
     {
         population[number[i]].data = seedData;                                                              // dataの初期化
         BeseResultData(population[number[i]].data, population[number[i]].gene);                             // 遺伝子に基づいたdataの変更
-        // CalculateFitness(population[number[i]]);                                                            // 適応度を計算して個体のfitnessの値に代入
+        CalculateFitness(population[number[i]]);                                                          // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
         population[number[i]].data = seedData;                                                              // dataの初期化
     }
@@ -203,20 +197,23 @@ std::pair<GA::Individual, GA::Individual> GA::SVLC_CrossingGene(Logic::Data seed
     int parent1ElemntIt = parent1.gene.size();
     int parent2ElemntIt = parent2.gene.size();
 
-    for(int i = 0; i < parent1.gene.size(); i++) // 共通部が始まる要素番号の取得
+    if(!similar1.empty() && !similar2.empty())
     {
-        if(parent1.gene[i] == similar1[0]) // 共通部の始まりと一致したら
+        for(int i = 0; i < parent1.gene.size(); i++) // 共通部が始まる要素番号の取得
         {
-            parent1ElemntIt = i;           // forでそのまま使うから-1しなくていい
-            break;
+            if(parent1.gene[i] == similar1[0]) // 共通部の始まりと一致したら
+            {
+                parent1ElemntIt = i;           // forでそのまま使うから-1しなくていい
+                break;
+            }
         }
-    }
-    for(int i = 0; i < parent2.gene.size(); i++) // 共通部が始まる要素番号の取得
-    {
-        if(parent2.gene[i] == similar2[0]) // 共通部の始まりと一致したら
+        for(int i = 0; i < parent2.gene.size(); i++) // 共通部が始まる要素番号の取得
         {
-            parent2ElemntIt = i;           // forでそのまま使うから-1しなくていい
-            break;
+            if(parent2.gene[i] == similar2[0]) // 共通部の始まりと一致したら
+            {
+                parent2ElemntIt = i;           // forでそのまま使うから-1しなくていい
+                break;
+            }
         }
     }
 
@@ -315,10 +312,10 @@ void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedI
         std::vector<int> newRow = {x, y, rotateSize};
         child.gene[changeSizeIndex] = newRow;                               // 直接代入して値を変化させる
     }
-    else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
-    {
-        RemoveMatrixRow(child.gene, deleteRand);
-    }
+    // else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
+    // {
+    //     RemoveMatrixRow(child.gene, deleteRand);
+    // }
 }
 
 GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
@@ -327,7 +324,7 @@ GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
 
     for(int i = 0; i < population.size(); i++)
     {
-        // CalculateFitness(population[i]);
+        CalculateFitness(population[i]);
         double fitnessIdx = population[i].fitness;
 
         if(fitnessIdx > bestIndi.second)
@@ -362,8 +359,8 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         std::vector<GA::Individual> nextGeneration;
         std::mutex mtx;                                                      // nextGenerationへの同時書き込みを防ぐためのミューテックス
 
-        GA::savePopulation = DeleteGeneElement(seedData, population);        // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
-        CalculateFitness(nextGeneration);                                    // すべての個体の適応度計算
+        // GA::savePopulation = DeleteGeneElement(seedData, population);        // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
+        // CalculateFitness(population);                                        // すべての個体の適応度計算
 
         std::vector<std::thread> threads;                                    // スレッドによる並列処理
         for (unsigned int t = 0; t < numThreads; ++t)
