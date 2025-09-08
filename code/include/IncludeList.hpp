@@ -17,6 +17,7 @@
 #include <windows.h>
 #include <winsock2.h>
 #include <iphlpapi.h>
+// #include <cuda_runtime.h>
 
 #define HEIGHT 11   // 縦向きのペアを表す
 #define WIDTH 10    // 横向きのペアを表す
@@ -54,6 +55,12 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         int RotateAxis(Logic::Data data);                                                                   // 回転軸の総和を求める関数
         int RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien);                               // 総和からの数字で回転サイズを求める関数(mapのsizeが4の場合1~13の間でサイズを判定する)
         Data ReadProblem();                                                                                 // jsonファイルを読み込んで問題をdata型として出力する関数
+
+        // class GPU
+        // {
+        //     public:
+        //     int 
+        // };
 };
 
 class Comms : public Logic // 通信部分のクラス Communicationsの略

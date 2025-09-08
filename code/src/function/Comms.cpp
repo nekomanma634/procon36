@@ -21,12 +21,12 @@ void Comms::MakeMatchData()
 
     nlohmann::json playerInfo_1;
     playerInfo_1["token"] = "kushiro9c1b078d21baaf64b17501a8ec45953aec5962e4cd99381075a024b50";
-    playerInfo_1["name"] = "釧路高専";
+    playerInfo_1["name"] = "kushirokosen";
     playerArry.push_back(playerInfo_1);
 
     nlohmann::json playerInfo_2;
     playerInfo_2["token"] = "Kakashikun";
-    playerInfo_2["name"] = "高専2";
+    playerInfo_2["name"] = "kosen2";
     playerArry.push_back(playerInfo_2);
 
     MyJson["match"]["players"] = playerArry;

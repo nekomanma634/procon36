@@ -7,7 +7,7 @@ void GA::InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seed
     {
         GA::Individual pushbackIndi(seedData, seedInfo);
 
-        for(int j = 0; j < seedInfo.size()/4; j++)
+        for(int j = 0; j < seedInfo.size()/2; j++)
         {
             MutationGene(pushbackIndi, seedInfo);   // 突然変異を数回行い近似解を作成する
         }
@@ -312,10 +312,10 @@ void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedI
         std::vector<int> newRow = {x, y, rotateSize};
         child.gene[changeSizeIndex] = newRow;                               // 直接代入して値を変化させる
     }
-    // else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
-    // {
-    //     RemoveMatrixRow(child.gene, deleteRand);
-    // }
+    else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
+    {
+        RemoveMatrixRow(child.gene, deleteRand);
+    }
 }
 
 GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
@@ -359,8 +359,7 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         std::vector<GA::Individual> nextGeneration;
         std::mutex mtx;                                                      // nextGenerationへの同時書き込みを防ぐためのミューテックス
 
-        // GA::savePopulation = DeleteGeneElement(seedData, population);        // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
-        // CalculateFitness(population);                                        // すべての個体の適応度計算
+        DeleteGeneElement(seedData, population);                             // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
 
         std::vector<std::thread> threads;                                    // スレッドによる並列処理
         for (unsigned int t = 0; t < numThreads; ++t)
@@ -389,7 +388,7 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
                         MutationGene(child2, seedInfo);
                     }
 
-                    std::lock_guard<std::mutex> lock(mtx); // --- クリティカルセクション：共有データへのアクセスを保護 ---
+                    std::lock_guard<std::mutex> lock(mtx);              // --- クリティカルセクション：共有データへのアクセスを保護 ---
                     if (nextGeneration.size() < population.size())
                     {
                         nextGeneration.push_back(child1);
@@ -434,5 +433,5 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
             bestIndi.data = seedData;
         }
     }
-    PrintResult(FindBestIndividual(savePopulation).gene);
+    // PrintResult(FindBestIndividual(savePopulation).gene);
 }

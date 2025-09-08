@@ -1,0 +1,1 @@
+-D__CUDA_ARCH_LIST__=750 -nologo "D:\data\Main\procon_2025\code\build\CMakeFiles\4.0.2\CompilerIdCUDA\tmp\a_dlink.obj" "D:\data\Main\procon_2025\code\build\CMakeFiles\4.0.2\CompilerIdCUDA\tmp\CMakeCUDACompilerId.obj" -link -INCREMENTAL:NO   "/LIBPATH:C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/bin/../lib/x64"  cudadevrt.lib  cudart.lib
