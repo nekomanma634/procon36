@@ -14,7 +14,7 @@
 #############################################
 # localized /showIncludes string
 
-msvc_deps_prefix = ÉÅÉÇ: ÉCÉìÉNÉãÅ[Éh ÉtÉ@ÉCÉã:  
+msvc_deps_prefix = „É°„É¢: „Ç§„É≥„ÇØ„É´„Éº„Éâ „Éï„Ç°„Ç§„É´:  
 
 
 #############################################
@@ -62,16 +62,6 @@ rule CXX_STATIC_LIBRARY_LINKER__MyLib_Release
   command = C:\WINDOWS\system32\cmd.exe /C "$PRE_LINK && C:\PROGRA~1\MIB055~1\2022\COMMUN~1\VC\Tools\MSVC\1438~1.331\bin\Hostx64\x64\lib.exe /nologo $LINK_FLAGS /out:$TARGET_FILE $in && $POST_BUILD"
   description = Linking CXX static library $TARGET_FILE
   restat = $RESTAT
-
-
-#############################################
-# Rule for compiling CUDA files.
-
-rule CUDA_COMPILER__App_unscanned_Release
-  depfile = $DEP_FILE
-  deps = gcc
-  command = ${LAUNCHER}${CODE_CHECK}C:\PROGRA~1\NVIDIA~2\CUDA\v13.0\bin\nvcc.exe -forward-unknown-to-host-compiler $DEFINES $INCLUDES $FLAGS -MD -MT $out -MF $DEP_FILE -x cu -c $in -o $out -Xcompiler=-Fd$TARGET_COMPILE_PDB,-FS
-  description = Building CUDA object $out
 
 
 #############################################

@@ -52,7 +52,7 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
     {
         population[number[i]].data = seedData;                                                              // dataの初期化
         BeseResultData(population[number[i]].data, population[number[i]].gene);                             // 遺伝子に基づいたdataの変更
-        CalculateFitness(population[number[i]]);                                                          // 適応度を計算して個体のfitnessの値に代入
+        CalculateFitness(population[number[i]]);                                                            // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
         population[number[i]].data = seedData;                                                              // dataの初期化
     }

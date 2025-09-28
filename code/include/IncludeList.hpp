@@ -17,7 +17,7 @@
 #include <windows.h>
 #include <winsock2.h>
 #include <iphlpapi.h>
-// #include <cuda_runtime.h>
+#include <cuda_runtime.h>
 
 #define HEIGHT 11   // 縦向きのペアを表す
 #define WIDTH 10    // 横向きのペアを表す
@@ -49,18 +49,23 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         void AddRow(std::vector<std::vector<int>>& matrix, size_t index, const std::vector<int>& new_row);  // 二次元配列の特定の行の次に要素を追加する関数
         int AxisElementY(Logic::Data data, int axisElement);                                                // 総和形式でY座標を取得する関数
         int AxisElementX(Logic::Data data, int axisElement);                                                // 総和形式でX座標を取得する関数
-        int RotateSizeJudge(Data& data, int x, int y, int size);                                             // ペアを作る際に本当に作れるかの判定
+        int RotateSizeJudge(Data& data, int x, int y, int size);                                            // ペアを作る際に本当に作れるかの判定
         int CountPair(Data data);                                                                           // 現在作成されているペア数を返す関数
         int CheckPair(Logic::Data data, int element);                                                       // ペアが出来ているかどうかを判定し,出来ていないならfalse,出来ているならtureを返す
         int RotateAxis(Logic::Data data);                                                                   // 回転軸の総和を求める関数
         int RotateSize(Logic::Data data, int rotateAxisNum, int rotateOrien);                               // 総和からの数字で回転サイズを求める関数(mapのsizeが4の場合1~13の間でサイズを判定する)
         Data ReadProblem();                                                                                 // jsonファイルを読み込んで問題をdata型として出力する関数
+};
 
-        // class GPU
-        // {
-        //     public:
-        //     int 
-        // };
+class GPU
+{
+    private:
+        std::vector<int> flatMap; // GPUに送りやす用にするため,二次元配列を平坦化しそれを保存する変数
+        std::vector<int> FlattingMap(std::vector<std::vector<int>> map);
+    protected:
+        std::vector<int> GetFlatMap() { return flatMap; }
+    public:
+        GPU(Logic::Data data); // コンストラクタ
 };
 
 class Comms : public Logic // 通信部分のクラス Communicationsの略

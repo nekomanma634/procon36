@@ -41,6 +41,7 @@
 # コンソールは
 # x64 Native Tools Command Prompt for VS 2022
 # を使用する
+# 以下を実行する
 
 
 
