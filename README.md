@@ -13,7 +13,7 @@
 
 ## メモ
   ### ビルドファイルを作成する
-  ##### 注:コンソールはx64 Native Tools Command Prompt for VS 2022を使用してください
+  ##### 注:コンソールはx64 ``` Native Tools Command Prompt for VS 2022 ```を使用してください
   ```bash
   cmake -G Ninja -S . -B build
   ```  
