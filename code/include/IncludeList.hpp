@@ -57,15 +57,20 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
         Data ReadProblem();                                                                                 // jsonファイルを読み込んで問題をdata型として出力する関数
 };
 
-class GPU
+__global__ void CalculatingFitness(int *inPairNum, int *inGeneLen, float *outDeviceMem, int maxPair, int pairWeight, int element); // GPU処理で使うカーネル
+
+class GPU // GPUの処理を記述する関数
 {
     private:
-        std::vector<int> flatMap; // GPUに送りやす用にするため,二次元配列を平坦化しそれを保存する変数
-        std::vector<int> FlattingMap(std::vector<std::vector<int>> map);
-    protected:
-        std::vector<int> GetFlatMap() { return flatMap; }
+        int geneNum;                                                        // 個体群における各個体の遺伝子数(個体数でもある)を保存する変数
+        int maxPair;                                                        // ペアが最大何個作成できるかの変数
+        std::vector<int> pairNum;                                           // それぞれのペア数を記録する変数
+        std::vector<int> geneLen;                                           // 各個体における遺伝子の長さ
+        std::vector<int> flatSeedMap;                                       // GPUに送りやす用にするため,二次元配列を平坦化しそれを保存する変数
     public:
-        GPU(Logic::Data data); // コンストラクタ
+        std::vector<float> CalculateFitness();
+        
+        GPU(Logic::Data data, std::vector<int> GENELEN, std::vector<int> PAIRNUM, int GENENUM, int MAXPAIR);
 };
 
 class Comms : public Logic // 通信部分のクラス Communicationsの略
@@ -164,6 +169,7 @@ class GA : public Logic
         void InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seedInfo,  std::vector<GA::Individual>& population, int populationSize);                                                // 個体群を形成する関数
         void MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedInfo);                                                                                                               // 突然変異の部分の関数(確率によって解の一部を削除・追加する)
         void CalculateFitness(GA::Individual& individual);                                                                                                                                              // 評価関数
+        void GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual> population);
         int SelectParent(Logic::Data seedData, std::vector<GA::Individual> population);                                                                                                                 // トーナメント選択で親を決定する関数
         std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> SmithWaterman(GA::Individual parent1, GA::Individual parent2, int matchScore, int missMatchScore, int gapPenalty);      // 交叉で使用する,遺伝子の共通部分を捜索して,対応する要素を二つ返す関数
         std::pair<GA::Individual, GA::Individual> SVLC_CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                              // 交叉部分の関数(SVLC方式)

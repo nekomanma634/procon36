@@ -33,6 +33,25 @@ void GA::CalculateFitness(GA::Individual& individual)                  // 値が
     }
 }
 
+void GA::GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual> population)
+{
+    std::vector<int> geneLen;
+    std::vector<int> pairNum;
+    for(int i = 0; i < population.size(); i++)
+    {
+        geneLen.push_back(population[i].gene.size());
+        pairNum.push_back(CountPair(population[i].data));
+    }
+
+    GPU gpu(seeddata, geneLen, pairNum, population.size(), seeddata.map.size()*seeddata.map.size()/2);
+    std::vector<float> fitness = gpu.CalculateFitness();
+
+    for(int i = 0; i < population.size(); i++)
+    {
+        population[i].fitness = fitness[i];
+    }
+}
+
 int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> population)
 {
     std::vector<int> number;

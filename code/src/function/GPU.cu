@@ -1,22 +1,57 @@
 #include <IncludeList.hpp>
 
-GPU::GPU(Logic::Data data)
+GPU::GPU(Logic::Data data, std::vector<int> GENELEN, std::vector<int> PAIRNUM, int GENENUM, int MAXPAIR)
 {
-    flatMap = FlattingMap(data.map);
+    pairNum = PAIRNUM;
+    geneNum = GENENUM;
+    maxPair = MAXPAIR;
+    geneLen = GENELEN;
 }
 
-std::vector<int> GPU::FlattingMap(std::vector<std::vector<int>> map)
+std::vector<float> GPU::CalculateFitness()
 {
-    std::vector<int> resultMap;
-    resultMap.reserve(map.size() * map.size());
+    const int N = geneNum;                                                                                                          // 配列の要素数
+    size_t inSize = N * sizeof(int);                                                                                                // inputのサイズ(inputはpairNumを使用)
+    size_t outSize = N * sizeof(float);                                                                                             // outputのサイズ
+    std::vector<float> fitnessArray(N);                                                                                             // 結果を保存する配列
 
-    for(int i = 0; i < map.size(); i++)
+    int *device_pairNum;                                                                                                            // デバイス側のメモリの確保
+    int *device_geneLen;
+    float *device_fitnessArray;
+    cudaMalloc((void**)&device_pairNum, inSize);                                                                                    // デバイスのメモリサイズの確保
+    cudaMalloc((void**)&device_geneLen, inSize);
+    cudaMalloc((void**)&device_fitnessArray, outSize);
+
+    cudaMemcpy(device_pairNum, pairNum.data(), inSize, cudaMemcpyHostToDevice);                                                     // (ホスト -> デバイス) への入力データをコピー
+    cudaMemcpy(device_geneLen, geneLen.data(), inSize, cudaMemcpyHostToDevice);
+
+    int threadsPerBlock = 256;                                                                                                      // カーネル起動
+    int blocksPerGrid = (N + threadsPerBlock - 1) / threadsPerBlock;
+
+    CalculatingFitness<<<blocksPerGrid, threadsPerBlock>>>(device_pairNum, device_geneLen, device_fitnessArray, maxPair, 100, N);
+    
+    cudaMemcpy(fitnessArray.data(), device_fitnessArray, outSize, cudaMemcpyDeviceToHost);                                          // (デバイス -> ホスト) 出力結果をコピー
+
+    cudaFree(device_pairNum);                                                                                                       // deviceメモリの解放
+    cudaFree(device_fitnessArray);
+    cudaFree(device_geneLen);
+
+    return fitnessArray;
+}
+
+__global__ void CalculatingFitness(int *inPairNum, int *inGeneLen, float *outDeviceMem, int maxPair, int pairWeight, int element)
+{
+    int i = blockIdx.x * blockDim.x + threadIdx.x; // グローバルインデックスの割り当て
+
+    if(i < element)
     {
-        for(int j = 0; j < map.size(); j++)
+        if(inPairNum[i] == maxPair && maxPair > 0)
         {
-            resultMap.push_back(map[i][j]);
+            outDeviceMem[i] = maxPair * pairWeight * 10 - inGeneLen[i];
+        }
+        else
+        {
+            outDeviceMem[i] = inPairNum[i] * pairWeight - inGeneLen[i];
         }
     }
-
-    return resultMap;
 }

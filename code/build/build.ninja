@@ -140,6 +140,16 @@ build CMakeFiles\App.dir\src\main.cpp.obj: CXX_COMPILER__App_unscanned_Release D
   TARGET_COMPILE_PDB = CMakeFiles\App.dir\
   TARGET_PDB = App.pdb
 
+build CMakeFiles\App.dir\src\function\GPU.cu.obj: CUDA_COMPILER__App_unscanned_Release D$:\data\Main\procon_2025\code\src\function\GPU.cu || cmake_object_order_depends_target_App
+  CONFIG = Release
+  DEP_FILE = CMakeFiles\App.dir\src\function\GPU.cu.obj.d
+  FLAGS = -D_WINDOWS -Xcompiler=" /GR /EHsc" -Xcompiler="-O2 -Ob2" -DNDEBUG -std=c++20 "--generate-code=arch=compute_75,code=[compute_75,sm_75]" -Xcompiler=-MD
+  INCLUDES = -ID:\data\Main\procon_2025\code\include -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.0\include" -I"C:\Program Files\NVIDIA GPU Computing Toolkit\CUDA\v13.0\include\cccl"
+  OBJECT_DIR = CMakeFiles\App.dir
+  OBJECT_FILE_DIR = CMakeFiles\App.dir\src\function
+  TARGET_COMPILE_PDB = CMakeFiles\App.dir\
+  TARGET_PDB = App.pdb
+
 
 # =============================================================================
 # Link build statements for EXECUTABLE target App
@@ -148,11 +158,12 @@ build CMakeFiles\App.dir\src\main.cpp.obj: CXX_COMPILER__App_unscanned_Release D
 #############################################
 # Link the executable App.exe
 
-build App.exe: CXX_EXECUTABLE_LINKER__App_Release CMakeFiles\App.dir\src\main.cpp.obj | MyLib.lib || MyLib.lib
+build App.exe: CXX_EXECUTABLE_LINKER__App_Release CMakeFiles\App.dir\src\main.cpp.obj CMakeFiles\App.dir\src\function\GPU.cu.obj | MyLib.lib || MyLib.lib
   CONFIG = Release
   FLAGS = /DWIN32 /D_WINDOWS /GR /EHsc /O2 /Ob2 /DNDEBUG -MD
   LINK_FLAGS = /machine:x64 /INCREMENTAL:NO /subsystem:console
-  LINK_LIBRARIES = MyLib.lib  ws2_32.lib  Iphlpapi.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib
+  LINK_LIBRARIES = MyLib.lib  ws2_32.lib  Iphlpapi.lib  cudadevrt.lib  cudart.lib  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib
+  LINK_PATH = -LIBPATH:C:\PROGRA~1\NVIDIA~2\CUDA\v13.0\lib\x64
   OBJECT_DIR = CMakeFiles\App.dir
   POST_BUILD = cd .
   PRE_LINK = cd .

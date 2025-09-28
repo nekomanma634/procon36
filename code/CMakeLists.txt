@@ -77,7 +77,7 @@ target_link_libraries(MyLib PRIVATE Iphlpapi)
 
 
 # --- 実行ファイル (CPU + GPUコード) ---
-file(GLOB CUDA_SOURCES "src/function/gpu/*.cu")
+file(GLOB CUDA_SOURCES "src/function/*.cu")
 add_executable(App src/main.cpp ${CUDA_SOURCES})
 set(CMAKE_CUDA_ARCHITECTURES 75)
 
