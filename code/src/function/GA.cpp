@@ -62,22 +62,22 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
         number.push_back(i);
     }
 
-    unsigned seed = std::chrono::steady_clock::now().time_since_epoch().count(); // 乱数の設定と配列の要素をシャッフル
+    unsigned seed = std::chrono::steady_clock::now().time_since_epoch().count();    // 乱数の設定と配列の要素をシャッフル
     std::shuffle(number.begin(), number.end(), std::default_random_engine(seed));
 
-    int tournamentSize = std::min(5, static_cast<int>(population.size())); // トーナメントサイズを動的に確保
+    int tournamentSize = std::min(5, static_cast<int>(population.size()));          // トーナメントサイズを動的に確保
     
     for(int i = 0; i < tournamentSize; i++)
     {
-        population[number[i]].data = seedData;                                                              // dataの初期化
-        BeseResultData(population[number[i]].data, population[number[i]].gene);                             // 遺伝子に基づいたdataの変更
-        CalculateFitness(population[number[i]]);                                                            // 適応度を計算して個体のfitnessの値に代入
+        population[number[i]].data = seedData;                                      // dataの初期化
+        BeseResultData(population[number[i]].data, population[number[i]].gene);     // 遺伝子に基づいたdataの変更
+        CalculateFitness(population[number[i]]);                                    // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
-        population[number[i]].data = seedData;                                                              // dataの初期化
+        population[number[i]].data = seedData;                                      // dataの初期化
     }
 
     auto maxIt = std::max_element(fitnessNum.begin(), fitnessNum.end());
-    int maxIndex = std::distance(fitnessNum.begin(), maxIt);  // maxItを使用
+    int maxIndex = std::distance(fitnessNum.begin(), maxIt);                        // maxItを使用
 
     return number[maxIndex];
 }
@@ -379,6 +379,8 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         std::mutex mtx;                                                      // nextGenerationへの同時書き込みを防ぐためのミューテックス
 
         DeleteGeneElement(seedData, population);                             // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
+
+        // 適応度計算
 
         std::vector<std::thread> threads;                                    // スレッドによる並列処理
         for (unsigned int t = 0; t < numThreads; ++t)
