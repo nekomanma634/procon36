@@ -11,6 +11,58 @@
 - **CUDA**:         NVIDIAが開発・提供しているGPU向けの汎用並列コンピューティングプラットフォーム及びプログラミングモデルです
 
 ---
+  
+## プロジェクトの構造
+  
+
+今回作成したコードはcodeディレクトリにすべて入っています.
+code/srcにmainファイルとクラスごとに分けているcppファイルがあります.  
+code/include/IncludeList.hppを見ていただければ,コード全体の構造がわかるようになっています.  
+また各ディレクトリの役割は以下の通りです.
+- **code/.vscode**: vscodeの設定をするディレクトリです
+- **code/build**: ビルドファイルを保存するディレクトリです  
+- **code/include**: 使用しているライブラリ(httplib.h,nlohmann)とコードのhppファイルを入れています
+-  **code/problem**: post/getして入手した問題(json形式)を保存しておくディレクトリです
+-  **code/prototype**: 以前作成したファイルを保存しているファイルです
+-  **code/result**: アルゴリズムによって出力(json形式)されたファイルを保存しておくディレクトリデス
+-  **code/src**: コードで使用するcppファイルを保存しておくディレクトリです
+また,codeディレクトリの構造は以下の通りです.
+```bash
+code
+├─.vscode
+├─build
+│  └─CMakeFiles
+│      ├─4.0.2
+│      │  ├─CompilerIdCUDA
+│      │  │  └─tmp
+│      │  └─CompilerIdCXX
+│      ├─App.dir
+│      │  └─src
+│      │      └─function
+│      ├─MyLib.dir
+│      │  └─src
+│      │      └─function
+│      └─ShowIncludes
+├─include
+│  └─nlohmann
+│      ├─detail
+│      │  ├─conversions
+│      │  ├─input
+│      │  ├─iterators
+│      │  ├─meta
+│      │  │  └─call_std
+│      │  └─output
+│      └─thirdparty
+│          └─hedley
+├─problem
+├─prototype
+├─result
+└─src
+    └─function
+```
+
+  
+---
 
 ## メモ
   ### ビルドファイルを作成する
