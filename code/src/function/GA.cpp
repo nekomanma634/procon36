@@ -33,7 +33,7 @@ void GA::CalculateFitness(GA::Individual& individual)                  // 値が
     }
 }
 
-void GA::GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual> population)
+void GA::GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual>& population)
 {
     std::vector<int> geneLen;
     std::vector<int> pairNum;
@@ -71,7 +71,7 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
     {
         population[number[i]].data = seedData;                                      // dataの初期化
         BeseResultData(population[number[i]].data, population[number[i]].gene);     // 遺伝子に基づいたdataの変更
-        CalculateFitness(population[number[i]]);                                    // 適応度を計算して個体のfitnessの値に代入
+        // CalculateFitness(population[number[i]]);                                 // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
         population[number[i]].data = seedData;                                      // dataの初期化
     }
@@ -343,7 +343,7 @@ GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
 
     for(int i = 0; i < population.size(); i++)
     {
-        CalculateFitness(population[i]);
+        // CalculateFitness(population[i]);
         double fitnessIdx = population[i].fitness;
 
         if(fitnessIdx > bestIndi.second)
@@ -379,8 +379,6 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         std::mutex mtx;                                                      // nextGenerationへの同時書き込みを防ぐためのミューテックス
 
         DeleteGeneElement(seedData, population);                             // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
-
-        // 適応度計算
 
         std::vector<std::thread> threads;                                    // スレッドによる並列処理
         for (unsigned int t = 0; t < numThreads; ++t)
@@ -431,9 +429,11 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
             th.join();
         }
 
-        population = nextGeneration; // 個体群の更新
+        population = nextGeneration;                // 個体群の更新
 
-        if(i % 10 == 0) // 10世代ごとに内容を表示する
+        GPUCalculateFitness(seedData, population);  // 適応度の計算
+
+        if(i % 10 == 0)                             // 10世代ごとに内容を表示する
         {
             Individual bestIndi = FindBestIndividual(population);
             bestIndi.data = seedData;

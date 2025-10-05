@@ -8,6 +8,23 @@ GPU::GPU(Logic::Data data, std::vector<int> GENELEN, std::vector<int> PAIRNUM, i
     geneLen = GENELEN;
 }
 
+GPU::GPU(Logic::Data data, std::vector<std::vector<int>> PARENT1_GENE, std::vector<std::vector<int>> PARENT2_GENE, int MATCHSCORE, int MISSMATCHSCORE, int GAPPENALTY)
+{
+    matchScore = MATCHSCORE;
+    missMatchScore = MISSMATCHSCORE;
+    gapPenalty = GAPPENALTY;
+}
+
+std::vector<int> GPU::FlatingGene(std::vector<std::vector<int>> gene)
+{
+    std::vector<int> flatGene;
+
+    for(int i = 0; i < gene.size(); i++)
+    {
+        std::string str = std::to_string(gene[i][0]) + std::to_string(gene[i][1]) + std::to_string(gene[i][2]); // 文字列を結合
+    }
+}
+
 std::vector<float> GPU::CalculateFitness()
 {
     const int N = geneNum;                                                                                                          // 配列の要素数
@@ -28,7 +45,7 @@ std::vector<float> GPU::CalculateFitness()
     int threadsPerBlock = 256;                                                                                                      // カーネル起動
     int blocksPerGrid = (N + threadsPerBlock - 1) / threadsPerBlock;
 
-    CalculatingFitness<<<blocksPerGrid, threadsPerBlock>>>(device_pairNum, device_geneLen, device_fitnessArray, maxPair, 100, N);
+    CalculatingFitness<<<blocksPerGrid, threadsPerBlock>>>(device_pairNum, device_geneLen, device_fitnessArray, maxPair, 50, N);
     
     cudaMemcpy(fitnessArray.data(), device_fitnessArray, outSize, cudaMemcpyDeviceToHost);                                          // (デバイス -> ホスト) 出力結果をコピー
 
