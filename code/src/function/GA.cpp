@@ -43,8 +43,10 @@ void GA::GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual>& 
         pairNum.push_back(CountPair(population[i].data));
     }
 
-    GPU gpu(seeddata, geneLen, pairNum, population.size(), seeddata.map.size()*seeddata.map.size()/2);
-    std::vector<float> fitness = gpu.CalculateFitness();
+    // MODIFIED: 毎回GPUオブジェクトを生成するのではなく、メンバのメソッドを呼び出す
+    // GPU gpu(...) の行を削除し、下の行に置き換え
+    std::vector<float> fitness = gpu_worker_->CalculateFitness(
+        geneLen, pairNum, seeddata.map.size()*seeddata.map.size()/2, 50);
 
     for(int i = 0; i < population.size(); i++)
     {
@@ -157,6 +159,13 @@ std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GA::Smit
     return {resultElemntParent1, resultElemntParent2};
 }
 
+std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GA::GPUSmithWaterman(Individual parent1, Individual parent2)
+{
+    // GPU gpu(parent1.gene, parent2.gene, 1, -500, -500); 
+    // return gpu.GPUSmithWaterman();
+    return gpu_worker_->GPUSmithWaterman(parent1.gene, parent2.gene, 1, -500, -500);
+}
+
 std::pair<GA::Individual, GA::Individual> GA::CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2)
 {
     auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count(); // 乱数の初期設定
@@ -211,7 +220,8 @@ std::pair<GA::Individual, GA::Individual> GA::SVLC_CrossingGene(Logic::Data seed
     std::vector<std::vector<int>> similar2;     // parent1に対してparent2が対応している遺伝子を保存する変数
     std::vector<std::vector<int>> childope1;    // 子遺伝子の作成用の変数
     std::vector<std::vector<int>> childope2;
-    std::tie(similar1, similar2) = SmithWaterman(parent1, parent2, 1, -500, -500); // 試しに共通部分を一つだけ見つけて交差する
+    std::tie(similar1, similar2) = GPUSmithWaterman(parent1, parent2); // GPU処理に置き換え
+    // std::tie(similar1, similar2) = SmithWaterman(parent1, parent2, 1, -500, -500); // 試しに共通部分を一つだけ見つけて交差する
 
     int parent1ElemntIt = parent1.gene.size();
     int parent2ElemntIt = parent2.gene.size();
@@ -364,6 +374,10 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
     std::uniform_real_distribution<double> actionRand(0.0, 1.0);
 
     GAparameter parameter(50, 1, 300, 0.8, 0.2);
+
+    const int MAX_GENE_LENGTH = seedInfo.size() + 100; // このGAで起こりうる最大の遺伝子長（要調整）
+    gpu_worker_ = std::make_unique<GPU>(MAX_GENE_LENGTH, parameter.populationSize);
+
     std::vector<GA::Individual> population;
     InitPopulation(seedData, seedInfo, population, parameter.populationSize);
 
@@ -380,34 +394,42 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
 
         DeleteGeneElement(seedData, population);                             // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
 
-        std::vector<std::thread> threads;                                    // スレッドによる並列処理
+        std::vector<std::thread> threads;
         for (unsigned int t = 0; t < numThreads; ++t)
         {
             threads.emplace_back([&]()
             {
-                while (true) // 各スレッドは、仕事がなくなるまで子を生成し続ける
+                while (true)
                 {
-                    Individual parent1 = population[SelectParent(seedData, population)]; // 親を選択
+                    // MODIFIED: ここからロックを開始する
+                    std::lock_guard<std::mutex> lock(mtx);
+
+                    // nextGenerationがいっぱいなら、ロックを解放して終了
+                    if (nextGeneration.size() >= population.size())
+                    {
+                        break;
+                    }
+
+                    Individual parent1 = population[SelectParent(seedData, population)];
                     Individual parent2 = population[SelectParent(seedData, population)];
                     Individual child1 = parent1;
                     Individual child2 = parent2;
 
-                    if (actionRand(gen) < parameter.crossoverRate) // 交叉
+                    if (actionRand(gen) < parameter.crossoverRate)
                     {
+                        // gpu_worker_ の呼び出しがロック内で実行される
                         std::tie(child1, child2) = SVLC_CrossingGene(seedData, parent1, parent2);
-                        // std::tie(child1, child2) = CrossingGene(seedData, parent1, parent2);
                     }
 
-                    if (actionRand(gen) < parameter.mutationRate)       // 突然変異
+                    if (actionRand(gen) < parameter.mutationRate)
                     {
-                        MutationGene(child1, seedInfo);                 // ここでのスレッド化はオーバーヘッドが大きいため、直接呼び出しに変更
+                        MutationGene(child1, seedInfo);
                     }
-                    if (actionRand(gen) < parameter.mutationRate)       // 2つ目の子も独立して突然変異
+                    if (actionRand(gen) < parameter.mutationRate)
                     {
                         MutationGene(child2, seedInfo);
                     }
 
-                    std::lock_guard<std::mutex> lock(mtx);              // --- クリティカルセクション：共有データへのアクセスを保護 ---
                     if (nextGeneration.size() < population.size())
                     {
                         nextGeneration.push_back(child1);
@@ -416,19 +438,15 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
                     {
                         nextGeneration.push_back(child2);
                     }
-                    else
-                    {
-                        break; // 新世代の個体数が目標に達したらループを抜ける
-                    }
+                    // --- ここでロックが自動的に解放される ---
                 }
             });
         }
 
-        for (auto& th : threads) // すべてのスレッドが完了するのを待つ
+        for (auto& th : threads)
         {
             th.join();
         }
-
         population = nextGeneration;                // 個体群の更新
 
         GPUCalculateFitness(seedData, population);  // 適応度の計算
