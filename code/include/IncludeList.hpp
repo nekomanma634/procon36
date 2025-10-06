@@ -76,6 +76,9 @@ class GPU // GPUの処理を記述する関数
     public:
         std::vector<float> CalculateFitness();
         std::vector<int> FlatingGene(std::vector<std::vector<int>> gene);
+        std::vector<std::vector<int>> RemoveFlat(std::vector<int> flatGene);
+        std::pair<std::vector<int>, std::vector<int>> SmithWatermanTraceback(const std::vector<int>& score_matrix, int matrix_width, const int* gene1, const int* gene2, int start_x, int start_y);
+        std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GPUSmithWaterman();
 
         GPU(Logic::Data data, std::vector<int> GENELEN, std::vector<int> PAIRNUM, int GENENUM, int MAXPAIR);                                                               // calculateFitnessを使用する場合のコンストラクタ
         GPU(Logic::Data data, std::vector<std::vector<int>> PARENT1_GENE, std::vector<std::vector<int>> PARENT2_GENE, int MATCHSCORE, int MISSMATCHSCORE, int GAPPENALTY); // SmithWatermanを使用する場合のコンストラクタ
