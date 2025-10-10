@@ -2,15 +2,30 @@
 
 void GA::InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seedInfo, std::vector<GA::Individual>& population, int populationSize)
 {
+    std::random_device rd;
+    std::mt19937 gen(rd());
+    std::uniform_int_distribution<> distrib_int(0, 1);
+
+    std::vector<std::vector<int>> temp;
+
     population.push_back(GA::Individual(seedData, seedInfo)); // 最初の一つだけseedの情報をそのまま入れておく
     for(int i = 1; i < populationSize; i++)
     {
         GA::Individual pushbackIndi(seedData, seedInfo);
 
-        for(int j = 0; j < seedInfo.size()/2; j++)
+        for(int j = 0; j < seedInfo.size()/2+seedInfo.size()/4; j++)
         {
             MutationGene(pushbackIndi, seedInfo);   // 突然変異を数回行い近似解を作成する
         }
+
+        // if(distrib_int(gen) == 1)
+        // {
+        //     for(int j = 0; j < population[i].gene.size(); j++)
+        //     {
+        //         temp.push_back(population[i].gene[j]);
+        //     }
+        //     population[i].gene = temp;
+        // }
 
         population.push_back(pushbackIndi);         // infoの方はseedinfoから少し変更を加えたものも入れるようにする
     }
@@ -363,7 +378,7 @@ std::vector<std::vector<int>> GA::RunGA(Logic::Data seedData, std::vector<std::v
     std::mt19937 gen(seed);
     std::uniform_real_distribution<double> actionRand(0.0, 1.0);
 
-    GAparameter parameter(25, 1, 500, 0.8, 0.2);
+    GAparameter parameter(25, 1, 500, 0.8, 0.1);
     std::vector<GA::Individual> population;
     InitPopulation(seedData, seedInfo, population, parameter.populationSize);
 
@@ -396,8 +411,8 @@ std::vector<std::vector<int>> GA::RunGA(Logic::Data seedData, std::vector<std::v
 
                     if (actionRand(gen) < parameter.crossoverRate) // 交叉
                     {
-                        std::tie(child1, child2) = SVLC_CrossingGene(seedData, parent1, parent2);
-                        // std::tie(child1, child2) = CrossingGene(seedData, parent1, parent2);
+                        // std::tie(child1, child2) = SVLC_CrossingGene(seedData, parent1, parent2);
+                        std::tie(child1, child2) = CrossingGene(seedData, parent1, parent2);
                     }
 
                     if (actionRand(gen) < parameter.mutationRate)       // 突然変異

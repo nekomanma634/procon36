@@ -16,8 +16,12 @@ void Frame::Run()
     int maxPairNum = maindata.size * maindata.size / 2;
 
     std::vector<std::vector<int>> sortResult = mysort.RunMySort(maindata);      // ソートアルゴリズムの起動
+    comms.CreateResultJson(sortResult);
     bestResult = sortResult;
     tempGene = sortResult;
+
+    // BeamSearch BS(1, maindata);
+    // bestResult = BS.RunBS();
 
     comms.PostResult(commsdata, bestResult);
 
@@ -31,7 +35,8 @@ void Frame::Run()
         if(sortResult.size() > gaResult.size() && maxPairNum == logic.CountPair(tempData))
         {
             bestResult = gaResult;
-            comms.PostResult(commsdata, bestResult);
+            comms.CreateResultJson(gaResult); // test
+            // comms.PostResult(commsdata, bestResult);
         }
         else
         {

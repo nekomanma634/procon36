@@ -12,6 +12,7 @@
 #include <fstream>
 #include <sstream>
 #include <mutex>
+#include <functional>
 #include <httplib.h>
 #include <nlohmann/json.hpp>
 #include <windows.h>
@@ -180,9 +181,27 @@ class GA : public Logic
         std::vector<std::vector<int>> RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
 };
 
+class BeamSearch : public Logic
+{
+    private:
+        int beamWidth;                               // ビーム幅 基本的に1
+        Logic::Data BS_Data;
+        std::vector<std::vector<int>> ops;           // 最終結果
+    public:
+        int CalculateFitness(std::vector<std::vector<int>> opsss); // 適応度を計算する(引数で計算す個数を指定して,戻り値はその個数個の配列で返される)
+        std::vector<int> Selectops();
+        std::vector<std::vector<int>> RunBS();
+
+        BeamSearch(int BEAM_WIDTH, Logic::Data MAINDATA): BS_Data(MAINDATA) // コンストラクタ
+        {
+            beamWidth = BEAM_WIDTH;
+        }
+};
+
 class Frame
 {
     private:
+        // BeamSearch bs;
         Logic logic;
         Comms comms;
         MySort mysort;
