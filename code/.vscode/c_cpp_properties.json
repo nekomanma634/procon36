@@ -4,8 +4,8 @@
             "name": "windows-gcc-x64",
             "includePath": [
                 "${workspaceFolder}/**",
-                "${workspaceFolder}/include/HPP",
-                "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/include"
+                "${workspaceFolder}/include/",
+                "C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/include",
             ],
             "compilerPath": "C:/new_mingw/mingw64/bin/gcc.exe",
             "cStandard": "${default}",

@@ -59,86 +59,18 @@ class Logic // 今回の問題で使用するアルゴリズムで共通して�
 
 __global__ void CalculatingFitness(int *inPairNum, int *inGeneLen, float *outDeviceMem, int maxPair, int pairWeight, int element); // GPU処理で使うカーネル
 
-// class GPU // GPUの処理を記述する関数
-// {
-//     private:
-//         int geneNum;                                                        // 個体群における各個体の遺伝子数(個体数でもある)を保存する変数
-//         int maxPair;                                                        // ペアが最大何個作成できるかの変数
-//         std::vector<int> pairNum;                                           // それぞれのペア数を記録する変数
-//         std::vector<int> geneLen;                                           // 各個体における遺伝子の長さ
-//         std::vector<int> flatSeedMap;                                       // GPUに送りやす用にするため,二次元配列を平坦化しそれを保存する変数
-
-//         int matchScore;                                                     // SWアルゴリズムで使う変数
-//         int missMatchScore;
-//         int gapPenalty;
-//         std::vector<int> flatGene1;                                         // 一次元にした遺伝子を保存する変数
-//         std::vector<int> flatGene2;
-//     public:
-//         std::vector<float> CalculateFitness();
-//         std::vector<int> FlatingGene(std::vector<std::vector<int>> gene);
-//         std::vector<std::vector<int>> RemoveFlat(std::vector<int> flatGene);
-//         std::pair<std::vector<int>, std::vector<int>> SmithWatermanTraceback(const std::vector<int>& score_matrix, int matrix_width, const int* gene1, const int* gene2, int start_x, int start_y);
-//         std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GPUSmithWaterman();
-
-//         GPU(Logic::Data data, std::vector<int> GENELEN, std::vector<int> PAIRNUM, int GENENUM, int MAXPAIR);                                                               // calculateFitnessを使用する場合のコンストラクタ
-//         GPU(std::vector<std::vector<int>> PARENT1_GENE, std::vector<std::vector<int>> PARENT2_GENE, int MATCHSCORE, int MISSMATCHSCORE, int GAPPENALTY); // SmithWatermanを使用する場合のコンストラクタ
-// };
-
-class GPU // GPUの処理を記述するクラス
+class GPU // GPUの処理を記述する関数
 {
-public: // 外部から呼び出すインターフェース
-    // MODIFIED: コンストラクタは最大サイズを受け取り、メモリを一度だけ確保する
-    GPU(int maxGeneLen, int maxPopulationSize);
-
-    // ADDED: デストラクタで確保したメモリを一度だけ解放する
-    ~GPU();
-
-    // MODIFIED: 計算メソッドは引数でデータを受け取るように変更
-    std::vector<float> CalculateFitness(const std::vector<int>& geneLen,
-                                        const std::vector<int>& pairNum,
-                                        int maxPair,
-                                        int pairWeight);
-
-    std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>>
-    GPUSmithWaterman(const std::vector<std::vector<int>>& parent1_gene,
-                     const std::vector<std::vector<int>>& parent2_gene,
-                     int matchScore,
-                     int missMatchScore,
-                     int gapPenalty);
-
-private: // クラス内部でのみ使用する実装詳細
-    // MOVED & MADE PRIVATE: これらは内部ヘルパー関数
-    std::vector<int> FlatingGene(const std::vector<std::vector<int>>& gene);
-    std::vector<std::vector<int>> RemoveFlat(const std::vector<int>& flatGene);
-    std::pair<std::vector<int>, std::vector<int>> SmithWatermanTraceback(
-        const std::vector<int>& score_matrix, int matrix_width,
-        const std::vector<int>& flatGene1, const std::vector<int>& flatGene2,
-        int start_x, int start_y, int matchScore, int missMatchScore, int gapPenalty);
-
-    // REMOVED: 個別の計算データを保持するメンバ変数を削除
-    // int geneNum;
-    // int maxPair;
-    // std::vector<int> pairNum;
-    // ... (flatGene1, flatGene2 などもすべて削除)
-
-    // ADDED: 使い回すためのデバイスメモリへのポインタをメンバ変数として保持
-    // Smith-Waterman用
-    int* d_gene1;
-    int* d_gene2;
-    int* d_score_matrix;
-    int* d_max_score;
-    int* d_max_pos_x;
-    int* d_max_pos_y;
-    int* d_lock;
-
-    // Fitness計算用
-    int* device_pairNum;
-    int* device_geneLen;
-    float* device_fitnessArray;
-
-    // ADDED: 確保したメモリの最大サイズを保持するための変数
-    int max_gene_len_;
-    int max_population_size_;
+    private:
+        int geneNum;                                                        // 個体群における各個体の遺伝子数(個体数でもある)を保存する変数
+        int maxPair;                                                        // ペアが最大何個作成できるかの変数
+        std::vector<int> pairNum;                                           // それぞれのペア数を記録する変数
+        std::vector<int> geneLen;                                           // 各個体における遺伝子の長さ
+        std::vector<int> flatSeedMap;                                       // GPUに送りやす用にするため,二次元配列を平坦化しそれを保存する変数
+    public:
+        std::vector<float> CalculateFitness();
+        
+        GPU(Logic::Data data, std::vector<int> GENELEN, std::vector<int> PAIRNUM, int GENENUM, int MAXPAIR);
 };
 
 class Comms : public Logic // 通信部分のクラス Communicationsの略
@@ -207,8 +139,6 @@ class TSandHC : public Logic // タブー探索&山登り方
 class GA : public Logic
 {
     private:
-        std::unique_ptr<GPU> gpu_worker_;
-
         struct Individual                       // 個体のデータ型
         {
             Logic::Data data;                   // 個体ごとに用意するmap
@@ -242,13 +172,12 @@ class GA : public Logic
         void GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual>& population);
         int SelectParent(Logic::Data seedData, std::vector<GA::Individual> population);                                                                                                                 // トーナメント選択で親を決定する関数
         std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> SmithWaterman(GA::Individual parent1, GA::Individual parent2, int matchScore, int missMatchScore, int gapPenalty);      // 交叉で使用する,遺伝子の共通部分を捜索して,対応する要素を二つ返す関数
-        std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GPUSmithWaterman(Individual parent1, Individual parent2);
         std::pair<GA::Individual, GA::Individual> SVLC_CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                              // 交叉部分の関数(SVLC方式)
         std::pair<GA::Individual, GA::Individual> CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2);                                                                   // 単純な一点交叉を行う関数
         GA::Individual FindBestIndividual(std::vector<GA::Individual> population);                                                                                                                      // 一番fitnessの値が良い個体を返す関数
         std::vector<GA::Individual> DeleteGeneElement(Logic::Data seedData, std::vector<GA::Individual>& population);                                                                                   // 最大ペア数になった遺伝子が一つでもあったら,個体群の遺伝子サイズすべて小さくする
     public:
-        void RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
+        std::vector<std::vector<int>> RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo);
 };
 
 class Frame

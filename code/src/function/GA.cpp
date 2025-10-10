@@ -43,10 +43,8 @@ void GA::GPUCalculateFitness(Logic::Data seeddata, std::vector<GA::Individual>& 
         pairNum.push_back(CountPair(population[i].data));
     }
 
-    // MODIFIED: 毎回GPUオブジェクトを生成するのではなく、メンバのメソッドを呼び出す
-    // GPU gpu(...) の行を削除し、下の行に置き換え
-    std::vector<float> fitness = gpu_worker_->CalculateFitness(
-        geneLen, pairNum, seeddata.map.size()*seeddata.map.size()/2, 50);
+    GPU gpu(seeddata, geneLen, pairNum, population.size(), seeddata.map.size()*seeddata.map.size()/2);
+    std::vector<float> fitness = gpu.CalculateFitness();
 
     for(int i = 0; i < population.size(); i++)
     {
@@ -73,7 +71,7 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
     {
         population[number[i]].data = seedData;                                      // dataの初期化
         BeseResultData(population[number[i]].data, population[number[i]].gene);     // 遺伝子に基づいたdataの変更
-        // CalculateFitness(population[number[i]]);                                 // 適応度を計算して個体のfitnessの値に代入
+        CalculateFitness(population[number[i]]);                                    // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
         population[number[i]].data = seedData;                                      // dataの初期化
     }
@@ -159,13 +157,6 @@ std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GA::Smit
     return {resultElemntParent1, resultElemntParent2};
 }
 
-std::pair<std::vector<std::vector<int>>, std::vector<std::vector<int>>> GA::GPUSmithWaterman(Individual parent1, Individual parent2)
-{
-    // GPU gpu(parent1.gene, parent2.gene, 1, -500, -500); 
-    // return gpu.GPUSmithWaterman();
-    return gpu_worker_->GPUSmithWaterman(parent1.gene, parent2.gene, 1, -500, -500);
-}
-
 std::pair<GA::Individual, GA::Individual> GA::CrossingGene(Logic::Data seedData, GA::Individual parent1, GA::Individual parent2)
 {
     auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count(); // 乱数の初期設定
@@ -220,8 +211,7 @@ std::pair<GA::Individual, GA::Individual> GA::SVLC_CrossingGene(Logic::Data seed
     std::vector<std::vector<int>> similar2;     // parent1に対してparent2が対応している遺伝子を保存する変数
     std::vector<std::vector<int>> childope1;    // 子遺伝子の作成用の変数
     std::vector<std::vector<int>> childope2;
-    std::tie(similar1, similar2) = GPUSmithWaterman(parent1, parent2); // GPU処理に置き換え
-    // std::tie(similar1, similar2) = SmithWaterman(parent1, parent2, 1, -500, -500); // 試しに共通部分を一つだけ見つけて交差する
+    std::tie(similar1, similar2) = SmithWaterman(parent1, parent2, 1, -500, -500); // 試しに共通部分を一つだけ見つけて交差する
 
     int parent1ElemntIt = parent1.gene.size();
     int parent2ElemntIt = parent2.gene.size();
@@ -310,24 +300,24 @@ std::vector<GA::Individual> GA::DeleteGeneElement(Logic::Data seedData, std::vec
     return savePopulation;
 }
 
-void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedInfo) // 突然変異率は動的にする
+void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedInfo)    // 突然変異率は動的にする
 {
-    auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count(); // 乱数の初期設定
+    auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count();   // 乱数の初期設定
     std::mt19937 gen(seed);
 
-    std::uniform_int_distribution<int> selectRand(0, 1); // 要素を消すか,要素を置換するかを選択する乱数
+    std::uniform_int_distribution<int> selectRand(0, 1);                                // 要素を消すか,要素を置換するかを選択する乱数
     int select = selectRand(gen);
 
-    std::uniform_int_distribution<int> geneSizeRand(0, child.gene.size()-1); // 遺伝子の要素番号をランダムに選択する
-    int deleteRand = geneSizeRand(gen);                                      // 削除する遺伝子の要素番号をランダムに選択する
+    std::uniform_int_distribution<int> geneSizeRand(0, child.gene.size()-1);            // 遺伝子の要素番号をランダムに選択する
+    int deleteRand = geneSizeRand(gen);                                                 // 削除する遺伝子の要素番号をランダムに選択する
 
-    int axis = RotateAxis(child.data);                          // 回転軸の総和を保存する変数
-    std::uniform_int_distribution<int> dataAxisRand(1, axis);   // 回転軸の総和からランダムに回転軸を生成
+    int axis = RotateAxis(child.data);                                                  // 回転軸の総和を保存する変数
+    std::uniform_int_distribution<int> dataAxisRand(1, axis);                           // 回転軸の総和からランダムに回転軸を生成
 
-    int axisOrien = dataAxisRand(gen);                          // 回転軸の総和からランダムに回転軸を生成したものを保存する変数
-    int rotateSize = RotateSize(child.data, axis, axisOrien);   // 回転するサイズを保存する変数
+    int axisOrien = dataAxisRand(gen);                                                  // 回転軸の総和からランダムに回転軸を生成したものを保存する変数
+    int rotateSize = RotateSize(child.data, axis, axisOrien);                           // 回転するサイズを保存する変数
 
-    if(rotateSize < 2 || rotateSize >= child.data.size)         // 変なサイズになってたら基本サイズの2で修正
+    if(rotateSize < 2 || rotateSize >= child.data.size)                                 // 変なサイズになってたら基本サイズの2で修正
     {
         rotateSize = 2;
     }
@@ -337,7 +327,7 @@ void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedI
 
     if(RotateSizeJudge(child.data, x, y, rotateSize) == 0 && select == 0)   // **要素の置換** 本当に回転できるなら要素を追加する 1~遺伝子の長さまででランダムに変化させるようにする
     {
-        int changeSizeIndex = geneSizeRand(gen);                            // 要素を一つ消して別の内容の要素を一つ追加する
+        int changeSizeIndex = geneSizeRand(gen);
         std::vector<int> newRow = {x, y, rotateSize};
         child.gene[changeSizeIndex] = newRow;                               // 直接代入して値を変化させる
     }
@@ -367,17 +357,13 @@ GA::Individual GA::FindBestIndividual(std::vector<GA::Individual> population)
     return result;
 }
 
-void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 遺伝子の長さを短くしすぎて局所解に陥った場合は、逆算的に要素を足していき解決するようにする
+std::vector<std::vector<int>> GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 遺伝子の長さを短くしすぎて局所解に陥った場合は、逆算的に要素を足していき解決するようにする
 {
     auto seed = std::chrono::high_resolution_clock::now().time_since_epoch().count();
     std::mt19937 gen(seed);
     std::uniform_real_distribution<double> actionRand(0.0, 1.0);
 
-    GAparameter parameter(50, 1, 300, 0.8, 0.2);
-
-    const int MAX_GENE_LENGTH = seedInfo.size() + 100; // このGAで起こりうる最大の遺伝子長（要調整）
-    gpu_worker_ = std::make_unique<GPU>(MAX_GENE_LENGTH, parameter.populationSize);
-
+    GAparameter parameter(25, 1, 500, 0.8, 0.2);
     std::vector<GA::Individual> population;
     InitPopulation(seedData, seedInfo, population, parameter.populationSize);
 
@@ -392,44 +378,38 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         std::vector<GA::Individual> nextGeneration;
         std::mutex mtx;                                                      // nextGenerationへの同時書き込みを防ぐためのミューテックス
 
-        DeleteGeneElement(seedData, population);                             // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
+        // DeleteGeneElement(seedData, population);                             // 個体の遺伝子サイズを条件に沿って消し飛ばす関数
 
-        std::vector<std::thread> threads;
+        // 適応度計算
+
+        std::vector<std::thread> threads;                                    // スレッドによる並列処理
         for (unsigned int t = 0; t < numThreads; ++t)
         {
             threads.emplace_back([&]()
             {
-                while (true)
+                while (true) // 各スレッドは、仕事がなくなるまで子を生成し続ける
                 {
-                    // MODIFIED: ここからロックを開始する
-                    std::lock_guard<std::mutex> lock(mtx);
-
-                    // nextGenerationがいっぱいなら、ロックを解放して終了
-                    if (nextGeneration.size() >= population.size())
-                    {
-                        break;
-                    }
-
-                    Individual parent1 = population[SelectParent(seedData, population)];
+                    Individual parent1 = population[SelectParent(seedData, population)]; // 親を選択
                     Individual parent2 = population[SelectParent(seedData, population)];
                     Individual child1 = parent1;
                     Individual child2 = parent2;
 
-                    if (actionRand(gen) < parameter.crossoverRate)
+                    if (actionRand(gen) < parameter.crossoverRate) // 交叉
                     {
-                        // gpu_worker_ の呼び出しがロック内で実行される
                         std::tie(child1, child2) = SVLC_CrossingGene(seedData, parent1, parent2);
+                        // std::tie(child1, child2) = CrossingGene(seedData, parent1, parent2);
                     }
 
-                    if (actionRand(gen) < parameter.mutationRate)
+                    if (actionRand(gen) < parameter.mutationRate)       // 突然変異
                     {
-                        MutationGene(child1, seedInfo);
+                        MutationGene(child1, seedInfo);                 // ここでのスレッド化はオーバーヘッドが大きいため、直接呼び出しに変更
                     }
-                    if (actionRand(gen) < parameter.mutationRate)
+                    if (actionRand(gen) < parameter.mutationRate)       // 2つ目の子も独立して突然変異
                     {
                         MutationGene(child2, seedInfo);
                     }
 
+                    std::lock_guard<std::mutex> lock(mtx);              // --- クリティカルセクション：共有データへのアクセスを保護 ---
                     if (nextGeneration.size() < population.size())
                     {
                         nextGeneration.push_back(child1);
@@ -438,20 +418,24 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
                     {
                         nextGeneration.push_back(child2);
                     }
-                    // --- ここでロックが自動的に解放される ---
+                    else
+                    {
+                        break; // 新世代の個体数が目標に達したらループを抜ける
+                    }
                 }
             });
         }
 
-        for (auto& th : threads)
+        for (auto& th : threads) // すべてのスレッドが完了するのを待つ
         {
             th.join();
         }
-        population = nextGeneration;                // 個体群の更新
 
-        GPUCalculateFitness(seedData, population);  // 適応度の計算
+        population = nextGeneration; // 個体群の更新
 
-        if(i % 10 == 0)                             // 10世代ごとに内容を表示する
+        GPUCalculateFitness(seedData, population);
+
+        if(i % 10 == 0) // 10世代ごとに内容を表示する
         {
             Individual bestIndi = FindBestIndividual(population);
             bestIndi.data = seedData;
@@ -473,4 +457,6 @@ void GA::RunGA(Logic::Data seedData, std::vector<std::vector<int>> seedInfo) // 
         }
     }
     // PrintResult(FindBestIndividual(savePopulation).gene);
+
+    return FindBestIndividual(population).gene; // GArunが終了したら一番結果が良い遺伝子を返す
 }
