@@ -738,9 +738,9 @@ events:
     message: |
       Detecting CXX compiler /showIncludes prefix:
         main.c
-        メモ: インクルード ファイル:  C:\\Users\\p240124\\data\\procon2025\\code\\build\\CMakeFiles\\ShowIncludes\\foo.h
+        繝｡繝｢: 繧､繝ｳ繧ｯ繝ｫ繝ｼ繝・繝輔ぃ繧､繝ｫ:  C:\\Users\\p240124\\data\\procon2025\\code\\build\\CMakeFiles\\ShowIncludes\\foo.h
         
-      Found prefix "メモ: インクルード ファイル:  "
+      Found prefix "繝｡繝｢: 繧､繝ｳ繧ｯ繝ｫ繝ｼ繝・繝輔ぃ繧､繝ｫ:  "
   -
     kind: "find-v1"
     backtrace:
@@ -2555,8 +2555,8 @@ events:
     checks:
       - "Detecting CXX compiler ABI info"
     directories:
-      source: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-k6z700"
-      binary: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-k6z700"
+      source: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-1wds6j"
+      binary: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-1wds6j"
     cmakeVariables:
       CMAKE_CUDA_ARCHITECTURES: "75"
       CMAKE_CXX_FLAGS: "/DWIN32 /D_WINDOWS /GR /EHsc"
@@ -2567,11 +2567,12 @@ events:
       variable: "CMAKE_CXX_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-k6z700'
+        Change Dir: 'C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-1wds6j'
         
-        Run Build Command(s): C:/Users/p240124/AppData/Local/Microsoft/WinGet/Links/ninja.exe -v cmTC_a9e4c
-        [1/2] C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /GR /EHsc  /Zi /Ob0 /Od /RTC1 -MDd /showIncludes /FoCMakeFiles\\cmTC_a9e4c.dir\\CMakeCXXCompilerABI.cpp.obj /FdCMakeFiles\\cmTC_a9e4c.dir\\ /FS -c "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\CMake\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1942 --intdir=CMakeFiles\\cmTC_a9e4c.dir --rc="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\rc.exe" --mt="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\mt.exe" --manifests  -- C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_a9e4c.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_a9e4c.exe /implib:cmTC_a9e4c.lib /pdb:cmTC_a9e4c.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
+        Run Build Command(s): C:/Users/p240124/AppData/Local/Microsoft/WinGet/Links/ninja.exe -v cmTC_f7ac0
+        [1/2] C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\cl.exe  /nologo /TP   /DWIN32 /D_WINDOWS /GR /EHsc  /Zi /Ob0 /Od /RTC1 -MDd /showIncludes /FoCMakeFiles\\cmTC_f7ac0.dir\\CMakeCXXCompilerABI.cpp.obj /FdCMakeFiles\\cmTC_f7ac0.dir\\ /FS -c "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCXXCompilerABI.cpp"
+        繝｡繝｢: 繧､繝ｳ繧ｯ繝ｫ繝ｼ繝・繝輔ぃ繧､繝ｫ:  C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerABI.h
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\CMake\\bin\\cmake.exe" -E vs_link_exe --msvc-ver=1942 --intdir=CMakeFiles\\cmTC_f7ac0.dir --rc="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\rc.exe" --mt="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\mt.exe" --manifests  -- C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_f7ac0.dir\\CMakeCXXCompilerABI.cpp.obj  /out:cmTC_f7ac0.exe /implib:cmTC_f7ac0.lib /pdb:cmTC_f7ac0.pdb /version:0.0 /machine:x64  /debug /INCREMENTAL /subsystem:console  kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib && cd ."
         
       exitCode: 0
   -
@@ -2611,8 +2612,8 @@ events:
     checks:
       - "Detecting CUDA compiler ABI info"
     directories:
-      source: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-qsqt3i"
-      binary: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-qsqt3i"
+      source: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-8wdevg"
+      binary: "C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-8wdevg"
     cmakeVariables:
       CMAKE_CUDA_ARCHITECTURES: "75"
       CMAKE_CUDA_FLAGS: "-D_WINDOWS -Xcompiler=\" /GR /EHsc\""
@@ -2623,11 +2624,11 @@ events:
       variable: "CMAKE_CUDA_ABI_COMPILED"
       cached: true
       stdout: |
-        Change Dir: 'C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-qsqt3i'
+        Change Dir: 'C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-8wdevg'
         
-        Run Build Command(s): C:/Users/p240124/AppData/Local/Microsoft/WinGet/Links/ninja.exe -v cmTC_5b39a
-        [1/2] "C:\\PROGRA~1\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\nvcc.exe" -forward-unknown-to-host-compiler   -D_WINDOWS -Xcompiler=" /GR /EHsc"  -Xcompiler=" -Zi -Ob0 -Od /RTC1" "--generate-code=arch=compute_75,code=[compute_75,sm_75]" -Xcompiler=-MDd   -Xcompiler=-v -MD -MT CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj -MF CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj.d -x cu -c "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" -o CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj -Xcompiler=-FdCMakeFiles\\cmTC_5b39a.dir\\,-FS
-        cl : コマンド ライン warning D9002 : 不明なオプション '-v' を無視します。
+        Run Build Command(s): C:/Users/p240124/AppData/Local/Microsoft/WinGet/Links/ninja.exe -v cmTC_26e64
+        [1/2] "C:\\PROGRA~1\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\nvcc.exe" -forward-unknown-to-host-compiler   -D_WINDOWS -Xcompiler=" /GR /EHsc"  -Xcompiler=" -Zi -Ob0 -Od /RTC1" "--generate-code=arch=compute_75,code=[compute_75,sm_75]" -Xcompiler=-MDd   -Xcompiler=-v -MD -MT CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj -MF CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj.d -x cu -c "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" -o CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj -Xcompiler=-FdCMakeFiles\\cmTC_26e64.dir\\,-FS
+        cl : 繧ｳ繝槭Φ繝・繝ｩ繧､繝ｳ warning D9002 : 荳肴・縺ｪ繧ｪ繝励す繝ｧ繝ｳ '-v' 繧堤┌隕悶＠縺ｾ縺吶\xc2\x80・
         CMakeCUDACompilerABI.cu
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
@@ -2653,7 +2654,7 @@ events:
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
-        cl : コマンド ライン warning D9002 : 不明なオプション '-v' を無視します。
+        cl : 繧ｳ繝槭Φ繝・繝ｩ繧､繝ｳ warning D9002 : 荳肴・縺ｪ繧ｪ繝励す繝ｧ繝ｳ '-v' 繧堤┌隕悶＠縺ｾ縺吶\xc2\x80・
         CMakeCUDACompilerABI.cu
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
@@ -2671,10 +2672,10 @@ events:
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
         C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。
         CMakeCUDACompilerABI.cu
-        cl : コマンド ライン warning D9002 : 不明なオプション '-v' を無視します。
-        tmpxft_00006860_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp
-        C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': 'int' から 'bool' へ切り詰めます。
-        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\CMake\\bin\\cmake.exe" -E vs_link_exe --intdir=CMakeFiles\\cmTC_5b39a.dir --rc="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\rc.exe" --mt="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\mt.exe" --manifests  -- C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj  /out:cmTC_5b39a.exe /implib:cmTC_5b39a.lib /pdb:cmTC_5b39a.pdb /version:0.0 /machine:x64 -v /debug /INCREMENTAL  cudadevrt.lib  cudart_static.lib -LIBPATH:"C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/lib/x64" && cd ."
+        cl : 繧ｳ繝槭Φ繝・繝ｩ繧､繝ｳ warning D9002 : 荳肴・縺ｪ繧ｪ繝励す繝ｧ繝ｳ '-v' 繧堤┌隕悶＠縺ｾ縺吶\xc2\x80・
+        tmpxft_00009a20_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp
+        C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': 'int' 縺九ｉ 'bool' 縺ｸ蛻・ｊ隧ｰ繧√∪縺吶\xc2\x80・
+        [2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\CMake\\bin\\cmake.exe" -E vs_link_exe --intdir=CMakeFiles\\cmTC_26e64.dir --rc="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\rc.exe" --mt="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\mt.exe" --manifests  -- C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj  /out:cmTC_26e64.exe /implib:cmTC_26e64.lib /pdb:cmTC_26e64.pdb /version:0.0 /machine:x64 -v /debug /INCREMENTAL  cudadevrt.lib  cudart_static.lib -LIBPATH:"C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/lib/x64" && cd ."
         
       exitCode: 0
   -
@@ -2698,11 +2699,11 @@ events:
       Parsed CUDA implicit link information:
         link line regex: [^( *|.*[/\\])(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
         linker tool regex: [^[ 	]*(->|")?[ 	]*(([^"]*[/\\])?(ld[0-9]*(|\\.[a-rt-z][a-z]*|\\.s[a-np-z][a-z]*|\\.so[a-z]+)|link\\.exe|lld-link(\\.exe)?))("|,| |$)]
-        ignore line: [Change Dir: 'C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-qsqt3i']
+        ignore line: [Change Dir: 'C:/Users/p240124/data/procon2025/code/build/CMakeFiles/CMakeScratch/TryCompile-8wdevg']
         ignore line: []
-        ignore line: [Run Build Command(s): C:/Users/p240124/AppData/Local/Microsoft/WinGet/Links/ninja.exe -v cmTC_5b39a]
-        ignore line: [[1/2] "C:\\PROGRA~1\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\nvcc.exe" -forward-unknown-to-host-compiler   -D_WINDOWS -Xcompiler=" /GR /EHsc"  -Xcompiler=" -Zi -Ob0 -Od /RTC1" "--generate-code=arch=compute_75 code=[compute_75 sm_75]" -Xcompiler=-MDd   -Xcompiler=-v -MD -MT CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj -MF CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj.d -x cu -c "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" -o CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj -Xcompiler=-FdCMakeFiles\\cmTC_5b39a.dir\\ -FS]
-        ignore line: [cl : コマンド ライン warning D9002 : 不明なオプション '-v' を無視します。]
+        ignore line: [Run Build Command(s): C:/Users/p240124/AppData/Local/Microsoft/WinGet/Links/ninja.exe -v cmTC_26e64]
+        ignore line: [[1/2] "C:\\PROGRA~1\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\bin\\nvcc.exe" -forward-unknown-to-host-compiler   -D_WINDOWS -Xcompiler=" /GR /EHsc"  -Xcompiler=" -Zi -Ob0 -Od /RTC1" "--generate-code=arch=compute_75 code=[compute_75 sm_75]" -Xcompiler=-MDd   -Xcompiler=-v -MD -MT CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj -MF CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj.d -x cu -c "C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCUDACompilerABI.cu" -o CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj -Xcompiler=-FdCMakeFiles\\cmTC_26e64.dir\\ -FS]
+        ignore line: [cl : 繧ｳ繝槭Φ繝・繝ｩ繧､繝ｳ warning D9002 : 荳肴・縺ｪ繧ｪ繝励す繝ｧ繝ｳ '-v' 繧堤┌隕悶＠縺ｾ縺吶\xc2\x80・]
         ignore line: [CMakeCUDACompilerABI.cu]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
@@ -2728,7 +2729,7 @@ events:
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
-        ignore line: [cl : コマンド ライン warning D9002 : 不明なオプション '-v' を無視します。]
+        ignore line: [cl : 繧ｳ繝槭Φ繝・繝ｩ繧､繝ｳ warning D9002 : 荳肴・縺ｪ繧ｪ繝励す繝ｧ繝ｳ '-v' 繧堤┌隕悶＠縺ｾ縺吶\xc2\x80・]
         ignore line: [CMakeCUDACompilerABI.cu]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
@@ -2746,10 +2747,10 @@ events:
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
         ignore line: [C:\\Program Files\\NVIDIA GPU Computing Toolkit\\CUDA\\v13.0\\include\\cuda_runtime_api.h(8083): warning C4819: ファイルは、現在のコード ページ (932) で表示できない文字を含んでいます。データの損失を防ぐために、ファイルを Unicode 形式で保存してください。]
         ignore line: [CMakeCUDACompilerABI.cu]
-        ignore line: [cl : コマンド ライン warning D9002 : 不明なオプション '-v' を無視します。]
-        ignore line: [tmpxft_00006860_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp]
-        ignore line: [C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': 'int' から 'bool' へ切り詰めます。]
-        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\CMake\\bin\\cmake.exe" -E vs_link_exe --intdir=CMakeFiles\\cmTC_5b39a.dir --rc="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\rc.exe" --mt="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\mt.exe" --manifests  -- C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_5b39a.dir\\CMakeCUDACompilerABI.cu.obj  /out:cmTC_5b39a.exe /implib:cmTC_5b39a.lib /pdb:cmTC_5b39a.pdb /version:0.0 /machine:x64 -v /debug /INCREMENTAL  cudadevrt.lib  cudart_static.lib -LIBPATH:"C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/lib/x64" && cd ."]
+        ignore line: [cl : 繧ｳ繝槭Φ繝・繝ｩ繧､繝ｳ warning D9002 : 荳肴・縺ｪ繧ｪ繝励す繝ｧ繝ｳ '-v' 繧堤┌隕悶＠縺ｾ縺吶\xc2\x80・]
+        ignore line: [tmpxft_00009a20_00000000-7_CMakeCUDACompilerABI.cudafe1.cpp]
+        ignore line: [C:\\Program Files\\CMake\\share\\cmake-4.1\\Modules\\CMakeCompilerCUDAArch.h(10): warning C4305: 'return': 'int' 縺九ｉ 'bool' 縺ｸ蛻・ｊ隧ｰ繧√∪縺吶\xc2\x80・]
+        ignore line: [[2/2] C:\\WINDOWS\\system32\\cmd.exe /C "cd . && "C:\\Program Files\\CMake\\bin\\cmake.exe" -E vs_link_exe --intdir=CMakeFiles\\cmTC_26e64.dir --rc="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\rc.exe" --mt="C:\\PROGRA~2\\Windows Kits\\10\\bin\\10.0.22621.0\\x64\\mt.exe" --manifests  -- C:\\PROGRA~1\\MICROS~1\\2022\\COMMUN~1\\VC\\Tools\\MSVC\\14.42.34433\\bin\\Hostx64\\x64\\link.exe /nologo CMakeFiles\\cmTC_26e64.dir\\CMakeCUDACompilerABI.cu.obj  /out:cmTC_26e64.exe /implib:cmTC_26e64.lib /pdb:cmTC_26e64.pdb /version:0.0 /machine:x64 -v /debug /INCREMENTAL  cudadevrt.lib  cudart_static.lib -LIBPATH:"C:/Program Files/NVIDIA GPU Computing Toolkit/CUDA/v13.0/lib/x64" && cd ."]
         ignore line: []
         ignore line: []
         linker tool for 'CUDA': C:/PROGRA~1/MICROS~1/2022/COMMUN~1/VC/Tools/MSVC/14.42.34433/bin/Hostx64/x64/link.exe
@@ -66236,8 +66237,10 @@ events:
         - "C:\\Program Files\\PowerShell\\7\\"
         - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.3.1\\"
         - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Ruby34-arm\\bin"
         - "C:\\Users\\p240124\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\p240124\\AppData\\Local\\Microsoft\\WinGet\\Links"
+        - "C:\\Users\\p240124\\Downloads\\ruby-3.4.7\\ruby-3.4.7\\bin"
         - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin"
         - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja"
         - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\VC\\Linux\\bin\\ConnectionManagerExe"
@@ -66327,8 +66330,10 @@ events:
         - "C:\\Program Files\\PowerShell\\7\\"
         - "C:\\Program Files\\NVIDIA Corporation\\Nsight Compute 2025.3.1\\"
         - "C:\\Program Files\\CMake\\bin"
+        - "C:\\Ruby34-arm\\bin"
         - "C:\\Users\\p240124\\AppData\\Local\\Microsoft\\WindowsApps"
         - "C:\\Users\\p240124\\AppData\\Local\\Microsoft\\WinGet\\Links"
+        - "C:\\Users\\p240124\\Downloads\\ruby-3.4.7\\ruby-3.4.7\\bin"
         - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\CMake\\bin"
         - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\CommonExtensions\\Microsoft\\CMake\\Ninja"
         - "C:\\Program Files\\Microsoft Visual Studio\\2022\\Community\\Common7\\IDE\\VC\\Linux\\bin\\ConnectionManagerExe"

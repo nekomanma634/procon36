@@ -20,32 +20,29 @@ void Frame::Run()
     bestResult = sortResult;
     tempGene = sortResult;
 
-    // BeamSearch BS(1, maindata);
-    // bestResult = BS.RunBS();
-
     comms.PostResult(commsdata, bestResult);
 
-    while(1)
+    std::vector<std::vector<int>> bsResult = bs.RunBS();
+
+    Logic::Data tempData = maindata;
+    Logic::Data sorttempData = maindata;
+
+    logic.BeseResultData(tempData, bsResult);
+    logic.BeseResultData(sorttempData, sortResult);
+
+    std::cout << "\n pair: " << logic.CountPair(tempData) << "\n";
+
+    int num = logic.CountPair(tempData);
+    if(num = tempData.map.size() * tempData.map.size() /2)
     {
-        std::vector<std::vector<int>> gaResult = ga.RunGA(maindata, tempGene);    // GAの起動
-
-        Logic::Data tempData = maindata;
-        logic.BeseResultData(tempData, gaResult);
-
-        if(sortResult.size() > gaResult.size() && maxPairNum == logic.CountPair(tempData))
-        {
-            bestResult = gaResult;
-            comms.CreateResultJson(gaResult); // test
-            // comms.PostResult(commsdata, bestResult);
-        }
-        else
-        {
-            tempGene = gaResult;
-        }
-
-        tempData = maindata;
-        // comms.UPdataMatch(commsdata);
+        comms.PostResult(commsdata, bsResult);
     }
+
+    for(int i = 0; i < bsResult.size(); i++)
+    {
+        std::cout << bsResult[i][0] << " " << bsResult[i][1] << " " << bsResult[i][2] << "\n";
+    }
+    std::cout << "\n size: " << bsResult.size() << "\n";
 
     WSACleanup(); // winsockの後処理
     printf("Execution Time: %.4lf sec\n\n", 1.0 * (clock() - timer) / CLOCKS_PER_SEC);

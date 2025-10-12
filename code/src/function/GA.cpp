@@ -13,19 +13,12 @@ void GA::InitPopulation(Logic::Data seedData, std::vector<std::vector<int>> seed
     {
         GA::Individual pushbackIndi(seedData, seedInfo);
 
-        for(int j = 0; j < seedInfo.size()/2+seedInfo.size()/4; j++)
+        for(int j = 0; j < seedInfo.size()/2; j++)
         {
             MutationGene(pushbackIndi, seedInfo);   // 突然変異を数回行い近似解を作成する
         }
 
-        // if(distrib_int(gen) == 1)
-        // {
-        //     for(int j = 0; j < population[i].gene.size(); j++)
-        //     {
-        //         temp.push_back(population[i].gene[j]);
-        //     }
-        //     population[i].gene = temp;
-        // }
+        // 
 
         population.push_back(pushbackIndi);         // infoの方はseedinfoから少し変更を加えたものも入れるようにする
     }
@@ -86,7 +79,7 @@ int GA::SelectParent(Logic::Data seedData, std::vector<GA::Individual> populatio
     {
         population[number[i]].data = seedData;                                      // dataの初期化
         BeseResultData(population[number[i]].data, population[number[i]].gene);     // 遺伝子に基づいたdataの変更
-        CalculateFitness(population[number[i]]);                                    // 適応度を計算して個体のfitnessの値に代入
+        // CalculateFitness(population[number[i]]);                                    // 適応度を計算して個体のfitnessの値に代入
         fitnessNum.push_back(population[number[i]].fitness);
         population[number[i]].data = seedData;                                      // dataの初期化
     }
@@ -346,7 +339,13 @@ void GA::MutationGene(GA::Individual& child, std::vector<std::vector<int>> seedI
         std::vector<int> newRow = {x, y, rotateSize};
         child.gene[changeSizeIndex] = newRow;                               // 直接代入して値を変化させる
     }
-    else if(child.gene.size() > seedInfo.size()/5)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
+    else if (RotateSizeJudge(child.data, x, y, rotateSize) == 0 && select == 1) // **1: 要素の追加**
+    {
+        int addIndex = (child.gene.empty()) ? 0 : geneSizeRand(gen); // 挿入位置をランダムに決める
+        std::vector<int> newRow = {x, y, rotateSize};
+        AddRow(child.gene, addIndex, newRow); // `Logic`クラスのAddRow関数を使い、指定した位置に新しい遺伝子を追加
+    }
+    else if(child.gene.size() > seedInfo.size()/3)                          // **要素の削除** 1~遺伝子の長さ/5までの長さでランダムに消し飛ばすようにする
     {
         RemoveMatrixRow(child.gene, deleteRand);
     }
@@ -411,8 +410,8 @@ std::vector<std::vector<int>> GA::RunGA(Logic::Data seedData, std::vector<std::v
 
                     if (actionRand(gen) < parameter.crossoverRate) // 交叉
                     {
-                        // std::tie(child1, child2) = SVLC_CrossingGene(seedData, parent1, parent2);
-                        std::tie(child1, child2) = CrossingGene(seedData, parent1, parent2);
+                        std::tie(child1, child2) = SVLC_CrossingGene(seedData, parent1, parent2);
+                        // std::tie(child1, child2) = CrossingGene(seedData, parent1, parent2);
                     }
 
                     if (actionRand(gen) < parameter.mutationRate)       // 突然変異
